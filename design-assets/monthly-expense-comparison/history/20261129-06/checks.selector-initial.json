@@ -1,0 +1,71 @@
+{
+  "scope": "Actual production StatsPage vs approved05 across six themes. Complete previous-month totals, zero-current filtering, original geometry and colors, click/outside/Escape/month/tab reset, press feedback/reduced motion, narrow/Chinese, B96 same-bar toggle/no X. Synthetic fixture; all live writes blocked.",
+  "results": [
+    {
+      "name": "approved05 baseline default",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline summer",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline autumn",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline winter",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 default",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 nostalgia",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 summer",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 autumn",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter-silver",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section svg rect[fill=\"transparent\"]').nth(9)\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:94:152\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:2)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "narrow/localized columns 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized columns 390 zh",
+      "result": "passed"
+    },
+    {
+      "name": "empty current month keeps prior-only expenses in total",
+      "result": "passed"
+    }
+  ]
+}

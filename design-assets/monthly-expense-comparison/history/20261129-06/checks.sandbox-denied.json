@@ -1,0 +1,80 @@
+{
+  "scope": "Actual production StatsPage vs approved05 across six themes. Complete previous-month totals, zero-current filtering, original geometry and colors, click/outside/Escape/month/tab reset, press feedback/reduced motion, narrow/Chinese, B96 same-bar toggle/no X. Synthetic fixture; all live writes blocked.",
+  "results": [
+    {
+      "name": "approved05 baseline default",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "approved05 baseline nostalgia",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "approved05 baseline summer",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "approved05 baseline autumn",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "approved05 baseline winter",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "approved05 baseline winter-silver",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:87:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 default",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 nostalgia",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 summer",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 autumn",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter-silver",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:87"
+    },
+    {
+      "name": "narrow/localized columns 320 ja",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:98:49"
+    },
+    {
+      "name": "narrow/localized columns 390 zh",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:98:49"
+    },
+    {
+      "name": "empty current month keeps prior-only expenses in total",
+      "result": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:5320/stats\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5320/stats\", waiting until \"networkidle\"\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:42)\n    at runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:129)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:99:2"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Production shared FAB: six themes, three pages, short tap vs450ms hold, real touch, fan geometry, secondary routes, drag/save, cancellation/lost capture/blur/unmount, keyboard/reduced motion, resize/keyboard interruption, current monthly comparison and B96. Isolated synthetic data, no live writes.",
+  "results": [
+    {
+      "name": "interruption viewport resize cancels pending hold and closes open menu",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 0\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:101:510\n    at async runCase (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:74:134)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:101:2"
+    },
+    {
+      "name": "interruption keyboard hides FAB and blocks pending hold; next tap works",
+      "result": "passed"
+    }
+  ]
+}

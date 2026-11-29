@@ -1,11 +1,26 @@
 {
-  "state": "Stats baseline released in 1.0.0-20261129-dev.2; monthly-comparison feature remains a preview",
+  "title": "月度支出对比正式接入",
+  "date": "2026-11-29",
+  "integratedLocally": true,
+  "pushed": false,
+  "preparedVersion": "1.0.0-20261129-dev.3",
+  "approvedPreview": "../history/20261129-05/index.html",
   "sourceHashes": {
-    "washi-ledger/src/features/stats/TrendLegend.tsx": "071ac0bff02df3bd32cc344a28d8e89ca29acd6f2fdbadc324c7aa86fceb9596",
-    "washi-ledger/src/features/stats/TrendLegend.css": "3aa53dc62329079bd433a25643ff9474e1a8ae714fbee14aa9aecd55e1d96916",
-    "washi-ledger/src/features/stats/StatsPage.tsx": "0dc1992122838437ab6a13f513039dd667bd350c62362f4fce02c390dcaa4c1f"
+    "washi-ledger/src/features/stats/StatsPage.tsx": "dce9897a2690b1965b8c031794d5b62833aeb4edb4e01f336cfe24638d30aa17",
+    "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx": "02203b3b03d641c9b74fe56105aebf473fc4194f8760d0dac4d12d0e18f9d1f5",
+    "washi-ledger/src/features/stats/ExpandableExpenseSummary.css": "c850a2e9bd2434a491b1889819ba1c0855f27d6b997541083d75c763c2499494",
+    "washi-ledger/src/data/expenseComparison.ts": "ca6df44245ed7d304bf721e2dc2975746aa7bbfd45a8198ea5979877ae643b9e",
+    "washi-ledger/src/lib/i18n/dict.ts": "a88d01aa84cc639f56f8b8bded9177c9e4c4515796f71108ea425ad8895dd557"
   },
+  "basis": "Selected month expenditure vs complete previous month; zero-current categories hidden only in the list",
+  "mathTests": 5,
+  "productionBrowserChecks": 10,
+  "approvedThemeComparisons": 6,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
   "syntheticData": true,
-  "baselineVersion": "1.0.0-20261129-dev.2",
-  "baselineCommit": "630c14c05f4173fd29c57a92deddfd43ec9c460c"
+  "noLiveWrites": true,
+  "b96Preserved": true,
+  "initialChecks": "Sandbox localhost access was denied. After escalation, an incorrect monthly bar index in the harness was corrected; final core and overflow runs passed. Earlier logs retained.",
+  "fabFollowup": "Shared FAB API integrated; six-theme monthly-comparison and B96 smoke checks passed in main-action-fab/history/20261129-01"
 }

@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { FabPosition } from '../lib/fabPosition'
 
 // 松手贴边动画时长——跟AppLayout.tsx其它过渡(0.2s)保持同一节奏
@@ -41,6 +41,9 @@ export interface UseDraggableFabOptions {
    * <a>链接，点击涉及修饰键判断(cmd/ctrl+点击新开标签页这类原生语义)，继续用
    * 自己的onClick+consumeJustDragged()，不传这个 */
   onTap?: () => void
+  /** Optional stationary hold; releasing it never also fires onTap. */
+  onLongPress?: () => void
+  longPressDelay?: number
   /** R-XO：参考iOS原生AssistiveTouch的行为——拖拽范围限制在左右两侧边缘(松手自动
    * 贴到最近一侧，不能停在屏幕中间任意位置)，纵向范围避开顶部安全区(状态栏/灵动岛，
    * 用header实际渲染高度动态测量，不是写死一个数字，不同机型安全区高度不一样)。
@@ -66,6 +69,8 @@ export function useDraggableFab<T extends HTMLElement>({
   savePosition,
   onDragStart,
   onTap,
+  onLongPress,
+  longPressDelay = 450,
   snapToEdge = false,
 }: UseDraggableFabOptions) {
   const [pos, setPos] = useState(loadPosition)
@@ -81,9 +86,39 @@ export function useDraggableFab<T extends HTMLElement>({
     startRight: number
     startBottom: number
     dragged: boolean
+    longPressed: boolean
+    startedAt: number
     minTop: number
   } | null>(null)
   const snapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  function clearHoldTimer() {
+    if (holdTimerRef.current != null) clearTimeout(holdTimerRef.current)
+    holdTimerRef.current = null
+  }
+
+  useEffect(() => {
+    function cancelPress() {
+      if (holdTimerRef.current != null) clearTimeout(holdTimerRef.current)
+      holdTimerRef.current = null
+      if (dragState.current != null) justDraggedRef.current = true
+      dragState.current = null
+    }
+    function visibilityChanged() { if (document.hidden) cancelPress() }
+    window.addEventListener('blur', cancelPress)
+    window.addEventListener('pagehide', cancelPress)
+    window.addEventListener('resize', cancelPress)
+    document.addEventListener('visibilitychange', visibilityChanged)
+    return () => {
+      cancelPress()
+      if (snapTimerRef.current != null) clearTimeout(snapTimerRef.current)
+      window.removeEventListener('blur', cancelPress)
+      window.removeEventListener('pagehide', cancelPress)
+      window.removeEventListener('resize', cancelPress)
+      document.removeEventListener('visibilitychange', visibilityChanged)
+    }
+  }, [])
   // handlePointerUp里dragState.current就清空了，但click事件是在pointerup之后才触发的
   // (松手那一下会连带补一次click)，得用这两个单独的ref把"刚才pointerup已经处理过
   // 拖拽/轻点"这个结论带到调用方自己的click handler里，不然click里已经看不到
@@ -93,8 +128,12 @@ export function useDraggableFab<T extends HTMLElement>({
 
   function onPointerDown(e: ReactPointerEvent<T>) {
     if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (!e.isPrimary || dragState.current != null) return
     const el = elRef.current
     if (!el) return
+    clearHoldTimer()
+    justDraggedRef.current = false
+    justTappedRef.current = false
     if (snapTimerRef.current != null) {
       clearTimeout(snapTimerRef.current)
       snapTimerRef.current = null
@@ -108,9 +147,27 @@ export function useDraggableFab<T extends HTMLElement>({
       startRight: window.innerWidth - rect.right,
       startBottom: window.innerHeight - rect.bottom,
       dragged: false,
+      longPressed: false,
+      startedAt: performance.now(),
       minTop: snapToEdge ? measureMinTop(edgeMargin) : edgeMargin,
     }
     el.setPointerCapture(e.pointerId)
+    if (onLongPress) {
+      const press = dragState.current
+      holdTimerRef.current = setTimeout(() => {
+        holdTimerRef.current = null
+        if (dragState.current !== press || press.dragged) return
+        // Capture may be released while still pending, without a lost-capture
+        // event. A hold must not open a menu after that interruption.
+        if (!el.hasPointerCapture(press.pointerId)) {
+          justDraggedRef.current = true
+          dragState.current = null
+          return
+        }
+        press.longPressed = true
+        onLongPress()
+      }, longPressDelay)
+    }
   }
 
   function onPointerMove(e: ReactPointerEvent<T>) {
@@ -119,6 +176,7 @@ export function useDraggableFab<T extends HTMLElement>({
     const dx = e.clientX - state.startClientX
     const dy = e.clientY - state.startClientY
     if (!state.dragged && Math.hypot(dx, dy) < dragThreshold) return
+    clearHoldTimer()
     if (!state.dragged) onDragStart?.()
     state.dragged = true
     const maxRight = Math.max(edgeMargin, window.innerWidth - size - edgeMargin)
@@ -135,6 +193,18 @@ export function useDraggableFab<T extends HTMLElement>({
   function onPointerUp(e: ReactPointerEvent<T>) {
     const state = dragState.current
     if (!state || state.pointerId !== e.pointerId) return
+    clearHoldTimer()
+    if (onLongPress && !elRef.current?.hasPointerCapture(e.pointerId)) {
+      justDraggedRef.current = true
+      dragState.current = null
+      return
+    }
+    // If the main thread delayed the timer, classify the completed gesture by
+    // elapsed time rather than accidentally treating a long hold as a tap.
+    if (!state.dragged && !state.longPressed && onLongPress && performance.now() - state.startedAt >= longPressDelay) {
+      state.longPressed = true
+      onLongPress()
+    }
     if (state.dragged) {
       justDraggedRef.current = true
       // 这里不能直接用外层闭包里的pos(可能还是拖拽前那次渲染捕获到的旧值)，用
@@ -159,6 +229,9 @@ export function useDraggableFab<T extends HTMLElement>({
         savePosition(final)
         return final
       })
+    } else if (state.longPressed) {
+      // Suppress the click synthesized after releasing a long press as well.
+      justTappedRef.current = true
     } else {
       // 轻点：不等浏览器另外合成click，这一刻就确定了是轻点，直接触发
       justTappedRef.current = true
@@ -173,6 +246,8 @@ export function useDraggableFab<T extends HTMLElement>({
   function onPointerCancel(e: ReactPointerEvent<T>) {
     const state = dragState.current
     if (!state || state.pointerId !== e.pointerId) return
+    clearHoldTimer()
+    justDraggedRef.current = true
     dragState.current = null
   }
 
@@ -196,7 +271,7 @@ export function useDraggableFab<T extends HTMLElement>({
     pos,
     snapping,
     elRef,
-    bind: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel },
+    bind: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture: onPointerCancel },
     consumeJustDragged,
     consumeJustTapped,
   }

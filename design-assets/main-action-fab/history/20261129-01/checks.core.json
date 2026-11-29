@@ -1,0 +1,69 @@
+{
+  "scope": "Production shared FAB: six themes, three pages, short tap vs450ms hold, real touch, fan geometry, secondary routes, drag/save, cancellation/lost capture/blur/unmount, keyboard/reduced motion, standalone rate regression, current monthly comparison and B96. Isolated synthetic data, no live writes.",
+  "results": [
+    {
+      "name": "fan gesture, theme and existing monthly comparison default",
+      "result": "passed"
+    },
+    {
+      "name": "fan gesture, theme and existing monthly comparison nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "fan gesture, theme and existing monthly comparison summer",
+      "result": "passed"
+    },
+    {
+      "name": "fan gesture, theme and existing monthly comparison autumn",
+      "result": "passed"
+    },
+    {
+      "name": "fan gesture, theme and existing monthly comparison winter",
+      "result": "passed"
+    },
+    {
+      "name": "fan gesture, theme and existing monthly comparison winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "single tap creates once, secondary routes work /",
+      "result": "passed"
+    },
+    {
+      "name": "single tap creates once, secondary routes work /history",
+      "result": "passed"
+    },
+    {
+      "name": "single tap creates once, secondary routes work /stats",
+      "result": "passed"
+    },
+    {
+      "name": "real touch hold and release do not create; tap closes and next tap creates",
+      "result": "passed"
+    },
+    {
+      "name": "drag before hold cancels menu and saves left/top edge position",
+      "result": "passed"
+    },
+    {
+      "name": "drag after menu opens closes it without creating",
+      "result": "passed"
+    },
+    {
+      "name": "cancel/lost capture and blur suppress delayed hold and navigation",
+      "result": "passed"
+    },
+    {
+      "name": "unmount during hold leaves no delayed action on settings page",
+      "result": "passed"
+    },
+    {
+      "name": "keyboard create/menu/Escape and reduced-motion behavior",
+      "result": "passed"
+    },
+    {
+      "name": "late hold timer still opens on release instead of creating",
+      "result": "passed"
+    }
+  ]
+}

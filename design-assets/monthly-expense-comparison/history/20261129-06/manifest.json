@@ -1,0 +1,25 @@
+{
+  "title": "月度支出对比正式接入",
+  "date": "2026-11-29",
+  "integratedLocally": true,
+  "pushed": false,
+  "preparedVersion": "1.0.0-20261129-dev.3",
+  "approvedPreview": "../20261129-05/index.html",
+  "sourceHashes": {
+    "washi-ledger/src/features/stats/StatsPage.tsx": "6a8420f2cad6fd1fab13686b6e57287e0fb6bb6b1b61006f9bb552b0b1e3bf59",
+    "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx": "02203b3b03d641c9b74fe56105aebf473fc4194f8760d0dac4d12d0e18f9d1f5",
+    "washi-ledger/src/features/stats/ExpandableExpenseSummary.css": "c850a2e9bd2434a491b1889819ba1c0855f27d6b997541083d75c763c2499494",
+    "washi-ledger/src/data/expenseComparison.ts": "ca6df44245ed7d304bf721e2dc2975746aa7bbfd45a8198ea5979877ae643b9e",
+    "washi-ledger/src/lib/i18n/dict.ts": "17f7d9b949c39a4f5f27c84b5481d428a04d745a81111ddf55b3f3cf6fb289b5"
+  },
+  "basis": "Selected month expenditure vs complete previous month; zero-current categories hidden only in the list",
+  "mathTests": 5,
+  "productionBrowserChecks": 10,
+  "approvedThemeComparisons": 6,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "syntheticData": true,
+  "noLiveWrites": true,
+  "b96Preserved": true,
+  "initialChecks": "Sandbox localhost access was denied. After escalation, an incorrect monthly bar index in the harness was corrected; final core and overflow runs passed. Earlier logs retained."
+}

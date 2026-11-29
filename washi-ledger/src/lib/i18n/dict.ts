@@ -27,6 +27,8 @@ export const dict = {
     rangeExpense: '累计支出',
     monthIncome: LEGACY_ZH.monthIncome,
     monthExpense: LEGACY_ZH.monthExpense,
+    expenseComparisonNew: '新增',
+    expenseComparisonAria: '分类支出环比',
     recent: '最近记录', // 新App专属(旧App首页没有"最近记录"这个独立区块)
     viewAll: '查看全部', // 新App专属
     today: LEGACY_ZH.today,
@@ -334,8 +336,8 @@ export const dict = {
     dimCategoryOption: LEGACY_ZH.dimCategory,
     tagOtherBucket: LEGACY_ZH.tagOtherBucket,
     // R-XX：仪表盘"新建"+"汇率"合并成一个可拖拽的悬浮按钮，点开才展开成两个子按钮
-    mainFabAria: '快捷操作', // 收起态按钮本身的aria-label(展开后两个子按钮各自用
-    // addTitle/rateShortcutAria，不新造词)
+    mainFabAria: '快捷操作',
+    mainFabHoldHint: '轻点新建，长按显示快捷操作；键盘方向键展开',
     historyClearSearchAria: '清空搜索', // 明细/出入金页面搜索框的清空按钮
   },
   ja: {
@@ -350,6 +352,8 @@ export const dict = {
     rangeExpense: '累計支出',
     monthIncome: LEGACY_JA.monthIncome,
     monthExpense: LEGACY_JA.monthExpense,
+    expenseComparisonNew: '新規',
+    expenseComparisonAria: 'カテゴリ別前月比',
     recent: '最近の記録',
     viewAll: 'すべて見る',
     today: LEGACY_JA.today,
@@ -634,6 +638,7 @@ export const dict = {
     dimCategoryOption: LEGACY_JA.dimCategory,
     tagOtherBucket: LEGACY_JA.tagOtherBucket,
     mainFabAria: 'クイック操作',
+    mainFabHoldHint: 'タップで入力、長押しでクイック操作。矢印キーでも開けます',
     historyClearSearchAria: '検索をクリア',
   },
 } as const

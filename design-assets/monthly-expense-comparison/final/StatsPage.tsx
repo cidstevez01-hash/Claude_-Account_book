@@ -7,6 +7,7 @@ import { MainActionFab } from '../../design-system/components/MainActionFab'
 import { MonthNavBar } from './MonthNavBar'
 import { TrendControls } from './TrendControls'
 import { TrendLegend } from './TrendLegend'
+import { ExpandableExpenseSummary } from './ExpandableExpenseSummary'
 import { PointsDonutCard } from './PointsDonutCard'
 import { CategoryDetailSheet, type CategoryDetailHeader } from './CategoryDetailSheet'
 import { TrendBarChart } from '../../design-system/components/TrendBarChart'
@@ -211,9 +212,9 @@ export function StatsPage() {
       floatingContent={
         <MainActionFab
           icon={APP_ICONS.addTransaction}
-          ariaLabel={t('mainFabAria')}
+          ariaLabel={t('addTitle')}
+          onPrimaryActivate={() => goToAdd('/add')}
           actions={[
-            { key: 'add', icon: APP_ICONS.addTransaction, ariaLabel: t('addTitle'), onActivate: () => goToAdd('/add') },
             { key: 'rate', icon: 'currency_exchange', ariaLabel: t('rateShortcutAria'), onActivate: () => navigate('/rate') },
             { key: 'calendar', icon: APP_ICONS.calendar, ariaLabel: t('historyCalendarEntryAria'), onActivate: () => navigate('/calendar') },
           ]}
@@ -265,15 +266,19 @@ export function StatsPage() {
 
       {tab === 'cashflow' ? (
         <>
-          <div className="flex gap-sm px-md mb-lg">
+          <div className="flex gap-sm px-md mb-lg comparison-summary-host">
             <div className="autumn-summary-tile flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-sm text-center">
               <p className="text-label-caps font-sans text-on-surface-variant uppercase">{t('monthIncome')}</p>
               <p className="font-serif text-stat-figure font-semibold text-secondary">{formatCurrency(summary.income, settings.currency)}</p>
             </div>
-            <div className="autumn-summary-tile flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-sm text-center">
-              <p className="text-label-caps font-sans text-on-surface-variant uppercase">{t('monthExpense')}</p>
-              <p className="font-serif text-stat-figure font-semibold text-primary">{formatCurrency(summary.expense, settings.currency)}</p>
-            </div>
+            <ExpandableExpenseSummary
+              key={`${monthLabel}-${settings.currency}`}
+              entries={displayEntries}
+              categories={categories}
+              month={monthAnchor}
+              currency={settings.currency}
+              amount={summary.expense}
+            />
           </div>
           <section className="mx-md mb-lg bg-surface-container-lowest rounded-xl p-md border-[1.5px] border-dashed border-outline-variant papercut-shadow">
             <div className="flex items-center justify-between mb-sm">

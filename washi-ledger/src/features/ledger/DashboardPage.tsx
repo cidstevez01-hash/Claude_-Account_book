@@ -265,9 +265,9 @@ export function DashboardPage() {
         // <main>外面，不是放在这里的children里
         <MainActionFab
           icon={APP_ICONS.addTransaction}
-          ariaLabel={t('mainFabAria')}
+          ariaLabel={t('addTitle')}
+          onPrimaryActivate={() => goToAdd('/add')}
           actions={[
-            { key: 'add', icon: APP_ICONS.addTransaction, ariaLabel: t('addTitle'), onActivate: () => goToAdd('/add') },
             { key: 'rate', icon: 'currency_exchange', ariaLabel: t('rateShortcutAria'), onActivate: () => navigate('/rate') },
             { key: 'calendar', icon: APP_ICONS.calendar, ariaLabel: t('historyCalendarEntryAria'), onActivate: () => navigate('/calendar') },
           ]}

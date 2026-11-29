@@ -1,0 +1,4 @@
+@media (prefers-reduced-motion: reduce) {
+  [data-main-fab], [data-main-fab] .material-symbols-outlined,
+  [data-main-fab-action] { transition: none !important; }
+}

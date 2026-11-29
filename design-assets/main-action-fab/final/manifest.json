@@ -1,0 +1,31 @@
+{
+  "title": "轻点新建·长按扇形快捷操作",
+  "date": "2026-11-29",
+  "integratedLocally": true,
+  "pushed": false,
+  "preparedVersion": "1.0.0-20261129-dev.3",
+  "holdMs": 450,
+  "secondaryActions": [
+    "rate",
+    "calendar"
+  ],
+  "sourceHashes": {
+    "washi-ledger/src/design-system/components/MainActionFab.tsx": "62f8a8b6ecd5045d77be095d9be780e22b4a185ea54ed39a2e74567d03f417a3",
+    "washi-ledger/src/design-system/components/MainActionFab.css": "bf9563d152ee242fec3258dd9320177f3cedc730691a0bfda8e0df36c3e63414",
+    "washi-ledger/src/hooks/useDraggableFab.ts": "bd3e74ff18f4e54746ab85d80eefd20e9c9a35a8e719313ea218955fd860cb01",
+    "washi-ledger/src/lib/fabFanLayout.ts": "f183da115d3c3b9a8fb650321ac024c0eb29b4f610f91c98fffe8aeec4c56989",
+    "washi-ledger/src/features/ledger/DashboardPage.tsx": "d386e9e270004bd290a1d14bf446c28ebacd3e8da3b003f450d35374e6b20bcc",
+    "washi-ledger/src/features/history/HistoryPage.tsx": "3f162ff6fa98bb97c94bad7166bd22cd752f4218e8aeaccfe599522037dc0f15",
+    "washi-ledger/src/features/stats/StatsPage.tsx": "dce9897a2690b1965b8c031794d5b62833aeb4edb4e01f336cfe24638d30aa17",
+    "washi-ledger/src/lib/i18n/dict.ts": "a88d01aa84cc639f56f8b8bded9177c9e4c4515796f71108ea425ad8895dd557"
+  },
+  "pureGeometryTests": 24,
+  "browserChecks": 18,
+  "monthlyCalculationTests": 5,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "syntheticData": true,
+  "noLiveWrites": true,
+  "realDeviceVerification": "pending",
+  "initialChecks": "Initial run found a released pending pointer-capture case and one outdated standalone-rate test target. Added capture/elapsed-time protection. A follow-up resize race was corrected with synchronous listeners. Initial logs retained; final18 browser checks all passed."
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Actual production StatsPage vs approved05 across six themes. Complete previous-month totals, zero-current filtering, original geometry and colors, click/outside/Escape/month/tab reset, press feedback/reduced motion, narrow/Chinese, B96 same-bar toggle/no X. Synthetic fixture; all live writes blocked.",
+  "results": [
+    {
+      "name": "many categories remain scrollable on a short screen",
+      "result": "passed"
+    }
+  ]
+}
