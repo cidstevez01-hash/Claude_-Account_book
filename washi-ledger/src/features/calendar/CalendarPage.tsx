@@ -1,3 +1,4 @@
+import './CalendarPage.css'
 import { ThemeIcon } from '../../icons/Icon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AppLayout } from '../../design-system/components/AppLayout'
@@ -77,6 +78,7 @@ export function CalendarPage() {
   const { settings } = useSettings()
   const rates = useDisplayRates(settings.currency)
   const holidays = useJpHolidays()
+  const [holidayGlowPhase] = useState(() => Date.now() % 5500)
 
   const categories = useMemo(
     () => [...(catalog?.expenseCategories ?? []), ...(catalog?.incomeCategories ?? [])],
@@ -232,7 +234,7 @@ export function CalendarPage() {
       {!catalog ? (
         <CatalogLoadState loading={catalogLoading} onRetry={reloadCatalog} />
       ) : (
-        <div className="flex flex-col gap-md px-md pt-md pb-8">
+        <div className="flex flex-col gap-md px-md pt-md pb-8 calendar-page" data-calendar-page>
           <MonthNavBar
             monthLabel={monthLabel}
             onPrevMonth={() => shiftMonth(-1)}
@@ -241,7 +243,7 @@ export function CalendarPage() {
             disableNext={disableNext}
           />
 
-          <div {...swipe} className="bg-surface-container-lowest rounded-xl p-md border-[1.5px] border-dashed border-outline-variant papercut-shadow">
+          <div {...swipe} data-calendar-grid className="bg-surface-container-lowest rounded-xl p-md border-[1.5px] border-dashed border-outline-variant papercut-shadow">
             <div className="grid grid-cols-7 gap-1 mb-1">
               {weekdayLabels.map((w) => (
                 <div key={w} className="text-center text-label-caps text-on-surface-variant font-sans">
@@ -249,29 +251,18 @@ export function CalendarPage() {
                 </div>
               ))}
             </div>
-            {/* B-58：格子金额去掉formatCurrency()自带的货币符号，只保留+/-和数字本身——
-                7列栅格每格只有~48px宽，塞下带符号+千分位的完整格式太挤；格子下方的
-                汇总卡片/当日明细列表已经有带完整符号的金额，格子本身只是概览。
-                B-59→B-61→B-62→B-63续：热力图背景最初用category颜色(--color-expense/
-                --color-tertiary)，heatPct接近1时背景被染到快饱和，金额文字(同样是
-                支出红/收入绿/积分金，用户明确要求这几个语义色不能改)跟背景撞色，
-                对比度实测跌到1.4~2.0:1、加了描边也还是不够清楚(真机反馈多轮"看不清"/
-                "都是白的")。问题根子在背景跟文字抢同一个色相——先试过换成--color-outline
-                中性灰，用户仍不满意；B-62让Stitch出6组候选配色AB对比，但那次对比图
-                是独立实色色块摆在中性背景上看，跟实际"低透明度叠加在格子自己的底色
-                上"是两回事，色块选出来的"クールブルーグレー"落代码后用户反馈"完全
-                和背景重叠了"——拿错测试方式误导了选择。B-63改成直接用这里真实的
-                color-mix公式(45%强度+真实格子底色)现场渲染对比图，这次选出来的
-                "暖棕"方向(见index.css B-63注释)才是所见即所得验证过的。背景最大
-                混合强度保持45%(10+heatPct*35)不变 */}
+            {/* 7列网格保留完整正负金额与原1px描边，不改变字号或格子尺寸。
+                六主题分别配色；热力仍按当月最大值归一化，用单调log1p色阶12%–77%
+                拉开普通支出差异，避免一个大额支出让其余日期都接近无底色。 */}
             <div className="grid grid-cols-7 gap-1">
               {grid.map((cell) => {
                 const summary = cell.inMonth ? (daySummaries.get(cell.dateStr) ?? EMPTY_SUMMARY) : EMPTY_SUMMARY
                 const hasData = mode === 'cash' ? summary.expense > 0 || summary.income > 0 : summary.points > 0
-                const heatColor = 'var(--color-calendar-heat)'
+                const heatColor = 'var(--calendar-heat-tone)'
                 const heatBase = mode === 'cash' ? summary.expense : summary.points
                 const heatMax = mode === 'cash' ? maxExpense : maxPoints
                 const heatPct = heatMax > 0 ? Math.min(1, heatBase / heatMax) : 0
+                const heatTonePct = 12 + Math.log1p(heatPct * 99) / Math.log(100) * 65
                 const isSelected = cell.dateStr === selectedDate
                 // R-38续：祝日标红只改日期数字颜色这一个独立元素，不碰热力图背景/金额
                 // 文字——用户明确要求"支出会对格子有影响的，不能当金额不存在，要考虑
@@ -285,26 +276,24 @@ export function CalendarPage() {
                 return (
                   <button
                     key={cell.dateStr}
+                    data-calendar-day={cell.dateStr}
+                    data-today={cell.dateStr === todayStr() || undefined}
+                    data-holiday={holidayName || undefined}
+                    aria-label={`${cell.dateStr}${holidayName ? ` ${holidayName}` : ''}`}
+                    aria-pressed={isSelected}
                     type="button"
                     onClick={() => setSelectedDate(cell.dateStr)}
                     disabled={!cell.inMonth}
                     className={`relative aspect-square rounded-lg flex flex-col items-center justify-center gap-0.5 py-1 transition-colors ${
                       isSelected ? 'border-2 border-primary' : 'border border-transparent'
                     } ${cell.inMonth ? '' : 'opacity-0 pointer-events-none'}`}
-                    style={hasData ? { background: `color-mix(in srgb, ${heatColor} ${10 + heatPct * 35}%, transparent)` } : undefined}
+                    style={hasData ? { background: `color-mix(in srgb, ${heatColor} ${heatTonePct}%, transparent)` } : undefined}
                   >
-                    {/* B-XX：之前这个角标圆点标的是"今天"，用户反馈没什么用——改成标
-                        "祝日"，跟下面日期数字变红是同一个holidayName判断，两处一起
-                        提示"这天是祝日" */}
-                    {holidayName && (
-                      <span
-                        className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
-                        style={{ background: 'var(--color-holiday)' }}
-                        aria-hidden="true"
-                      />
-                    )}
+                    {/* 祝日折角与名称独立于金额和热力，不覆盖收支。 */}
+                    {holidayName && <span className="calendar-holiday-corner" aria-hidden="true" />}
+
                     <span
-                      className="text-body-sm font-serif leading-none"
+                      className="text-body-sm font-serif leading-none calendar-date-tone"
                       style={{ color: holidayName ? 'var(--color-holiday)' : 'var(--color-on-surface)' }}
                     >
                       {cell.day}
@@ -312,19 +301,19 @@ export function CalendarPage() {
                     {mode === 'cash' ? (
                       <>
                         {summary.expense > 0 && (
-                          <span className="text-[9px] leading-none" style={{ color: 'var(--color-expense)', ...amountShadow }}>
+                          <span className="text-[9px] leading-none calendar-money-tone" style={{ color: 'var(--color-expense)', ...amountShadow }}>
                             -{formatAmountNoSymbol(summary.expense, settings.currency)}
                           </span>
                         )}
                         {summary.income > 0 && (
-                          <span className="text-[9px] leading-none" style={{ color: 'var(--color-income)', ...amountShadow }}>
+                          <span className="text-[9px] leading-none calendar-money-tone" style={{ color: 'var(--color-income)', ...amountShadow }}>
                             +{formatAmountNoSymbol(summary.income, settings.currency)}
                           </span>
                         )}
                       </>
                     ) : (
                       summary.points > 0 && (
-                        <span className="text-[9px] leading-none" style={{ color: 'var(--color-tertiary)', ...amountShadow }}>
+                        <span className="text-[9px] leading-none calendar-money-tone" style={{ color: 'var(--color-tertiary)', ...amountShadow }}>
                           +{summary.points}
                           {t('calendarPointsUnit')}
                         </span>
@@ -338,7 +327,7 @@ export function CalendarPage() {
 
           <p className="text-label-caps text-on-surface-variant text-center">{t('calendarTapHint')}</p>
 
-          <div className="flex flex-col gap-sm">
+          <div className="flex flex-col gap-sm calendar-day-section-tone">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-headline-sm text-on-surface">{dayLabel(selectedDate, t)}</h2>
               <span className="text-label-caps text-on-surface-variant font-sans">
@@ -349,22 +338,25 @@ export function CalendarPage() {
                 这天真的是祝日时才渲染——数据源见hooks/useJpHolidays.ts */}
             {selectedHolidayName && (
               <div
-                className="rounded-lg px-sm py-2 border-[1.5px] border-dashed flex items-center gap-2"
+                role="status" data-holiday-notice className="rounded-lg px-sm py-2 border-[1.5px] border-dashed flex items-center gap-2"
                 style={{ borderColor: 'var(--color-holiday)', background: 'color-mix(in srgb, var(--color-holiday) 10%, transparent)' }}
               >
-                <ThemeIcon className="material-symbols-outlined text-[18px]" style={{ color: 'var(--color-holiday)' }} icon="event" />
+                <span className="icon-bare-wrap calendar-holiday-flag" style={{ width: 18, height: 18, color: 'var(--color-holiday)' }}>
+                  {(settings.themeSkin === 'summer' || settings.themeSkin === 'autumn') && <span className="icon-bare-glow" aria-hidden="true" style={{ animationDelay: `-${holidayGlowPhase}ms` }}><ThemeIcon className="material-symbols-outlined text-[18px]" icon="flag" /></span>}
+                  <span className="icon-bare-crisp"><ThemeIcon className="material-symbols-outlined text-[18px]" icon="flag" /></span>
+                </span>
                 <span className="text-body-md" style={{ color: 'var(--color-holiday)' }}>
-                  {t('calendarHolidayLabel')}：{selectedHolidayName}
+                  {selectedHolidayName}
                 </span>
               </div>
             )}
             {mode === 'cash' ? (
-              <div className="grid grid-cols-2 gap-sm">
+              <div className="grid grid-cols-2 gap-sm calendar-totals-tone">
                 <div className="bg-surface-container-low rounded-lg px-2 py-2 border-[1.5px] border-dashed border-outline-variant text-center">
                   <p className="text-label-caps text-on-surface-variant">{t('filterExpense')}</p>
                   <p
                     className="font-serif text-body-md"
-                    style={{ color: hasSelectedRecord ? 'var(--color-expense)' : undefined }}
+                    style={{ color: selectedSummary.expense > 0 ? 'var(--color-expense)' : undefined }}
                   >
                     {formatCurrency(selectedSummary.expense, settings.currency)}
                   </p>
@@ -373,7 +365,7 @@ export function CalendarPage() {
                   <p className="text-label-caps text-on-surface-variant">{t('filterIncome')}</p>
                   <p
                     className="font-serif text-body-md"
-                    style={{ color: hasSelectedRecord ? 'var(--color-income)' : undefined }}
+                    style={{ color: selectedSummary.income > 0 ? 'var(--color-income)' : undefined }}
                   >
                     {formatCurrency(selectedSummary.income, settings.currency)}
                   </p>
@@ -438,6 +430,7 @@ export function CalendarPage() {
                       paymentMethod={pm}
                       onOpenDetail={setViewEntry}
                       amountDisplay={mode === 'point' ? 'points' : 'currency'}
+                      amountTone="income-expense"
                     />
                   )
                 })}

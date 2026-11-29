@@ -1,0 +1,8 @@
+{
+  "source": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+  "sha256": "39fecd5b19064e9968e902ad9495793044f927eb9f14205dadbf378df3a45eda",
+  "productionModified": false,
+  "previewOnly": true,
+  "scope": "Six-theme color-only preview. Original sizes, spacing, typography, 42-cell layout, all original monetary text shadows and business behavior retained. Heat presentation uses the monotonic monthly log1p scale12%–77%.",
+  "entryCardSha256": "a6ad56346c34446b9d19798240b7b0d277fdf56c355f34993e1be3bc4d80c81a"
+}

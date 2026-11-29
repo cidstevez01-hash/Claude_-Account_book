@@ -1,0 +1,101 @@
+{
+  "scope": "Integrated production vs approved preview: all six themes320/390px. Exact geometry, palettes, original amount outlines, full values, holiday glow bounds, cash/point and month logic, other-page card default verified. Aggregate fixtures only; all live writes blocked.",
+  "results": [
+    {
+      "name": "approved preview default 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview default 320",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview nostalgia 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview nostalgia 320",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview summer 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview summer 320",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview autumn 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview autumn 320",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "approved preview winter-silver 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout default 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout default 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout nostalgia 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout nostalgia 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout summer 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout summer 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout autumn 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout autumn 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme colors and unchanged layout winter-silver 320",
+      "result": "passed"
+    }
+  ]
+}

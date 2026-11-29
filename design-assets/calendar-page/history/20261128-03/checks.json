@@ -1,0 +1,37 @@
+{
+  "scope": "Actual React preview; exact original geometry compared at320/390px in both winter themes. Daily aggregates from user screenshots; no invented original transaction or point data. All live writes blocked; status/safe area simulated.",
+  "results": [
+    {
+      "name": "unchanged-layout baseline winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "unchanged-layout baseline winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "unchanged-layout baseline winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "unchanged-layout baseline winter-silver 320",
+      "result": "passed"
+    },
+    {
+      "name": "color-only page keeps original dimensions winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "color-only page keeps original dimensions winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "color-only page keeps original dimensions winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "color-only page keeps original dimensions winter-silver 320",
+      "result": "passed"
+    }
+  ]
+}

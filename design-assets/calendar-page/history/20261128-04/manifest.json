@@ -1,0 +1,56 @@
+{
+  "title": "六主题日历配色预览",
+  "date": "2026-11-29",
+  "revision": "04",
+  "previewOnly": true,
+  "integrated": false,
+  "themes": [
+    {
+      "id": "default",
+      "name": "PigBang",
+      "heatFamily": "灰玫瑰"
+    },
+    {
+      "id": "nostalgia",
+      "name": "怀旧",
+      "heatFamily": "茶褐"
+    },
+    {
+      "id": "summer",
+      "name": "花火",
+      "heatFamily": "夜蓝"
+    },
+    {
+      "id": "autumn",
+      "name": "红叶",
+      "heatFamily": "杏棕"
+    },
+    {
+      "id": "winter",
+      "name": "冬雪 · 暖金",
+      "heatFamily": "藕粉"
+    },
+    {
+      "id": "winter-silver",
+      "name": "冬雪 · 银灰",
+      "heatFamily": "浅紫灰"
+    }
+  ],
+  "preserved": [
+    "original layout and spacing",
+    "42 cells",
+    "all original amount outlines",
+    "full values and signs",
+    "cash-point toggle and date logic",
+    "background artwork"
+  ],
+  "checks": 24,
+  "source": {
+    "source": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+    "sha256": "39fecd5b19064e9968e902ad9495793044f927eb9f14205dadbf378df3a45eda",
+    "productionModified": false,
+    "previewOnly": true,
+    "scope": "Six-theme color-only preview. Original sizes, spacing, typography, 42-cell layout, all original monetary text shadows and business behavior retained. Heat presentation uses the monotonic monthly log1p scale12%–77%.",
+    "entryCardSha256": "a6ad56346c34446b9d19798240b7b0d277fdf56c355f34993e1be3bc4d80c81a"
+  }
+}

@@ -26,6 +26,8 @@ interface EntryCardProps {
   /** 日历页积分模式用——右侧金额改显示这笔记录的积分数(entry.points)而不是金额，
    * 不传就是原来的金额展示(其它所有调用处都不传，行为不变) */
   amountDisplay?: 'currency' | 'points'
+  /** 日历使用收支语义色；其余调用默认沿用原主题主/辅色。 */
+  amountTone?: 'theme' | 'income-expense'
 }
 
 /** 单条记账记录卡片——R-42改版：不再是"点击展开操作抽屉"，点击整张卡片直接打开
@@ -34,7 +36,7 @@ interface EntryCardProps {
  * 改版一起取消了——操作入口统一收进详情弹层，复用EntryCard的5个地方(仪表盘/明细页/
  * 日历页/仪表盘和统计页各自的分类钻取弹层)现在都一样，不再需要按调用方传不传
  * handler来决定要不要显示按钮 */
-export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, highlighted, amountDisplay = 'currency' }: EntryCardProps) {
+export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, highlighted, amountDisplay = 'currency', amountTone = 'theme' }: EntryCardProps) {
   const { t, lang } = useI18n()
   const isIncome = entry.type === 'income'
 
@@ -151,7 +153,9 @@ export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, hi
           ) : (
             <p
               className="font-serif text-entry-amount shrink-0 ml-2"
-              style={{ color: isIncome ? 'var(--color-secondary)' : 'var(--color-primary)' }}
+              style={{ color: amountTone === 'income-expense'
+                ? (isIncome ? 'var(--color-income)' : 'var(--color-expense)')
+                : (isIncome ? 'var(--color-secondary)' : 'var(--color-primary)') }}
             >
               {isIncome ? '+' : '-'}
               {formatCurrency(entry.amount, entry.currency)}

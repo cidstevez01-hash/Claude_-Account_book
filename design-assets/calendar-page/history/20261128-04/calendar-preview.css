@@ -1,0 +1,51 @@
+/* Six separate palettes. Original geometry and every original monetary outline retained. */
+.calendar-color-preview {
+  --calendar-money-stroke:1px 0 0 var(--color-surface-container-lowest),-1px 0 0 var(--color-surface-container-lowest),0 1px 0 var(--color-surface-container-lowest),0 -1px 0 var(--color-surface-container-lowest);
+}
+[data-theme="default"] .calendar-color-preview {
+  --calendar-heat-tone:#C4ADA5; --calendar-selection:#A75B54; --calendar-date-selection:#944D4D;
+  --calendar-date-idle:#57413E; --calendar-edge:#D6BDB5; --calendar-rule:#B45F55;
+  --color-expense:#B6535D; --color-income:#467B64; --color-holiday:#A34D64;
+}
+[data-theme="nostalgia"] .calendar-color-preview {
+  --calendar-heat-tone:#C8B699; --calendar-selection:#AD754B; --calendar-date-selection:#965F3F;
+  --calendar-date-idle:#655241; --calendar-edge:#D1BDA4; --calendar-rule:#BA825B;
+  --color-expense:#AD5A4B; --color-income:#607D58; --color-holiday:#A65A5B;
+}
+[data-theme="summer"] .calendar-color-preview {
+  --calendar-heat-tone:#465775; --calendar-selection:#E4BC7E; --calendar-date-selection:#F3D4A1;
+  --calendar-date-idle:#E8EBF3; --calendar-edge:#536786; --calendar-rule:#E7C38C;
+  --color-expense:#F09EAA; --color-income:#8FD8BB; --color-holiday:#F1B7A6;
+}
+[data-theme="autumn"] .calendar-color-preview {
+  --calendar-heat-tone:#D0AA88; --calendar-selection:#B26F45; --calendar-date-selection:#A15F3F;
+  --calendar-date-idle:#614A3D; --calendar-edge:#D7BEA2; --calendar-rule:#B87850;
+  --color-expense:#B2544A; --color-income:#5B7D54; --color-holiday:#B1585D;
+}
+[data-theme="winter"] .calendar-color-preview {
+  --calendar-heat-tone:#D4ADA7; --calendar-selection:#B38C69; --calendar-date-selection:#9D6A6E;
+  --calendar-date-idle:#685252; --calendar-edge:#DEC9BD; --calendar-rule:#BD946E;
+  --color-expense:#B0576C; --color-income:#4E8978; --color-holiday:#B36E85;
+}
+[data-theme="winter-silver"] .calendar-color-preview {
+  --calendar-heat-tone:#B3A7C7; --calendar-selection:#9297B8; --calendar-date-selection:#7E789E;
+  --calendar-date-idle:#606171; --calendar-edge:#C6CADD; --calendar-rule:#9694B9;
+  --color-expense:#A75D82; --color-income:#5B8E8A; --color-holiday:#A16F98;
+}
+.calendar-color-preview [data-month-nav] {border-color:var(--calendar-edge);background-color:color-mix(in srgb,var(--color-surface-container-lowest) 78%,transparent);}
+.calendar-color-preview [data-month-nav] > button {color:var(--calendar-rule);}
+.calendar-color-preview [data-calendar-color-card] {border-color:var(--calendar-edge);background-color:color-mix(in srgb,var(--color-surface-container-lowest) 80%,transparent);}
+.calendar-color-preview .calendar-date-tone {position:relative;color:var(--calendar-date-idle)!important;}
+.calendar-color-preview [data-calendar-day][data-holiday] .calendar-date-tone {color:var(--color-holiday)!important;}
+.calendar-color-preview [data-calendar-day][aria-pressed="true"] {border-color:var(--calendar-selection);}
+.calendar-color-preview [data-calendar-day][aria-pressed="true"] .calendar-date-tone {color:var(--calendar-date-selection)!important;}
+.calendar-color-preview [data-calendar-day][aria-pressed="true"][data-holiday] .calendar-date-tone {color:var(--color-holiday)!important;}
+.calendar-color-preview [data-calendar-day][data-today]:not([data-holiday]) .calendar-date-tone {color:var(--calendar-rule)!important;}
+.calendar-holiday-corner {position:absolute;top:0;left:0;width:11px;height:11px;border-radius:5px 0 0 0;background:color-mix(in srgb,var(--color-holiday) 76%,var(--color-surface-container-lowest));clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none;}
+.calendar-color-preview [data-holiday-notice] {background:transparent!important;border-color:transparent!important;box-shadow:none;}
+.calendar-color-preview [data-holiday-notice] > span:last-child {color:var(--color-holiday)!important;}
+.calendar-color-preview .calendar-totals-tone > div {border-color:var(--calendar-edge);background:color-mix(in srgb,var(--color-surface-container-lowest) 80%,transparent);}
+.calendar-color-preview .calendar-totals-tone > div:first-child > p:first-child {color:var(--color-expense);}
+.calendar-color-preview .calendar-totals-tone > div:last-child > p:first-child {color:var(--color-income);}
+.calendar-color-preview .calendar-totals-tone p,
+.calendar-color-preview .entry-card .text-entry-amount {text-shadow:var(--calendar-money-stroke);}

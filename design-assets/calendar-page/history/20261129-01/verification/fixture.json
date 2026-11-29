@@ -1,0 +1,153 @@
+{
+  "source": "Daily aggregate amounts transcribed from the user screenshot. These are not original transaction details. No invented points or merchant/category data.",
+  "month": "2026-11",
+  "expenses": [
+    {
+      "day": 1,
+      "amount": 10013
+    },
+    {
+      "day": 2,
+      "amount": 7691
+    },
+    {
+      "day": 3,
+      "amount": 8183
+    },
+    {
+      "day": 4,
+      "amount": 621
+    },
+    {
+      "day": 5,
+      "amount": 4982
+    },
+    {
+      "day": 6,
+      "amount": 370
+    },
+    {
+      "day": 7,
+      "amount": 24681
+    },
+    {
+      "day": 8,
+      "amount": 6930
+    },
+    {
+      "day": 9,
+      "amount": 703
+    },
+    {
+      "day": 10,
+      "amount": 4314
+    },
+    {
+      "day": 11,
+      "amount": 2144
+    },
+    {
+      "day": 12,
+      "amount": 1000
+    },
+    {
+      "day": 13,
+      "amount": 1078
+    },
+    {
+      "day": 14,
+      "amount": 5338
+    },
+    {
+      "day": 15,
+      "amount": 899
+    },
+    {
+      "day": 16,
+      "amount": 9128
+    },
+    {
+      "day": 17,
+      "amount": 1672
+    },
+    {
+      "day": 18,
+      "amount": 1125
+    },
+    {
+      "day": 19,
+      "amount": 4532
+    },
+    {
+      "day": 20,
+      "amount": 2273
+    },
+    {
+      "day": 21,
+      "amount": 4735
+    },
+    {
+      "day": 22,
+      "amount": 7408
+    },
+    {
+      "day": 23,
+      "amount": 1219
+    },
+    {
+      "day": 24,
+      "amount": 1433
+    },
+    {
+      "day": 25,
+      "amount": 3739
+    },
+    {
+      "day": 26,
+      "amount": 74064
+    },
+    {
+      "day": 27,
+      "amount": 8585
+    },
+    {
+      "day": 28,
+      "amount": 5844
+    },
+    {
+      "day": 29,
+      "amount": 0
+    },
+    {
+      "day": 30,
+      "amount": 9546
+    }
+  ],
+  "income": [
+    {
+      "day": 10,
+      "amount": 289346
+    },
+    {
+      "day": 25,
+      "amount": 500
+    }
+  ],
+  "holidays": {
+    "2026-11-03": "文化の日",
+    "2026-11-23": "勤労感謝の日",
+    "2026-10-12": "スポーツの日"
+  },
+  "holidaySource": "https://holidays-jp.github.io/api/v1/date.json",
+  "previousMonth": [
+    {
+      "date": "2026-10-30",
+      "amount": 3416
+    },
+    {
+      "date": "2026-10-31",
+      "amount": 2545
+    }
+  ],
+  "previousMonthSource": "Earlier user-provided history screenshot; aggregate only."
+}

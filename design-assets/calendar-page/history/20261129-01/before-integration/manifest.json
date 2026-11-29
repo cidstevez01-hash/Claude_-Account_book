@@ -1,0 +1,46 @@
+{
+  "status": "Actual deployed App baseline, not the unapproved proposal",
+  "version": "1.0.0-20261128-dev.2",
+  "sourceFiles": [
+    {
+      "path": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+      "sha256": "39fecd5b19064e9968e902ad9495793044f927eb9f14205dadbf378df3a45eda"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "sha256": "a6ad56346c34446b9d19798240b7b0d277fdf56c355f34993e1be3bc4d80c81a"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/CashPointToggle.tsx",
+      "sha256": "7c339bcbc2188b61de922de2dc346bee14aed0a775409e982d3064b2a732c8f7"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/WinterBackground.tsx",
+      "sha256": "49662cec3229f6e83fd5d2208f48e3a9da7f55c948fc641e4479c6e8317d8a81"
+    },
+    {
+      "path": "washi-ledger/src/themes/winter.css",
+      "sha256": "a06ab10092be9ac5c3e4bd0593e35a5ed3c22ec2c63e0e0d569032cd52725cc6"
+    },
+    {
+      "path": "washi-ledger/src/themes/winter-silver.css",
+      "sha256": "774197a6b73a6dc08b2cf8823aa984b7eabf037a640d946ee89f1dbc912145bc"
+    },
+    {
+      "path": "washi-ledger/src/assets/themes/winter/warm-snowflake.png",
+      "sha256": "d44afcfff7dd032ded8822841d2c5816e91757be1974ba222b6a7cd3da3420b1"
+    },
+    {
+      "path": "washi-ledger/src/assets/themes/winter/silver-snowflake.png",
+      "sha256": "8a5263338bc586cd18227b843459c89d6d4d9cd7be444eced455eef6b3cbbb67"
+    },
+    {
+      "path": "washi-ledger/src/assets/themes/winter/warm-ink.webp",
+      "sha256": "4871536d10e18cefc40956e68343a8dd65decf4bce5f23be7d578de91e045740"
+    },
+    {
+      "path": "washi-ledger/src/assets/themes/winter/silver-ink.webp",
+      "sha256": "5f31eecd2dcf08c3b44061f9e2edc64a2e3fa2cdb827bafd0375833e7ae210b2"
+    }
+  ]
+}

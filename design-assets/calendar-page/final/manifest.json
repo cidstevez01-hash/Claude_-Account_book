@@ -1,0 +1,24 @@
+{
+  "title": "六主题日历配色",
+  "version": "1.0.0-20261129-dev.1",
+  "date": "2026-11-29",
+  "integrated": true,
+  "pushed": false,
+  "ipa": null,
+  "themes": [
+    "default",
+    "nostalgia",
+    "summer",
+    "autumn",
+    "winter",
+    "winter-silver"
+  ],
+  "approvedPreview": "../history/20261128-04/index.html",
+  "checks": 24,
+  "sourceHashes": {
+    "washi-ledger/src/features/calendar/CalendarPage.tsx": "89e80aa3a7645eed19d3e030577d9883a2e325e188011a5ce810b39362a249d2",
+    "washi-ledger/src/features/calendar/CalendarPage.css": "c0a7b1715dcb34f1c0bd8ba7218cc77cb762b5d93542f1d68dd14cf840bd4b69",
+    "washi-ledger/src/features/ledger/EntryCard.tsx": "bc4db091851ebb8f717c3b95289626ac707a2f64e4d62b0393d7b507aa567ba2"
+  },
+  "data": "Screenshot daily aggregates only; no live account writes; status/safe-area simulated."
+}

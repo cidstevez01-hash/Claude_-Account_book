@@ -1,0 +1,7 @@
+{
+  "source": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+  "sha256": "39fecd5b19064e9968e902ad9495793044f927eb9f14205dadbf378df3a45eda",
+  "productionModified": false,
+  "previewOnly": true,
+  "scope": "Color and indicators only. Original dimensions, gaps, padding, typography sizes, 42-day grid and transaction totals retained. Revision03 uses a monotonic logarithmic heat-color mapping within the current month to show ordinary-expense differences."
+}
