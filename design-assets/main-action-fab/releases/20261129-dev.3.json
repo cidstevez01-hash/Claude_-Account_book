@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0-20261129-dev.3",
+  "date": "2026-11-29",
+  "branch": "pigbang_20261031",
+  "commit": "a93e37aed466ade7228dd53ba08262a5f3992ad7",
+  "pushed": true,
+  "scope": [
+    "Monthly expense comparison integrated into the actual expense summary tile",
+    "Tap-create / 450ms hold-to-open fan on home, history and stats; secondary rate/calendar only",
+    "B96 retained"
+  ],
+  "nodeTests": 29,
+  "browserChecks": 18,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "ipa": {
+    "runId": 46249302428,
+    "number": 132,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46249302428",
+    "artifact": {
+      "id": 15305625790,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.3-132",
+      "size": 25329669,
+      "expired": false,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46249302428/artifacts/15305625790"
+    }
+  },
+  "realDeviceVerification": "pending",
+  "workerChanged": false
+}

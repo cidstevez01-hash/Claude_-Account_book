@@ -2,7 +2,7 @@
   "title": "轻点新建·长按扇形快捷操作",
   "date": "2026-11-29",
   "integratedLocally": true,
-  "pushed": false,
+  "pushed": true,
   "preparedVersion": "1.0.0-20261129-dev.3",
   "holdMs": 450,
   "secondaryActions": [
@@ -27,5 +27,21 @@
   "syntheticData": true,
   "noLiveWrites": true,
   "realDeviceVerification": "pending",
-  "initialChecks": "Initial run found a released pending pointer-capture case and one outdated standalone-rate test target. Added capture/elapsed-time protection. A follow-up resize race was corrected with synchronous listeners. Initial logs retained; final18 browser checks all passed."
+  "initialChecks": "Initial run found a released pending pointer-capture case and one outdated standalone-rate test target. Added capture/elapsed-time protection. A follow-up resize race was corrected with synchronous listeners. Initial logs retained; final18 browser checks all passed.",
+  "version": "1.0.0-20261129-dev.3",
+  "commit": "a93e37aed466ade7228dd53ba08262a5f3992ad7",
+  "ipa": {
+    "runId": 46249302428,
+    "number": 132,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46249302428",
+    "artifact": {
+      "id": 15305625790,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.3-132",
+      "size": 25329669,
+      "expired": false,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46249302428/artifacts/15305625790"
+    }
+  }
 }
