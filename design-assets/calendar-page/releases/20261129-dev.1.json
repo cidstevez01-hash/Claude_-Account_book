@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0-20261129-dev.1",
+  "date": "2026-11-29",
+  "branch": "pigbang_20261031",
+  "commit": "d5134135c0d63bb8518e037e877f6159bca03a01",
+  "pushed": true,
+  "checks": 24,
+  "build": "passed",
+  "lint": "passed with6 existing warnings",
+  "ipa": {
+    "runId": 46216468392,
+    "number": 130,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46216468392",
+    "artifact": {
+      "id": 15291679399,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.1-130",
+      "size": 25326340,
+      "expired": false,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46216468392/artifacts/15291679399"
+    }
+  },
+  "workerChanged": false
+}

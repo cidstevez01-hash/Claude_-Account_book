@@ -3,8 +3,21 @@
   "version": "1.0.0-20261129-dev.1",
   "date": "2026-11-29",
   "integrated": true,
-  "pushed": false,
-  "ipa": null,
+  "pushed": true,
+  "ipa": {
+    "runId": 46216468392,
+    "number": 130,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46216468392",
+    "artifact": {
+      "id": 15291679399,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.1-130",
+      "size": 25326340,
+      "expired": false,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46216468392/artifacts/15291679399"
+    }
+  },
   "themes": [
     "default",
     "nostalgia",
@@ -20,5 +33,6 @@
     "washi-ledger/src/features/calendar/CalendarPage.css": "c0a7b1715dcb34f1c0bd8ba7218cc77cb762b5d93542f1d68dd14cf840bd4b69",
     "washi-ledger/src/features/ledger/EntryCard.tsx": "bc4db091851ebb8f717c3b95289626ac707a2f64e4d62b0393d7b507aa567ba2"
   },
-  "data": "Screenshot daily aggregates only; no live account writes; status/safe-area simulated."
+  "data": "Screenshot daily aggregates only; no live account writes; status/safe-area simulated.",
+  "commit": "d5134135c0d63bb8518e037e877f6159bca03a01"
 }
