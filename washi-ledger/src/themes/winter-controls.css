@@ -30,6 +30,15 @@
   padding-inline-end: 4px;
 }
 
+/* Approved spacing: idle content is centered; only selection adds an inline tick. */
+:root:is([data-theme="winter"], [data-theme="winter-silver"]) .choice-control:not(.choice-control--tile) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 14px;
+}
+
 :root:is([data-theme="winter"], [data-theme="winter-silver"]) .choice-control[aria-pressed="true"] {
   background-color: var(--color-choice-fill);
   border-color: var(--color-choice-border);
@@ -56,6 +65,14 @@
   top: 5px;
   right: 7px;
   transform: rotate(45deg);
+}
+
+:root:is([data-theme="winter"], [data-theme="winter-silver"]) .choice-control:not(.choice-control--tile)[aria-pressed="true"]::after {
+  position: static;
+  flex: 0 0 6px;
+  top: auto;
+  right: auto;
+  transform: translateY(-2px) rotate(45deg);
 }
 
 :root:is([data-theme="winter"], [data-theme="winter-silver"]) .choice-control:focus-visible {

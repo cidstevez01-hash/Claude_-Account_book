@@ -18,6 +18,7 @@ export function CloudDisconnectBanner() {
   return (
     <div className="absolute top-16 inset-x-0 z-[5] px-md pt-2">
       <Link
+        data-button-control
         to="/account"
         className="flex items-center gap-2 rounded-full bg-tertiary-fixed border border-tertiary/30 px-3 py-2 text-body-md text-on-tertiary-fixed shadow-sm active:opacity-80 transition-opacity"
       >

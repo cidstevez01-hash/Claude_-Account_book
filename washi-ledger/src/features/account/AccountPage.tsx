@@ -46,6 +46,7 @@ export function AccountPage() {
           <p className="text-body-lg text-on-surface-variant">{t('accountSignInHint')}</p>
           <div className="flex gap-sm w-full max-w-[280px]">
             <Link
+              data-button-control
               to="/signin"
               onClick={(e) => viewTransitionLinkClick(e, navigate, '/signin')}
               className="flex-1 h-11 flex items-center justify-center rounded-xl border border-primary text-action-ink text-body-lg"
@@ -53,6 +54,7 @@ export function AccountPage() {
               {t('signInBtn')}
             </Link>
             <Link
+              data-button-control
               to="/register"
               onClick={(e) => viewTransitionLinkClick(e, navigate, '/register')}
               className="flex-1 h-11 flex items-center justify-center rounded-xl bg-action text-on-action text-body-lg"
@@ -76,6 +78,7 @@ export function AccountPage() {
             <img src={avatar.src} alt={lang === 'ja' ? avatar.labelJa : avatar.labelZh} className="w-full h-full object-cover" />
           </div>
           <Link
+            data-button-control
             to="/account/avatar"
             onClick={(e) => viewTransitionLinkClick(e, navigate, '/account/avatar')}
             aria-label={t('changeAvatarAria')}

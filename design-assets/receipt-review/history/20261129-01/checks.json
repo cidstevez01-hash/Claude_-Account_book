@@ -1,0 +1,57 @@
+{
+  "scope": "Real React forms; isolated camera/OCR/AI/upload; no real account or paid requests",
+  "results": [
+    {
+      "name": "matched payment and preview points; manual override /add",
+      "result": "passed"
+    },
+    {
+      "name": "matched payment and preview points; manual override /add?editId=receipt-source",
+      "result": "passed"
+    },
+    {
+      "name": "matched payment and preview points; manual override /add?copyId=receipt-source",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection null",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection 未知付款",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection 楽天ポイント",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection PayPayキャンペーン",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection 現金 + メルペイ",
+      "result": "passed"
+    },
+    {
+      "name": "unmatched tender preserves existing selection Suica",
+      "result": "passed"
+    },
+    {
+      "name": "Japanese preview, retry and narrow layout 390",
+      "result": "passed"
+    },
+    {
+      "name": "Japanese preview, retry and narrow layout 320",
+      "result": "passed"
+    },
+    {
+      "name": "cancel recognition does not change payment",
+      "result": "passed"
+    },
+    {
+      "name": "failed upload preserves payment; successful retry applies match once",
+      "result": "passed"
+    }
+  ]
+}

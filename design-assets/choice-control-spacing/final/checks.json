@@ -1,0 +1,21 @@
+{
+  "scope": "Production button guards across six themes and15 routes, editor/plain-content exceptions, actual tap/hold; approved spacing integrated in App CSS with no injected styles.",
+  "results": [
+    {
+      "name": "integrated spacing winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "integrated spacing winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "integrated spacing winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "integrated spacing winter-silver 320",
+      "result": "passed"
+    }
+  ]
+}

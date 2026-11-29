@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "version": "1.0.0-20261129-dev.4",
+  "pushed": false,
+  "spacingIntegrated": true,
+  "buttonGuardsIntegratedLocally": true,
+  "sourceControls": 125,
+  "previousGuardAudit": "../20261129-01/audit.json",
+  "previousGuardPageCombinations": 90,
+  "previousControlInstances": 1368,
+  "previousDescendantChecks": 4840,
+  "currentSpacingChecks": 4,
+  "sources": [
+    {
+      "path": "washi-ledger/src/themes/winter-controls.css",
+      "sha256": "d73b452d4713fd5048dcf31b76f267fe64549a8df16ca5d2043298256ac01028"
+    },
+    {
+      "path": "washi-ledger/src/button-interactions.css",
+      "sha256": "6a9be067e495f3ee0a7a0dce3d8337cff892d2ffb251bfd106c2ec0039ca3936"
+    },
+    {
+      "path": "washi-ledger/src/lib/buttonInteractions.ts",
+      "sha256": "cc0805072fce46b9efd75a51b3372dae12e2a45a68146ba15678725ad5640591"
+    },
+    {
+      "path": "washi-ledger/src/main.tsx",
+      "sha256": "e7f27366c6842bee3f69751abac05009c517da933f07c535583dc596f408b217"
+    },
+    {
+      "path": "washi-ledger/src/index.css",
+      "sha256": "336eff8d922efa0dc5fd532bf2c7fd3739756c7adf1f66aba1502a09064a1b69"
+    },
+    {
+      "path": "washi-ledger/tests/buttonInteractions.browser.cjs",
+      "sha256": "da0b5c1bbfb7e841fa59dd9c4d1e09520b3dec31d981e423fc928a0fd93f8c07"
+    }
+  ],
+  "verification": "Actual Chrome React pages with production CSS, no injected proposal. Native iOS system callout remains for device verification."
+}

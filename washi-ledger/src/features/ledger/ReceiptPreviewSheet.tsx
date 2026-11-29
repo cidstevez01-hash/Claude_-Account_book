@@ -66,6 +66,7 @@ export function ReceiptPreviewSheet({ open, url, onClose }: ReceiptPreviewSheetP
             style={{ paddingBottom: 'calc(var(--spacing-md) + env(safe-area-inset-bottom))' }}
           >
             <a
+              data-button-control
               href={url}
               target="_blank"
               rel="noopener noreferrer"

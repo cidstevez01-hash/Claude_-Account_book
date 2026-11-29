@@ -186,6 +186,7 @@ export function AppLayout({
           rightHeaderContent ?? <div className="w-10 h-10 -mr-2" />
         ) : (
           <Link
+            data-button-control
             to="/account"
             onClick={(e) => viewTransitionLinkClick(e, navigate, '/account')}
             aria-label={t('accountTitle')}

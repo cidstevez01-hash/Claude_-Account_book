@@ -29,6 +29,7 @@ import { clearDetailSheetReturnMemory, updateDetailSheetReturnMemoryEntryId } fr
 import type { RecognizedReceiptFields } from '../../lib/receiptFieldExtract'
 import { formatReceiptNote } from '../../lib/receiptReview'
 import { earnedPointsTotal, syncReceiptRuleNote } from '../../lib/receiptPoints'
+import { matchReceiptPaymentMethod } from '../../lib/receiptPaymentMethod'
 import { addToOutbox, flushOutbox, removeFromOutbox } from '../../lib/entryOutbox'
 import { logModule } from '../../lib/appLog'
 import type { Entry, EntryType, ReceiptDetails } from '../../types'
@@ -77,6 +78,7 @@ export function AddTransactionPage() {
   const [catCode, setCatCode] = useState<string | null>(() => initialSourceEntry?.catCode ?? null)
   const [subCode, setSubCode] = useState<string | null>(() => initialSourceEntry?.subCode ?? null)
   const [payCode, setPayCode] = useState<string | null>(() => initialSourceEntry?.paymentMethod ?? null)
+  const paymentSelectionRevisionRef = useRef(0)
   const [date, setDate] = useState(() =>
     initialSourceEntry ? (mode === 'copy' ? todayStr() : initialSourceEntry.date) : todayStr()
   )
@@ -257,17 +259,20 @@ export function AddTransactionPage() {
     setAmount(total)
   }
   function touchPayCode(code: string) {
+    paymentSelectionRevisionRef.current += 1
     pointsArmed.current = true
     setPayCode(code)
   }
 
   function previewReceiptPoints(fields: RecognizedReceiptFields): string | null {
-    if (!catalog || !payCode) return null
+    if (!catalog) return null
+    const effectivePayCode = matchReceiptPaymentMethod(fields.paymentMethod, catalog.paymentMethods) ?? payCode
+    if (!effectivePayCode) return null
     const existing = Array.from(receiptsByIdRef.current.values()).filter(r => r.receiptId !== fields.receiptId)
     const earned = existing.reduce((sum, r) => sum + (r.pointsEarned ?? 0), 0) + (fields.pointsEarned ?? 0)
     const hasInfo = [...existing, fields].some(r => r.pointsEarned != null || r.pointsUsed != null || r.pointsUsedAmount != null)
     const effectiveDate = fields.reviewEdits?.date || !receiptDateLockedRef.current ? fields.date || date : date
-    const rate = resolvePointRate(catalog.pointRules, catalog.paymentMethods, payCode, effectiveDate || todayStr())
+    const rate = resolvePointRate(catalog.pointRules, catalog.paymentMethods, effectivePayCode, effectiveDate || todayStr())
     if (!hasInfo && rate == null) return null
     const values = [...existing.map(r => r.amount), fields.amount]
     const total = amountWasManuallyEditedRef.current && !fields.reviewEdits?.amount ? parseFloat(amount)
@@ -364,9 +369,13 @@ export function AddTransactionPage() {
   // 逻辑，用户扫完一张想再加一张，自己点列表末尾的"继续扫描"再次打开这个弹层
   async function handleReceiptConfirm(pdf: Blob, fields: RecognizedReceiptFields): Promise<boolean> {
     if (!user) return false
+    const paymentRevision = paymentSelectionRevisionRef.current
+    const matchedPayment = matchReceiptPaymentMethod(fields.paymentMethod, paymentMethods)
     setReceiptBusy(true)
     try {
       const path = await uploadReceiptPdf(user.id, entryId, pdf)
+      // Apply only after successful confirmation/upload; a later manual choice wins.
+      if (matchedPayment && paymentSelectionRevisionRef.current === paymentRevision) setPayCode(matchedPayment)
       setReceiptPaths((prev) => [...prev, path])
       setScanSheetOpen(false)
       if (fields.reviewEdits?.date || fields.date && !receiptDateLockedRef.current) {
@@ -716,6 +725,14 @@ export function AddTransactionPage() {
         onClose={() => setScanSheetOpen(false)}
         onConfirm={handleReceiptConfirm}
         pointsNote={previewReceiptPoints}
+        paymentPreview={fields => {
+          const matchedCode = matchReceiptPaymentMethod(fields.paymentMethod, paymentMethods)
+          return {
+            recognized: fields.paymentMethod?.trim() || null,
+            matchedLabel: matchedCode ? payLabel(paymentMethods.find(method => method.code === matchedCode), lang) : null,
+            currentLabel: payLabel(paymentMethods.find(method => method.code === payCode), lang) || null,
+          }
+        }}
       />
       <ReceiptPreviewSheet
         open={receiptPreviewOpen}

@@ -203,7 +203,7 @@ export function SignUpPage() {
       {mode === 'signup' && (
         <p className="text-center text-body-md text-on-surface-variant mt-md">
           {t('alreadyHaveAccountText')}{' '}
-          <Link to="/signin" onClick={(e) => viewTransitionLinkClick(e, navigate, '/signin')} className="text-action-ink font-medium">
+          <Link data-button-control to="/signin" onClick={(e) => viewTransitionLinkClick(e, navigate, '/signin')} className="text-action-ink font-medium">
             {t('goToSignInLink')}
           </Link>
         </p>

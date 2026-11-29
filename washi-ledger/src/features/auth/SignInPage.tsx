@@ -103,7 +103,7 @@ export function SignInPage() {
 
       <p className="text-center text-body-md text-on-surface-variant mt-md">
         {t('noAccountText')}{' '}
-        <Link to="/register" onClick={(e) => viewTransitionLinkClick(e, navigate, '/register')} className="text-action-ink font-medium">
+        <Link data-button-control to="/register" onClick={(e) => viewTransitionLinkClick(e, navigate, '/register')} className="text-action-ink font-medium">
           {t('goToSignUpLink')}
         </Link>
       </p>

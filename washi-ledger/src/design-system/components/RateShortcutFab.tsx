@@ -50,6 +50,7 @@ export function RateShortcutFab() {
 
   return (
     <Link
+      data-button-control
       ref={elRef}
       to="/rate"
       onClick={handleClick}

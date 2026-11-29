@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29",
+  "baseVersion": "1.0.0-20261129-dev.3",
+  "buttonGuardsIntegratedLocally": true,
+  "spacingPreviewOnly": true,
+  "spacingIntegrated": false,
+  "pushed": false,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "sourceHashes": {
+    "washi-ledger/src/button-interactions.css": "6a9be067e495f3ee0a7a0dce3d8337cff892d2ffb251bfd106c2ec0039ca3936",
+    "washi-ledger/src/lib/buttonInteractions.ts": "cc0805072fce46b9efd75a51b3372dae12e2a45a68146ba15678725ad5640591",
+    "washi-ledger/src/main.tsx": "e7f27366c6842bee3f69751abac05009c517da933f07c535583dc596f408b217",
+    "washi-ledger/src/index.css": "336eff8d922efa0dc5fd532bf2c7fd3739756c7adf1f66aba1502a09064a1b69",
+    "washi-ledger/src/design-system/components/AppLayout.tsx": "6c7921b64bce9971dbdefbccb6181dc0369d2d4da223ddda1f9a76ad3485d553",
+    "washi-ledger/src/design-system/components/BottomNav.tsx": "ded736b301b9adbdbf7dac3cfcdec9998d3f5bdd0106db2ad7058c4cb2afbbea",
+    "washi-ledger/src/design-system/components/CloudDisconnectBanner.tsx": "b56fbfe85681f4f9acceeae97ed530a7803e33ba749e20a2199933670567f9eb",
+    "washi-ledger/src/design-system/components/RateShortcutFab.tsx": "407b298e48016619cc7f1f66dadb7eef2ca94f5a5a0673c764b0619ded1f4a87",
+    "washi-ledger/src/features/account/AccountPage.tsx": "87b50f00af5dff93793c937b4aeb1bc8d670d907a1d67c92657625aaf890d714",
+    "washi-ledger/src/features/auth/SignInPage.tsx": "889b5d5d75a9a93894bdc5a84f6e086586219a19fb3ffeabf250e3897a80d442",
+    "washi-ledger/src/features/auth/SignUpPage.tsx": "2156c38d114bd7dfae3be9475b04b1baa98e69b60c14e7819c4b45fc1417313b",
+    "washi-ledger/src/features/ledger/ReceiptPreviewSheet.tsx": "4b429307209993dea1d7031a46357167f6b2bdab67f22a782036ab20eefeafc9"
+  },
+  "audit": {
+    "sourceControls": 125,
+    "renderedPages": 90,
+    "controlInstances": 1368,
+    "descendantChecks": 4840
+  },
+  "previewChecks": 4,
+  "verification": "Chrome computed WebKit selection styles, cancellable DOM events and actual tap/hold. Native iOS system callout remains for device verification.",
+  "references": [
+    "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariCSSRef/Articles/StandardCSSProperties.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Node/selectstart_event"
+  ],
+  "syntheticData": true
+}

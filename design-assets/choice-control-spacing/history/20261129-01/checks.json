@@ -1,0 +1,45 @@
+{
+  "scope": "Production button guards across six themes and15 routes, editor/plain-content exceptions, actual tap/hold; choice spacing CSS is injected ONLY into isolated preview pages and is not integrated.",
+  "results": [
+    {
+      "name": "button and icon guards; editing/ordinary text preserved default",
+      "result": "passed"
+    },
+    {
+      "name": "button and icon guards; editing/ordinary text preserved nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "button and icon guards; editing/ordinary text preserved summer",
+      "result": "passed"
+    },
+    {
+      "name": "button and icon guards; editing/ordinary text preserved autumn",
+      "result": "passed"
+    },
+    {
+      "name": "button and icon guards; editing/ordinary text preserved winter",
+      "result": "passed"
+    },
+    {
+      "name": "button and icon guards; editing/ordinary text preserved winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "spacing proposal only winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "spacing proposal only winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "spacing proposal only winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "spacing proposal only winter-silver 320",
+      "result": "passed"
+    }
+  ]
+}

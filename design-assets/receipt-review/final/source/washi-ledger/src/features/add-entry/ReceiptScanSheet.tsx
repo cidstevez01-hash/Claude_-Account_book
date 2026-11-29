@@ -23,6 +23,7 @@ interface ReceiptScanSheetProps {
   onClose: () => void
   onConfirm: (pdf: Blob, fields: RecognizedReceiptFields) => Promise<boolean>
   pointsNote?: (fields: RecognizedReceiptFields) => string | null
+  paymentPreview?: (fields: RecognizedReceiptFields) => { recognized: string | null; matchedLabel: string | null; currentLabel: string | null }
 }
 
 function emptyFields(receiptId: string): RecognizedReceiptFields {
@@ -57,7 +58,7 @@ function createReceiptId(): string {
  * 原图兜底"这种中间状态了。
  *
  * 跟CategoryDetailSheet.tsx同一套底部弹层视觉规范(遮罩+从底部滑入的rounded-t卡片) */
-export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNote }: ReceiptScanSheetProps) {
+export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNote, paymentPreview }: ReceiptScanSheetProps) {
   const { t } = useI18n()
   const [stage, setStage] = useState<Stage>('scanning')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
@@ -230,6 +231,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   const reviewError = receiptReviewError(reviewEdits)
   const previewNote = resolvedFields && !reviewError
     ? withReceiptPointsNote(applyReceiptReviewEdits(resolvedFields, reviewEdits), pointsNote).noteText : review?.note
+  const payment = resolvedFields ? paymentPreview?.(resolvedFields) : null
 
   async function handleAiRecognize() {
     const canvas = resultCanvasRef.current
@@ -426,6 +428,14 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                       aria-invalid={reviewError === 'date'}
                       className="w-full min-w-0 max-w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface" />
                   </label>
+                  {payment && <section aria-label={t('receiptAiPayment')} data-receipt-payment-preview className="min-w-0 space-y-1">
+                    <p className="font-medium">{t('receiptAiPayment')}</p>
+                    <p className="break-words">{payment.recognized || t('receiptPaymentUnrecognized')}</p>
+                    <p className="text-sm text-action-ink break-words" role="status">
+                      {payment.matchedLabel ? `${t('receiptPaymentAutoSelect')}: ${payment.matchedLabel}`
+                        : `${t('receiptPaymentKeepCurrent')}${payment.currentLabel ? `: ${payment.currentLabel}` : ''}`}
+                    </p>
+                  </section>}
                   <label className="block min-w-0">
                     <span className="block font-medium mb-1">{t('receiptNotePreview')}</span>
                     <textarea value={previewNote ?? ''} rows={8} disabled={saving} onChange={e => editReview('note', e.target.value)}

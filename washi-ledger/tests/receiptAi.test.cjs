@@ -155,6 +155,15 @@ test('AI empty fields preserve earlier confirmed fields, valid AI fields can imp
   assert.throws(()=>client.mergeReceiptFields(before,{...after,receiptId:'different'}),/INVALID_RESULT/)
 })
 
+test('printed payment method reaches scan review and same-receipt merging', async () => {
+  const document = { createElement: () => ({ getContext: () => ({ drawImage() {} }), toDataURL: () => 'data:image/jpeg;base64,/9j/AAAA' }) }
+  const client = clientFor(async () => ({ receiptId: 'current', fields: fields({paymentMethod:'メルペイ'}) }), document)
+  const result = await client.recognizeReceiptAi({width:300,height:600}, 'current', new AbortController().signal)
+  assert.equal(result.fields.paymentMethod,'メルペイ')
+  assert.equal(client.mergeReceiptFields(result.fields,{...result.fields,paymentMethod:null}).paymentMethod,'メルペイ')
+  assert.equal(client.mergeReceiptFields(result.fields,{...result.fields,paymentMethod:'VISA'}).paymentMethod,'VISA')
+})
+
 test('retry reclassified as advertising or balance clears previously automatic point values', () => {
   const client=clientFor(()=>{}, {}), before={receiptId:'same',amount:900,printedAmount:1000,amountBasis:'before_points',date:null,storeName:'store',items:[],ocrRows:[],pointsEarned:17,pointsUsed:100,pointsUsedAmount:100}
   for(const context of ['promotion','balance']) {

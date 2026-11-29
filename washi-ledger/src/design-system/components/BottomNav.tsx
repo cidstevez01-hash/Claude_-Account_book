@@ -202,6 +202,7 @@ export function BottomNav() {
       <div ref={bubbleRef} className="tab-bubble" />
       {items.map((item) => (
         <NavLink
+          data-button-control
           key={item.to}
           to={item.to}
           end={item.to === '/'}

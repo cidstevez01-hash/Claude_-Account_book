@@ -34,7 +34,7 @@ export async function recognizeReceiptAi(canvas: HTMLCanvasElement, receiptId: s
     pointsEarned: result.pointsEarned, pointsUsed: result.pointsUsed, pointsUsedAmount: result.pointsUsedAmount,
     pointsEarnedContext: result.pointsEarnedContext, pointsUsedContext: result.pointsUsedContext,
     amountNeedsReview: result.amount != null && amount == null,
-    date: result.date, storeName: result.storeName,
+    date: result.date, storeName: result.storeName, paymentMethod: result.paymentMethod,
     items: receiptAiNoteLines(result, false), ocrRows: [result.totalEvidence, result.paymentEvidence].filter((x): x is string => !!x),
   } }
 }
@@ -71,6 +71,7 @@ export function mergeReceiptFields(previous: RecognizedReceiptFields | null, inc
     amountNeedsReview: printedAmount != null && amount == null,
     date: incoming.date ?? previous.date,
     storeName: incoming.storeName?.trim() ? incoming.storeName : previous.storeName,
+    paymentMethod: incoming.paymentMethod?.trim() ? incoming.paymentMethod : previous.paymentMethod,
     items: incoming.items.length ? incoming.items : previous.items,
     ocrRows: incoming.ocrRows.length ? incoming.ocrRows : previous.ocrRows,
   }

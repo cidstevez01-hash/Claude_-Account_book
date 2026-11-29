@@ -1,0 +1,16 @@
+/* Explicit descendants matter for font/image icons inside Safari controls. */
+:where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], [data-button-control]),
+:where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], [data-button-control]) * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none;
+}
+
+/* Preserve editing/selection even if an editable widget sits inside a control. */
+:where(button, [role="button"], [data-button-control]) :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]), textarea, select, [contenteditable]:not([contenteditable="false"]), [data-allow-selection]),
+:where(button, [role="button"], [data-button-control]) :is([contenteditable]:not([contenteditable="false"]), [data-allow-selection]) * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}

@@ -1,0 +1,1022 @@
+/* Noto Serif/Sans SC 走Google Fonts CDN(体量太大——1400+ CJK子集文件，早期脚手架阶段不值得
+   自建离线子集方案，先用CDN，后续如果要接Capacitor离线原生壳再评估要不要自建)。
+   Material Symbols Outlined走自托管(见下面@font-face)——这个字体图标集是用户明确要求缓存到
+   本地不依赖CDN的，体积小很多(一个变量字体文件)，值得现在就自托管。
+   @import必须在文件最前面(CSS规范要求，排在@import "tailwindcss"之前会报警告)。 */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "./button-interactions.css";
+@import "./themes/autumn.css";
+@import "./themes/winter.css";
+@import "./themes/winter-silver.css";
+@import "./themes/winter-controls.css";
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("./icons/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+/*
+  设计token——来源于design-assets/prototypes/washi-ledger-stitch-source-v2/
+  两份权威文档:
+  - washi_ledger_liquid_glass/DESIGN.md (整体Material3风格token结构/字体/圆角/间距规则)
+  - washi_ledger_markdown.md + icon_specification_document.md (主色/辅助色最终定案，
+    两份独立文档都写的是#d1665a/橄榄绿/芥末黄，覆盖掉DESIGN.md里没跟上迭代的旧primary值)
+*/
+@theme {
+  --color-surface: #fff8f5;
+  --color-surface-dim: #e9d6cc;
+  --color-surface-bright: #fff8f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1ea;
+  --color-surface-container: #fdeadf;
+  --color-surface-container-high: #f8e5da;
+  --color-surface-container-highest: #f2dfd4;
+  --color-surface-variant: #f2dfd4;
+  --color-on-surface: #231a13;
+  --color-on-surface-variant: #56423f;
+  --color-inverse-surface: #392e27;
+  --color-inverse-on-surface: #ffede4;
+  --color-outline: #85736d;
+  --color-outline-variant: #dcc0bc;
+
+  --color-background: #fff8f5;
+  --color-on-background: #231a13;
+
+  /* 复古红——主色，见上面文档来源说明 */
+  --color-primary: #d1665a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #bb554a;
+  --color-on-primary-container: #fffbff;
+  --color-inverse-primary: #ffb4aa;
+  --color-primary-fixed: #ffdad5;
+  --color-primary-fixed-dim: #ffb4aa;
+  --color-on-primary-fixed: #410001;
+  --color-on-primary-fixed-variant: #7f2921;
+
+  /* App顶部大标题("记账本")专用色——默认主题直接沿用--color-primary，不单独指定
+     颜色也没差别；单独拆出这个token是给"怀旧"主题用的，那边标题需要比--color-primary
+     更深一档、但--color-primary这个变量本身(按钮/Tab下划线/次要文字等一大堆地方在用)
+     不能跟着一起变深，两者用途不一样，不能共用同一个变量 */
+  --color-app-title: var(--color-primary);
+
+  /* 记一笔悬浮按钮("+")图标专用色——默认主题直接沿用--color-on-primary，不单独指定
+     颜色也没差别；单独拆出给"怀旧"主题用，那边--color-on-primary本身(登录/提交等
+     一大堆按钮的文字颜色，需要在浅绿底色上保证可读对比度，不能是白色)保持深绿，
+     只有这个"+"图标单独要求改白色，两者用途不一样，不能共用同一个变量 */
+  --color-fab-icon: var(--color-on-primary);
+
+  /* B-51：日期区间选择器选中日期的数字专用色——不能直接用--color-on-primary(白色)，
+     实测过对比度：白字在#d1665a上只有约3.65:1，14px小字号远达不到WCAG小字号AA
+     标准(4.5:1)，真机截图反馈"几乎看不清"。跟--color-app-title同样的道理，不能直接
+     改--color-on-primary本身(还有12个文件在用，按钮/大文字上白字本来是够看的，问题
+     只在这种小字号场景)，单独开一个场景专用token，三套主题各自实测过对比度：默认/
+     夏·花火共用这个近黑暖棕色(约5:1+)，怀旧主题的--color-on-primary本身已经是深棕
+     (#6a2f14，4.74:1)够用，不用单独覆盖 */
+  --color-selected-day-ink: #241209;
+
+  /* Functional controls can use readable ink without darkening decorative accents. */
+  --color-action: var(--color-primary);
+  --color-on-action: var(--color-on-primary);
+  --color-action-ink: var(--color-primary);
+  --color-choice-fill: var(--color-primary-fixed);
+  --color-choice-border: var(--color-primary);
+  --color-choice-ink: var(--color-primary);
+  --color-range-day-ink: var(--color-selected-day-ink);
+
+  /* B-62→B-63续：日历页月历格子"热力图"背景专用色——B-59~B-61来回折腾了好几轮
+     (同色系撞色→改中性on-surface丢了红/绿区分→改--color-outline中性灰，用户反馈
+     还是看不清)。B-62第一次让Stitch出6组候选配色给用户直接挑，用户选的"クールブルー
+     グレー"(#dbe4ea/#1e2c45)落代码后用户反馈"完全和背景重叠了"——排查发现Stitch的
+     对比图是独立实色色块摆在中性背景上看，跟代码里实际"低透明度叠加在格子自己的
+     底色上"是两种完全不同的观感，色块对比图里看着清楚，叠加到真实格子底色上(默认
+     主题接近白、夏主题接近深藏青)反而被底色吃掉了——拿错的测试方式误导了选择，不是
+     用户的问题。B-63改成直接用代码里真实的color-mix公式(45%强度+真实格子底色)
+     现场渲染对比图，新增两组亮度/饱和度都明显区别于两套主题底色的候选(深炭灰/
+     暖棕)，用户选中"暖棕"方向——默认主题#c4a992、夏主题#5c4632，这次是所见即所得
+     验证过的，不是色块对比出来的。"怀旧"主题Stitch没单独出对比图，用default同一个
+     值(怀旧主题底色#fffdf8跟default#fff8f5亮度/色温接近，同一个暖棕色调感知上
+     不会有明显差异) */
+  --color-calendar-heat: #c4a992;
+
+  /* R-41：带色高亮的正文超链接(比如小票列表每一行的"凭证N")专用token——不能直接
+     用--color-primary本身，实测WCAG对比度：默认主题primary(#d1665a)在最常见的卡片
+     底色surface-container-lowest(#ffffff)上只有约3.65:1，不够14px正文小字号的AA
+     标准(4.5:1)；"怀旧"主题更糟，primary(#ff9459)在该主题底色(#fffdf8)上只有约
+     2.14:1，远不够——这正是B-51当初踩过的同一类问题(直接拿--color-primary/
+     --color-on-primary原值套到新场景，没对着实际背景重新量一遍对比度)，这次改成
+     一开始就建独立token，不是等真机反馈再来回修。默认主题用color-mix(primary 80%
+     黑20%)压暗到约5.33:1；"怀旧"/"夏·花火"两个主题各自覆盖(见下方两处)，不能共用
+     同一个固定值——怀旧底色接近白、primary本身是浅橙，要压得更暗；夏主题底色是深
+     藏青，必须反向调亮而不是压暗 */
+  --color-link: color-mix(in srgb, var(--color-primary) 80%, black 20%);
+
+  /* 支出/收入专用固定色系——用户明确要求：不管主题怎么换，支出永远是红色系、收入
+     永远是绿色系，主题最多只能调深浅，不能整个换色相。之前BalanceCard/
+     CategoryDonutCard这些地方直接复用--color-primary/--color-secondary显示支出/收入
+     金额，默认主题凑巧primary本来就是红、secondary本来就是绿，所以看不出问题；一旦
+     "怀旧"主题把--color-primary换成别的色相(浅绿/珊瑚橙这些实验)，支出数字会跟着
+     被带偏。拆成独立token，默认主题原样沿用现有红/绿，"怀旧"主题这两个token不跟随
+     --color-primary/--color-secondary的实验，单独固定住 */
+  --color-expense: var(--color-primary);
+  --color-income: var(--color-secondary);
+
+  /* 收入——B-03：这里之前用#4a6741(深橄榄绿)，跟旧仓库index.html实际用的--jade
+     (#7a9b6e，偏亮的青瓷绿)不是同一个值，导致仪表盘收入数字/point胶囊看起来太深。
+     改成跟旧App完全一致的#7a9b6e */
+  --color-secondary: #7a9b6e;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c9edba;
+  --color-on-secondary-container: #4d6c44;
+  --color-secondary-fixed: #c9edba;
+  --color-secondary-fixed-dim: #add09f;
+  --color-on-secondary-fixed: #052103;
+  --color-on-secondary-fixed-variant: #314e28;
+
+  /* 芥末黄——交通/特定分类强调色 */
+  --color-tertiary: #8b6b00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #946f00;
+  --color-on-tertiary-container: #fffbff;
+  --color-tertiary-fixed: #ffdf9e;
+  --color-tertiary-fixed-dim: #f2bf48;
+  --color-on-tertiary-fixed: #261a00;
+  --color-on-tertiary-fixed-variant: #5b4300;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* B-XX：日历页祝日标红之前直接复用--color-error，"祝日"和"错误"本来就是
+     两个不相关的语义，只是凑巧共用了同一个Material标准红——跟--color-link/
+     --color-calendar-heat这些专用token同一个理由，拆成独立token。默认主题
+     这个颜色本身对比度已经够(≥5.75:1)，先保持原值，真正要调的是summer主题
+     那份(见下面[data-theme="summer"]里的说明) */
+  --color-holiday: #ba1a1a;
+
+  --font-serif: "Noto Serif SC", serif;
+  --font-sans: "Noto Sans SC", sans-serif;
+
+  /* DESIGN.md定义的字号规范 */
+  --text-hero-balance: 38px;
+  --text-headline-lg: 26px;
+  --text-headline-md: 19px;
+  --text-input-amount: 32px;
+  --text-stat-figure: 18px;
+  --text-entry-amount: 16px;
+  --text-body-lg: 15px;
+  --text-body-md: 14px;
+  --text-tab-label: 11px;
+  --text-label-caps: 12px;
+
+  --radius-base: 4px;
+  --radius-DEFAULT: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --spacing-base: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-gutter: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-safe-bottom: 90px;
+}
+
+/* "怀旧"主题(R-14)——保持布局/组件结构完全不变，只覆盖设计token本身，让颜色/背景
+   回到旧仓库index.html"基本"主题(:root那份，不是summerB花火皮肤)的真实取值：
+   --paper#F7F1E7/--card#FFFDF8/--ink#3a2f28/--ink-soft#a99c86/--grid#e7dcc4/
+   --grid-bg#e3e7dd。primary(#d1665a=--seal)/secondary(#7a9b6e=--jade)默认主题本来就
+   已经跟旧App对齐(见上面@theme块B-03那条注释)，这里不用重复覆盖；只需要重新覆盖
+   surface/文字/描边/背景这几组——default主题这几组是偏冷调的浅粉白(#fff8f5)配深棕黑
+   (#231a13)，跟旧App暖调米黄纸(#F7F1E7)配浅棕墨(#3a2f28)是完全不同的两套基调，
+   这正是这次要改的地方。用[data-theme="nostalgia"]属性选择器(比默认:root的
+   :root{@theme块}特异性更高)覆盖，由useSettings.tsx里的effect根据
+   settings.themeSkin写到<html>根元素上。 */
+:root[data-theme="nostalgia"] {
+  --color-surface: #f7f1e7;
+  --color-surface-dim: #ecdfc7;
+  --color-surface-bright: #f7f1e7;
+  --color-surface-container-lowest: #fffdf8;
+  --color-surface-container-low: #fbf6ea;
+  --color-surface-container: #f5eedf;
+  --color-surface-container-high: #f0e7d3;
+  --color-surface-container-highest: #e3e7dd;
+  --color-surface-variant: #e7dcc4;
+  --color-on-surface: #3a2f28;
+  --color-on-surface-variant: #a99c86;
+  --color-inverse-surface: #3a2f28;
+  --color-inverse-on-surface: #f7f1e7;
+  --color-outline: #a99c86;
+  --color-outline-variant: #e7dcc4;
+
+  --color-background: #f7f1e7;
+  --color-on-background: #3a2f28;
+
+  /* 怀旧主题的主色——改成用户指定的#FF9459(浅橙)。container/fixed/app-title这几个
+     "深浅"衍生值走color-mix()公式，只跟着--color-primary这一个值走，这次只手动改了
+     primary这一行 + on-primary系列这几个"对比色"(算过对比度，白字在#FF9459上只有
+     ~2.2:1不够，还是要深色，具体深浅跟着新橙色重新调了一版，不是公式自动出的) */
+  --color-primary: #ff9459;
+  --color-primary-container: color-mix(in srgb, var(--color-primary) 82%, black 18%);
+  --color-inverse-primary: color-mix(in srgb, var(--color-primary) 55%, white 45%);
+  --color-primary-fixed: color-mix(in srgb, var(--color-primary) 25%, white 75%);
+  --color-primary-fixed-dim: color-mix(in srgb, var(--color-primary) 60%, white 40%);
+
+  /* on-primary系列不能用同样的"混黑/混白固定比例"公式——这几个是"对比色"，不是
+     "深浅"：不同色相本身明暗不同，浅色主色要配深色对比色、深色主色要配浅色对比色，
+     选深还是选浅是个独立判断(算过对比度，见下方说明)，跟"深多少/浅多少"这种线性
+     深浅关系是两件事，所以保留手动指定，不能公式化 */
+  --color-on-primary: #6a2f14;
+  --color-on-primary-container: #fffbff;
+  --color-on-primary-fixed: #431400;
+  --color-on-primary-fixed-variant: #8a4420;
+
+  /* 大标题("记账本")+头部两个图标——"深浅配方"的一种，同样公式化：主色混黑25%
+     (原来45%太高，橙色被压得发浑发褐，看起来像换了个不相关的棕色，不像"同一个
+     橙色的深色版"，降到25%保留更多原色相)。换色相后这里自动跟着变深，不用再
+     单独手调 */
+  --color-app-title: color-mix(in srgb, var(--color-primary) 75%, black 25%);
+
+  /* 记一笔悬浮按钮"+"图标——跟on-primary同类，是"对比色"选择(这次要求白色)，不是
+     深浅公式，换色相后如果对比度不够需要单独重新判断，不会跟着--color-primary公式走 */
+  --color-fab-icon: #ffffff;
+
+  /* B-51：这个主题的--color-on-primary(#6a2f14)本身已经是深棕对比色，实测跟这个
+     主题的--color-primary(#ff9459)对比度约4.74:1，够用，不用再单独覆盖 */
+  --color-selected-day-ink: var(--color-on-primary);
+
+  /* 支出固定用默认主题原本的复古红，不跟着上面--color-primary这次的珊瑚橙实验走——
+     用户明确要求支出/收入的色相固定，主题只能调深浅。收入本来就没改过
+     --color-secondary，不用单独覆盖--color-income */
+  --color-expense: #d1665a;
+
+  /* R-41：这个主题的primary(#ff9459浅橙)比默认主题更浅，混黑20%还是不够(实测
+     约2.64:1)，这个主题单独加大到混黑35%，实测在该主题卡片底色(#fffdf8)上约
+     4.74:1，刚过AA标准 */
+  --color-link: color-mix(in srgb, var(--color-primary) 65%, black 35%);
+
+  /* 跟默认主题一样，这个浅色背景上原本的--color-error本身对比度已经够(实测
+     ≥6.36:1)，--color-holiday保持同一个值，不用重新调 */
+  --color-holiday: #ba1a1a;
+}
+
+/* R-29："夏 · 花火"主题——移植旧仓库index.html的data-skin="summerB"：深藏青底配
+   朱红/金黄/翡翠绿，色值照抄旧App :root[data-skin="summerB"]那一行(--paper#101B33/
+   --card#1A2C4D/--ink#F0E9D8/--ink-soft#93A6C4/--seal#E85D4A/--seal-soft#F2967F/
+   --jade#4FD1A5/--grid#2A3D63/--grid-bg#1F3155/--accent#F2C94C)，一一对应到新App
+   token名；深浅衍生值仍走color-mix()公式(跟怀旧主题同一套写法)，只有--color-on-primary
+   是手动指定(旧App.save-btn同类按钮在--seal底上直接用了白字，对比度够，不用像
+   怀旧那样另外调深色对比色)。这是当前唯一带动态背景的主题——发光描边只是配色的一部分，
+   真正的星空+烟花canvas动效见FireworksBackground.tsx，挂在App.tsx根部而不是这里 */
+:root[data-theme="summer"] {
+  --color-surface: #101b33;
+  --color-surface-dim: #0c1526;
+  --color-surface-bright: #1a2c4d;
+  --color-surface-container-lowest: #1a2c4d;
+  --color-surface-container-low: #182742;
+  --color-surface-container: #16233b;
+  --color-surface-container-high: #142035;
+  --color-surface-container-highest: #1f3155;
+  --color-surface-variant: #1f3155;
+  --color-on-surface: #f0e9d8;
+  --color-on-surface-variant: #93a6c4;
+  --color-inverse-surface: #f0e9d8;
+  --color-inverse-on-surface: #101b33;
+  --color-outline: #93a6c4;
+  --color-outline-variant: #2a3d63;
+
+  --color-background: #101b33;
+  --color-on-background: #f0e9d8;
+
+  --color-primary: #e85d4a;
+  --color-primary-container: color-mix(in srgb, var(--color-primary) 82%, black 18%);
+  --color-inverse-primary: color-mix(in srgb, var(--color-primary) 55%, white 45%);
+  --color-primary-fixed: color-mix(in srgb, var(--color-primary) 25%, white 75%);
+  --color-primary-fixed-dim: color-mix(in srgb, var(--color-primary) 60%, white 40%);
+
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fffbff;
+  --color-on-primary-fixed: #431400;
+  --color-on-primary-fixed-variant: #8a4420;
+
+  /* 大标题+头部图标——同样公式化，混黑25%(照怀旧主题同一档比例) */
+  --color-app-title: color-mix(in srgb, var(--color-primary) 75%, black 25%);
+
+  --color-fab-icon: #ffffff;
+
+  /* B-51：这个主题的--color-on-primary是白色，跟--color-primary(#e85d4a)实测对比度
+     只有约3.44:1，14px小字号的日期数字远达不到WCAG小字号AA标准(4.5:1)，真机截图
+     反馈"几乎看不清"，是这次要修的bug本体。换成近黑暖棕，实测对比度约5.49:1 */
+  --color-selected-day-ink: #241209;
+
+  /* B-62→B-63：日历热力图背景，第一轮选的"紺青ブルーグレー"跟格子底色重叠看不清
+     (真机反馈"完全和背景重叠了")，改成真实叠加公式现场对比后选的"暖棕"方向 */
+  --color-calendar-heat: #5c4632;
+
+  /* 收入沿用--color-secondary(下面改成--jade #4FD1A5，还是绿色系，只是更亮更青，
+     跟"支出/收入色相固定"这条规则不冲突)；支出照怀旧主题同一个做法，固定用默认
+     主题原本的复古红，不跟--seal(旧App里这两者本来就是分开的两套语义) */
+  --color-secondary: #4fd1a5;
+  --color-expense: #d1665a;
+
+  /* R-41：这个主题底色是深藏青(#1a2c4d)，跟默认/怀旧两个浅色底主题方向相反——
+     要把primary调亮而不是压暗，混白15%，实测在该主题卡片底色上约4.81:1 */
+  --color-link: color-mix(in srgb, var(--color-primary) 85%, white 15%);
+
+  /* 金黄强调色——旧App--accent，新App目前没有单独消费这个token的地方，先占位
+     覆盖，以后要用金黄强调随时能接 */
+  --color-tertiary: #f2c94c;
+
+  /* B-XX：日历页祝日标红之前直接复用--color-error(#ba1a1a)，这个深藏青底色上
+     实测只有2.1~2.65:1(WCAG小字号AA标准4.5:1)，暗红叠暗底看不清——跟B-51/
+     B-62→B-63同一类"token没跟着这个深色主题重新调"的问题。不能简单"错误红+白"
+     往亮了混(实测会偏冷粉色，跟"夏·花火"暖色调不搭)，改成分两步：先用错误红
+     混一点金黄--color-tertiary提暖出朱红色(70%错误红+30%金黄)，再混白提亮到
+     够对比度(60%朱红+40%白)，兼顾"读起来还是红(跟日历祝日/日曜日标红的惯例
+     一致)"和"色相暖、贴这个主题"。Python算过WCAG对比度：格子无数据(对
+     #101b33)7.15:1、格子有数据(对#1a2c4d)5.81:1、最坏情况——选中这天同时是
+     当月最重热力格子(对45%--color-calendar-heat叠加的背景)4.85:1，都留了余量 */
+  --color-holiday: #e0957f;
+
+  /* 记一笔主FAB的发光描边——照旧App.fab{box-shadow:0 0 16px -2px seal, 0 3px 0
+     seal-soft}搬，DashboardPage.tsx的inline style读这个变量、没定义时退回默认/
+     怀旧主题原本的压印投影 */
+  --shadow-main-fab:
+    0 0 16px -2px var(--color-primary), 0 3px 0 color-mix(in srgb, var(--color-primary) 70%, white 15%);
+}
+
+/* 星空闪烁——照旧App同名keyframes搬，FireworksBackground.tsx里带fw-star-tw类的
+   那批星星(每6颗取1颗)用这个做微弱的明暗闪烁，不是全部星星一起闪 */
+@keyframes fwstartw {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.fw-star-tw {
+  animation: fwstartw 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-star-tw {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* B-XX：路由切换入场渐显——见App.tsx的AnimatedRoutes，用location.pathname当key
+   逼React重新挂载这层包裹div，触发这个动画，把"硬切换页面"缓和成短渐显，跟主题
+   无关，全局适用 */
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.route-fade {
+  /* B-XX：用户反馈200ms太快、不够平缓，改成320ms+更"沉稳"的缓动曲线(标准material
+     ease-out，前段走得快、收尾放缓，比线性ease-out更有"落定"的感觉) */
+  animation: route-fade-in 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-fade {
+    animation: none;
+  }
+}
+
+/* B-XX：页面跳转"一跳一跳"根因修复——.route-fade是"旧页面瞬间卸载、新页面单独
+   淡入"，两段动画完全不重叠，感觉是硬切再补一下(见hooks/useAppNavigate.ts的
+   完整说明)。改用浏览器原生View Transitions API做真正的新旧内容交叉淡出淡入
+   (支持的机型走这条路，RouteFade.tsx会跳过自己的.route-fade，把这件事完全交给
+   浏览器；不支持的机型.route-fade原样兜底，两套不会同时生效)。
+   默认的::view-transition-old(root)/new(root)就是一次简单交叉淡出淡入，这里只是
+   把动画时长/缓动曲线跟.route-fade对齐(320ms + 同一条material ease-out曲线)，
+   保持全站过渡节奏统一，不引入新的动效语言(用户明确说了不需要改成滑动/弹出卡片
+   这类新样式，只是要把现有的淡入淡出做平滑) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* 底部导航胶囊/汇率悬浮入口这两个"应该感觉持续存在、不随页面切换重新出现"的常驻
+   元素(每次切页面其实都是全新DOM实例，见BottomNav.tsx/AppLayout.tsx的说明)，如果
+   不特殊处理，会被上面::view-transition-old/new(root)那层默认的整页交叉淡出淡入
+   一起卷进去——旧实例淡出、新实例淡入，两次几乎一样的画面叠在一起，视觉上是"闪一
+   下"而不是"一直在那里"。给它们各自固定的view-transition-name，浏览器就会把新旧
+   两个实例当成"同一个元素在变化"处理(位置/尺寸配对着做平滑过渡而不是交叉淡出淡入)，
+   底部导航栏自己那套Web Animations气泡滑动动画不受干扰，照常运行 */
+.bottom-nav-shell {
+  view-transition-name: bottom-nav-vt;
+}
+.rate-fab-shell {
+  view-transition-name: rate-fab-vt;
+}
+
+/* Winter snowfall is a persistent live sibling, never an old page snapshot.
+   Capture only page content so the transparent artwork keeps moving beneath it. */
+:root:is([data-theme="winter"], [data-theme="winter-silver"]) {
+  view-transition-name: none;
+}
+:root:is([data-theme="winter"], [data-theme="winter-silver"]) [data-route-transition-content] {
+  view-transition-name: winter-page-content;
+}
+::view-transition-old(winter-page-content),
+::view-transition-new(winter-page-content) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* B-XX："夏 · 花火"图标光效——图标形状(lib/iconGlyphs.ts)、颜色(IconGradientDefs.tsx
+   共享渐变)、发光(这里)三层分开维护，改一层不牵连另外两层。这两个class只会在
+   ThemeIcon/IconEffects.tsx判断出summer主题时才被React渲染出来，不靠CSS选择器
+   门控——没有summer主题就不会有.icon-ring-glow/.icon-bare-glow这两个节点存在。
+   有圈组(.icon-ring-glow)：贴着真实UI本来就有的常驻圆形背景外沿发光；
+   裸图标组(.icon-bare-wrap+.icon-bare-glow+.icon-bare-crisp)：真实UI这个位置没有
+   常驻圆形容器，不画假圆圈，改成同一份图标形状复制一层模糊叠底当发光，光晕贴着
+   图标本身轮廓 */
+.icon-ring-glow {
+  /* 调用方真实图标容器的尺寸(px数字，不带单位)——SettingsPage行是40(w-10)，
+     不用每处都传；头像(w-7=28px)等非40px场景通过inline style覆盖，见下方
+     mask-image那段B-46续(第11轮)说明 */
+  --icon-size: 40px;
+  position: absolute;
+  inset: -13px;
+  border-radius: 50%;
+  /* B-46续(第4轮)：前两轮只调过渐变的颜色相位/透明度数值，但没发现真正的结构问题——
+     这层.icon-ring-glow跟图标容器自己的实心背景是同一个层叠上下文，渐变从圆心(0%)
+     就开始有实色，容器自己的纯色背景垫在下面，会被这层渐变直接盖过去，圆圈本身的
+     颜色被染红，不是"贴着外沿发光、圆圈内部保持原样"。40px图标容器+inset:-9px，
+     光晕层实际是58px，圆圈边缘对应这个box半径的~69%处——渐变前69%必须完全透明，
+     什么颜色都不画，只有超出圆圈本体的部分才是真正的发光环，这样圆圈自己的实色
+     背景才不会被这层盖住
+     B-46续(第5轮)：上一版把发光环带做得太窄(78%附近一小段)，blur(5px)对这么窄的
+     一圈色带稀释效果太强，实际渲染出来跟没有发光差不多
+     B-46续(第6轮)：拿design-assets/icons/summer-fireworks-icon-effects/final/
+     design-reference.html这份最初确认稿实际渲染出来核对过，发现两处跟真实App不同：
+     ①确认稿的演示徽章是72px(.badge)，真实App这些位置的图标容器只有40px(w-10)——
+     同一个blur(5px)套在小一倍多的容器上，blur这个固定像素值的稀释效果占比大得多，
+     同样的渐变数值在小尺寸下看起来弱很多。②确认稿用z-index更高的.badge::before
+     不透明圆盖住发光层中心，可见部分保留了原始渐变靠近圆心那一段还比较高的不透明
+     度；这里是反过来让渐变本身在圆内保持透明，为了达到同等亮度，环带起始处的不
+     透明度要给得更高
+     B-46续(第7轮)：上一轮(0.85峰值+blur 3px)真机/截图放大确认后，用户反馈依然
+     "看不到任何光晕"——不是完全没有，是绝对亮度和可见范围都还差得远，不能再小步
+     试探。这次一次性把参数拉满：inset从-9px加到-13px(40px图标的光晕直径从58px
+     增加到66px，环带本身有更多物理像素可以铺开，不会被blur吃掉)，环带峰值不透明
+     度提到0.95(接近不透明)，起始点跟着新的圆圈边缘比例(20/33≈61%)重新计算，从
+     58%起步、68%到峰值
+     B-46续(第8轮)：DOM实测截图核对发现绿圈(真实图标边缘)和光晕可见起点之间有一圈
+     明显空白，比例对不上。真正原因：radial-gradient(circle, ...)不带显式size
+     关键字时默认是farthest-corner(到方形box对角线的距离)，不是我一直以为的
+     "box半宽/半径"(closest-side)——这个box是正方形，对角线是半宽的√2≈1.414倍，
+     等于我写的每一个百分比stop都被悄悄拉长了41%，"58%"实际渲染在半宽*1.414*0.58
+     ≈半宽*0.82的位置，比真实图标边缘(半宽*0.61)远得多，中间那圈自然是空的。
+     显式加上closest-side，让百分比按box半宽算，不再按对角线算，这样前几轮算的
+     58%/68%这些数字才会落在真正设计的位置上
+     B-46续(第9轮)：改完closest-side后还是有极少量色彩漏进真实图标圆圈内部——
+     真实边缘在半宽的60.6%处(20/33)，但58%这个透明终点比60.6%还靠内，58%~
+     60.6%这一小段(约0.5px)渐变已经开始爬升，颜色会画在圆圈真实范围以内。改成
+     从75%才开始有颜色(留够余量确保零渗色)，85%到峰值——但这一改，"零渗色"和
+     "紧贴边缘"变成两个互相矛盾的要求：靠blur(3px)本身天然对称扩散的特性，渐变
+     切换点不管放在哪，只要图案本身是"模糊后才显示"，就没法同时做到"边缘内绝对
+     零色"又"边缘外零空白"——往外挪保安全垫，必然在边缘外side也留一段空白
+     B-46续(第10轮)：用户反馈这版又出现"光晕和圆圈之间有留白"，两个要求的根本
+     矛盾在这里终于要解决——改用mask-image而不是单纯堆渐变+blur。mask是在
+     background的blur渲染结果算出来之后再裁切一次，裁切边界本身不受blur影响，
+     可以做到硬边界：真实边缘(60.6%)以内的像素，不管background那层渐变本身
+     算出来是什么颜色/哪怕blur把颜色糊过去了，mask都会把它强制归零(完全隐藏)；
+     真实边缘以外则完全保留。这样background渐变可以放心从很靠近圆心的地方就
+     开始给色(现在从35%起步、55%到峰值，比之前更早更亮)，反正mask会把55%之前
+     那段全部裁掉，不用再靠"渐变起点足够晚"这种间接方式凑安全垫，也就不会再有
+     多余的空白间隙。mask-image用同一个closest-side坐标系，60.6%是真实硬边界，
+     只留极小的0.2个百分点做抗锯齿柔化(不是视觉上的过渡带，只是防止裁切边缘
+     出现锯齿)
+     B-46续(第11轮)：头像(AppLayout.tsx，w-7 h-7=28px)复用这个class后又出现
+     "光晕和头像之间有留白"——根因：60.6%/60.8%这两个mask硬边界是按40px图标
+     算出来的百分比(20px真实半径 / 33px光晕盒子半径)，但inset:-13px是固定像素，
+     换成28px的头像，光晕盒子半径变成27px，真实半径14px只占27px的51.9%，
+     mask还卡在60.6%——等于卡在27*0.606≈16.4px处，比头像真实边缘14px多留了
+     2.4px的死区，这段就是留白。改成--icon-size自定义属性(默认40px，调用方
+     按各自真实图标尺寸覆盖)，mask边界直接写成calc(var(--icon-size)/2)这个
+     绝对像素值(不再算百分比)，不管容器多大，裁切点永远精确落在
+     var(--icon-size)/2这个真实半径上——40px图标算出来正好是20px，跟原来的
+     60.6%×33px完全等值(不是新行为，只是把它从"依赖box尺寸的百分比"换成
+     "只依赖图标真实尺寸的绝对值"，两种写法对40px这个原有场景结果一致，但
+     对28px这种新尺寸就不会再错)。background渐变的55%/100%不用同步改——
+     这两个点只决定光晕环本身的亮度分布观感，不承担"贴边零留白"这个硬性
+     要求，真正的硬边界全靠mask */
+  background: radial-gradient(
+    circle closest-side,
+    rgba(232, 93, 74, 0) 0%,
+    rgba(232, 93, 74, 0.95) 55%,
+    rgba(232, 93, 74, 0) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 0,
+    transparent calc(var(--icon-size) / 2),
+    white calc(var(--icon-size) / 2 + 0.2px),
+    white 100%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 0,
+    transparent calc(var(--icon-size) / 2),
+    white calc(var(--icon-size) / 2 + 0.2px),
+    white 100%
+  );
+  filter: blur(3px);
+  z-index: 0;
+  pointer-events: none;
+  animation: icon-glow-breathe 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.icon-bare-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.icon-bare-glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: blur(4px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: icon-glow-breathe 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.icon-bare-crisp {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+@keyframes icon-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-ring-glow,
+  .icon-bare-glow {
+    animation: none;
+  }
+}
+
+/* B-XX：萤火虫装饰——只用在语言/货币这两个最早定稿的有圈图标上(设计稿里"着せ替え"
+   行等后补的位置没有这个)，暖色光点绕着圆形容器游走。每个萤火虫两个独立动画：
+   位置(firefly-wander-*，游走轨迹)+发光(firefly-glow，透明度)，各自用负delay让
+   刚挂载就已经"游到一半/亮到一半"，不是全部从同一帧同步起跳——固定几套预设参数
+   而不是运行时JS随机生成，保持结果确定、方便复测，见IconEffects.tsx的Firefly。
+   渐变末端跟icon-ring-glow同一个坑，写死rgba到0而不是字面量transparent，避免
+   fade时颜色被拉向黑色糊成一片 */
+.firefly {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 178, 0.95) 0%,
+    rgba(255, 200, 140, 0.55) 55%,
+    rgba(255, 200, 140, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+@keyframes firefly-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  38% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.15;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+@keyframes firefly-wander-a {
+  0% {
+    transform: translate(-15px, 7px);
+  }
+  25% {
+    transform: translate(9px, -13px);
+  }
+  50% {
+    transform: translate(17px, 9px);
+  }
+  75% {
+    transform: translate(-7px, 15px);
+  }
+  100% {
+    transform: translate(-15px, 7px);
+  }
+}
+@keyframes firefly-wander-b {
+  0% {
+    transform: translate(13px, -9px);
+  }
+  25% {
+    transform: translate(-17px, -5px);
+  }
+  50% {
+    transform: translate(-10px, 13px);
+  }
+  75% {
+    transform: translate(15px, 11px);
+  }
+  100% {
+    transform: translate(13px, -9px);
+  }
+}
+@keyframes firefly-wander-c {
+  0% {
+    transform: translate(1px, -17px);
+  }
+  30% {
+    transform: translate(-15px, 5px);
+  }
+  60% {
+    transform: translate(13px, 13px);
+  }
+  100% {
+    transform: translate(1px, -17px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .firefly {
+    display: none;
+  }
+}
+
+/* "夏 · 花火"卡片/图标/FAB发光描边——照旧App对应选择器逐条搬，色值换成上面
+   :root[data-theme="summer"]刚定义的token，box-shadow公式(颜色/透明度/扩散半径)
+   跟旧App完全一致，不是重新设计的一套 */
+/* 卡片透明——用户要求试一版：星空/烟花常驻在背景，卡片底色如果还是不透明的
+   --color-surface-container-lowest(#1A2C4D)，卡片区域会完全盖住背景动效，跟别的
+   主题没区别。这两个类本身只定义描边(见.ledger-card/.entry-card原始定义)，背景色
+   是调用处Tailwind的bg-surface-container-lowest工具类给的，这里用同名class选择器
+   在summer主题下覆盖成半透明+毛玻璃，选择器优先级/书写顺序在Tailwind utility层
+   之后，能正常覆盖(跟border-color那行已经在用的覆盖方式一致) */
+[data-theme='summer'] .ledger-card {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 55%, transparent) !important;
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow:
+    0 0 22px -4px color-mix(in srgb, var(--color-primary) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 20%, transparent) inset;
+}
+[data-theme='summer'] .entry-card {
+  border-color: var(--color-outline-variant);
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 55%, transparent) !important;
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 0 10px -3px color-mix(in srgb, var(--color-secondary) 40%, transparent);
+}
+[data-theme='summer'] .points-chip {
+  text-shadow: 0 0 6px color-mix(in srgb, var(--color-secondary) 55%, transparent);
+}
+/* R-XX：汇率换算页(换算卡片+走势图卡片)从来没接入过这套夏·花火液态玻璃/发光效果——
+   不复用.ledger-card/.entry-card这两个类，因为它们各自的(非summer)基础定义带着
+   专属于结余卡片/记账条目的不对称圆角/描边，套到汇率页的卡片上会在其他主题下
+   也跟着变形；单独开一个只在summer主题下生效的类，不影响默认/怀旧两个主题下
+   这两张卡片本来的Tailwind样式(border-dashed rounded-xl等)。发光公式照抄
+   .ledger-card的summer版本，保持跟其他卡片同一套视觉语言 */
+[data-theme='summer'] .rate-card {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 55%, transparent) !important;
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow:
+    0 0 22px -4px color-mix(in srgb, var(--color-primary) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 20%, transparent) inset;
+}
+/* 只挑h1标题——.papercut-text-shadow这个类在新App里同时贴在标题和头部图标按钮上
+   (旧App里两者是分开的两个类，.papercut只用在标题)，这里只narrow到h1，不连图标
+   按钮一起变金黄 */
+[data-theme='summer'] h1.papercut-text-shadow {
+  color: var(--color-tertiary);
+  text-shadow:
+    0 0 6px var(--color-tertiary),
+    0 0 16px color-mix(in srgb, var(--color-primary) 60%, transparent);
+}
+
+/* html/body/#root钉死height:100%+overflow:hidden——外壳整个固定，不滚动。每个页面
+   自己的根容器是position:fixed;inset:0(见AppLayout.tsx等)，真正会滚动的只有页面
+   内部的<main>(overflow-y:auto)，body/html本身不再承担滚动职责。这样处理是因为
+   body本身一旦可滚动，真机WKWebView做rubber-band回弹时会露出body/html未着色的
+   原生画布(默认白色)，之前"一滚动就白屏"的坑就是这么来的——现在body压根不可滚动，
+   连回弹的空间都没有，从根上避免这个问题，不用再靠背景色兜底猜。 */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-on-background);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* R-27自绘日历——年/月快速跳转两个独立页面跟日历页之间来回切换是弹出页面覆盖(不是
+   同一个DOM原地变化)，直接切换会显得生硬。照Windows日历控件"钻取"的缩放效果：往下
+   钻(年→月、月→日)从略小+半透明放大到位，往上跳(点标题回全局视图)反过来从略大+
+   半透明缩小到位，用方向区分"聚焦"和"回看"这两种不同操作意图。纯CSS一次性入场动画，
+   不用额外动画库——每次page切换，对应分支的div都是全新mount(不是复用同一个节点)，
+   animation天然会重新播放，不需要手动重置 */
+@keyframes picker-zoom-in {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes picker-zoom-out {
+  from {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.picker-zoom-in {
+  animation: picker-zoom-in 0.18s ease-out;
+}
+.picker-zoom-out {
+  animation: picker-zoom-out 0.18s ease-out;
+}
+
+/* 日历格子左右滑动切月(handleGridTouchStart/End)之前完全没有过渡，setViewMonth
+   一变格子内容瞬间重绘，手感是"一跳一跳"。照上面picker-zoom系列同一套技巧：格子
+   容器的key跟着viewYear/viewMonth变，强制每次切月都重新挂载触发动画重播，不用
+   额外的动画库或手动重置状态。左右两个方向分别对应"切到下一月(新内容从右边
+   滑入)"和"切到上一月(新内容从左边滑入)"，用位移方向呼应手指滑动的方向 */
+@keyframes grid-slide-in-left {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes grid-slide-in-right {
+  from {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.grid-slide-in-left {
+  animation: grid-slide-in-left 0.18s ease-out;
+}
+.grid-slide-in-right {
+  animation: grid-slide-in-right 0.18s ease-out;
+}
+
+/* R-20：汇率悬浮快捷入口(RateShortcutFab)呼吸光晕——用户确认稿(design-assets/icons/
+   rate-shortcut-fab/final/)方案C的呼吸感，跟记一笔FAB的.stamp-shadow压印反馈是两种
+   不同语义：这个按钮不是"马上要点"的主操作，呼吸动画是"提醒你这里常驻可用"的
+   弱提示，持续循环、不因交互中断 */
+@keyframes rate-fab-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+.rate-fab-glow {
+  animation: rate-fab-breathe 2.6s ease-in-out infinite;
+}
+
+/* R-27自绘日历面板毛玻璃——研究过其他方案，最后还是用backdrop-filter：
+   1) SVG位移滤镜(仓库里.tab-bubble那种#glassLens折射效果)是做"透过玻璃看到背后
+      图标轻微变形"这种精致小面积效果的，日历这种大面积、内容本身还要保持清晰
+      可读(数字/网格)的面板用这个反而会让文字变形，不合适；
+   2) 截图后离屏模糊(canvas截取背景再模糊贴上去)在纯前端React里成本高、还要
+      跟着弹层位置/背景滚动同步刷新，杀鸡用牛刀；
+   3) 纯降低不透明度、不加blur——测试过之前(theme-compare.mjs真机截图验证)不够，
+      背后仪表盘的文字/色块透过来会跟前景数字混在一起，可读性不够。
+   结论：backdrop-filter是唯一现成、性能可控、且已经在本仓库headers/.tab-bubble
+   用过的方案，只是这次面板更大、内容更需要清晰，blur/饱和度参数比header那种
+   薄薄一条(blur(1px))强得多——沿用之前给"贴底面板"实测校准过的blur(18px)
+   saturate(150%)+80%纸色，不透明度更高一点(85%)因为要兼顾数字可读性 */
+.picker-panel-glass {
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 85%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* 旧App方格信笺纸背景(R-12)——照旧仓库index.html的body网格线公式原样搬：横竖两条
+   1px线的linear-gradient叠加成24x24格子。新App各页面根容器是不透明的position:fixed
+   满屏div(bg-surface)，不像旧App的.app/.page是透明的能透出body背景，所以不能只改
+   body，要单独做一个class配合bg-surface一起贴到每个根容器上。线条颜色用现成的
+   --color-surface-container-highest token，不新造token，色调比--color-surface深一档，
+   跟旧App--paper/--grid-bg的关系一致 */
+.paper-grid-bg {
+  background-image:
+    linear-gradient(var(--color-surface-container-highest) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-surface-container-highest) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 印章/压印按压反馈——FAB、主要CTA按钮共用 */
+.stamp-shadow {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.stamp-shadow:active {
+  transform: translateY(4px);
+  box-shadow: none !important;
+}
+
+/* 卡片底边"纸张厚度"阴影 */
+.papercut-shadow {
+  box-shadow: 0 2px 0 var(--color-outline-variant);
+}
+
+/* B-33：和纸胶带装饰角——照旧仓库index.html真实的.washi-tape搬(rgba(227,178,60,...)
+   斜纹条纹，不是纯色块)。旧App原始尺寸是56x20px(它自己贴在页头顶边探出去的场景)，
+   新App贴的是卡片右上角，尺寸/位置由各自调用处的className单独控制，这里只提供
+   纹理本身；不再叠加外层opacity——条纹本身已经用两级rgba做了透明度层次，外面再套
+   一层opacity会让纹理糊成一片看不出条纹感，跟旧App视觉对不上 */
+.washi-tape-texture {
+  background: repeating-linear-gradient(-45deg, rgba(227, 178, 60, 0.55) 0 6px, rgba(227, 178, 60, 0.32) 6px 12px);
+}
+
+/* "从纸上剪下来贴上去"的剪纸描边+投影效果——App顶部大标题("记账本")原创，
+   现在header左右两个图标(汉堡菜单/账户)复用同一套，深浅统一：8层描边阴影用
+   --color-surface在字形/图标周围勾出一圈纸色轮廓，再叠一层3px 4px偏移、不带
+   模糊的深色阴影做投影厚度，纯高斯模糊text-shadow做不出这种硬边剪纸质感 */
+.papercut-text-shadow {
+  text-shadow:
+    1.5px 0 0 var(--color-surface),
+    -1.5px 0 0 var(--color-surface),
+    0 1.5px 0 var(--color-surface),
+    0 -1.5px 0 var(--color-surface),
+    1px 1px 0 var(--color-surface),
+    -1px -1px 0 var(--color-surface),
+    1px -1px 0 var(--color-surface),
+    -1px 1px 0 var(--color-surface),
+    3px 4px 0 rgba(35, 26, 19, 0.16);
+}
+
+/* 明细卡片外框——照旧仓库index.html的.entry真实样式复用：2px实线描边+不对称圆角
+   (奇数行18/8/18/8，偶数行镜像成8/18/8/18)，跟.papercut-shadow那种阴影卡片是两套
+   不同的视觉语言，明细列表用的是这一套 */
+.entry-card {
+  border: 2px solid var(--color-outline-variant);
+  border-radius: 18px 8px 18px 8px;
+}
+.entry-card:nth-child(even) {
+  border-radius: 8px 18px 8px 18px;
+}
+
+/* 结余卡片("今月の残高")外框——照旧仓库index.html的.ledger-card真实样式复用，
+   2px虚线朱红描边+不对称圆角，不是通用的虚线卡片(.papercut-shadow那套) */
+.ledger-card {
+  border: 2px dashed var(--color-primary);
+  border-radius: 26px 12px 24px 12px / 12px 24px 12px 26px;
+  box-shadow: 0 2px 0 rgba(58, 47, 40, 0.05);
+}
+
+/* 积分小胶囊——照旧仓库index.html的.points-chip真实样式复用，跟支出/收入用的
+   text-primary/text-secondary纯色文字是两套东西，这个是带底色+描边的绿色胶囊 */
+.points-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 40%, transparent);
+  border-radius: 20px;
+  padding: 3px 10px 3px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 底部导航选中气泡——照旧仓库index.html的.tab-bubble真实效果搬：毛玻璃背景+
+   SVG位移滤镜(#glassLens，定义见index.html)透出背后图标的轻微折射变形，位置/
+   宽度由BottomNav.tsx用Web Animations API驱动(见那边tabBubble的place/slideTo)，
+   这里只放静态外观 */
+.tab-bubble {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 9999px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--color-surface) 22%, transparent);
+  backdrop-filter: blur(2px) saturate(1.5) url(#glassLens);
+  -webkit-backdrop-filter: blur(2px) saturate(1.5);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--color-primary) 38%, transparent),
+    inset 0 1px 1px color-mix(in srgb, white 40%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 15%, transparent) inset;
+  transition: opacity 0.18s ease;
+}
+.tab-bubble.show {
+  opacity: 1;
+}
+
+/* B-07：下拉刷新"正在加载"状态改成iOS原生菊花转圈(UIActivityIndicatorView真实
+   效果)，不是Material风格"整个图标本身transform:rotate"——8根辐射短线固定不转，
+   靠animation-delay错开各自的淡出/淡入节奏，制造"转动"的视觉错觉，这才是iOS原生
+   菊花转圈实际的实现原理，跟下拉未达阈值那阶段箭头本身旋转是完全不同的两套动画 */
+.ios-spinner {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+.ios-spinner i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: 1px 11px;
+  animation: ios-spinner-fade 1s linear infinite;
+}
+@keyframes ios-spinner-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "theme": "default",
+    "route": "/",
+    "controls": 17,
+    "nodes": 73,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 65,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 62,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 97,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 9,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 25,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 48,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "default",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/",
+    "controls": 17,
+    "nodes": 73,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 65,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 62,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 97,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 9,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 25,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 48,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "nostalgia",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/",
+    "controls": 17,
+    "nodes": 186,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 181,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 178,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 75,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 110,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 35,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 71,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 61,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 17,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "summer",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 15,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/",
+    "controls": 17,
+    "nodes": 181,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 176,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 173,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 68,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 75,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 110,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 35,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 62,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 61,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 17,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "autumn",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 15,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/",
+    "controls": 17,
+    "nodes": 88,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 83,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 80,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 62,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 97,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 9,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 25,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 48,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "winter",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/",
+    "controls": 17,
+    "nodes": 88,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/history",
+    "controls": 16,
+    "nodes": 83,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/stats",
+    "controls": 20,
+    "nodes": 80,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/add",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/add?editId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/add?copyId=b93-entry",
+    "controls": 24,
+    "nodes": 55,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/settings/recurring-rules/form",
+    "controls": 29,
+    "nodes": 62,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/calendar",
+    "controls": 48,
+    "nodes": 97,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/rate",
+    "controls": 6,
+    "nodes": 9,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/settings",
+    "controls": 4,
+    "nodes": 25,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/theme",
+    "controls": 7,
+    "nodes": 48,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/account",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/signin",
+    "controls": 3,
+    "nodes": 4,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/register",
+    "controls": 2,
+    "nodes": 2,
+    "errors": []
+  },
+  {
+    "theme": "winter-silver",
+    "route": "/about",
+    "controls": 1,
+    "nodes": 2,
+    "errors": []
+  }
+]

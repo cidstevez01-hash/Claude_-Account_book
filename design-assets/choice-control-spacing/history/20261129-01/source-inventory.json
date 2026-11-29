@@ -1,0 +1,885 @@
+{
+  "date": "2026-11-29",
+  "controls": 125,
+  "native": 113,
+  "navigation": 10,
+  "role": 2,
+  "unprotected": [],
+  "records": [
+    {
+      "file": "washi-ledger/src/design-system/components/AppLayout.tsx",
+      "line": 146,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/AppLayout.tsx",
+      "line": 155,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/AppLayout.tsx",
+      "line": 167,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/AppLayout.tsx",
+      "line": 188,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/BottomNav.tsx",
+      "line": 204,
+      "tag": "NavLink",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/CashPointToggle.tsx",
+      "line": 119,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/CatalogLoadState.tsx",
+      "line": 29,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/CloudDisconnectBanner.tsx",
+      "line": 20,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/ConfirmDialog.tsx",
+      "line": 56,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/ConfirmDialog.tsx",
+      "line": 63,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/DateRangeBar.tsx",
+      "line": 35,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/MainActionFab.tsx",
+      "line": 183,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/MainActionFab.tsx",
+      "line": 231,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/NavDrawer.tsx",
+      "line": 120,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 207,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 267,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 296,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 323,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 326,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 344,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 379,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 385,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 395,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 445,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 448,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 455,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RangeCalendarPicker.tsx",
+      "line": 466,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/design-system/components/RateShortcutFab.tsx",
+      "line": 52,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/AccountPage.tsx",
+      "line": 48,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/AccountPage.tsx",
+      "line": 56,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/AccountPage.tsx",
+      "line": 80,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/AccountPage.tsx",
+      "line": 96,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/ChangeAvatarPage.tsx",
+      "line": 43,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/ChangeAvatarPage.tsx",
+      "line": 72,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/account/ChangeAvatarPage.tsx",
+      "line": 82,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 465,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 485,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 521,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 530,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 541,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 552,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 615,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "line": 728,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 174,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 234,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 247,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 266,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 278,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 286,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 314,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/CategoryPicker.tsx",
+      "line": 326,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 334,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 356,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 364,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 382,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 395,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "line": 450,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 154,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 174,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 187,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 199,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 207,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 221,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 252,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/add-entry/TagPicker.tsx",
+      "line": 263,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignInPage.tsx",
+      "line": 87,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignInPage.tsx",
+      "line": 95,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignInPage.tsx",
+      "line": 106,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignUpPage.tsx",
+      "line": 114,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignUpPage.tsx",
+      "line": 170,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignUpPage.tsx",
+      "line": 193,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/auth/SignUpPage.tsx",
+      "line": 206,
+      "tag": "Link",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+      "line": 277,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+      "line": 395,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/calendar/CalendarPage.tsx",
+      "line": 405,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/history/HistoryPage.tsx",
+      "line": 236,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/history/HistoryPage.tsx",
+      "line": 250,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/history/HistoryPage.tsx",
+      "line": 266,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/CategoryDetailSheet.tsx",
+      "line": 166,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/CategoryDonutCard.tsx",
+      "line": 91,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/CategoryDonutCard.tsx",
+      "line": 141,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "line": 109,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "line": 173,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "line": 222,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "line": 236,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryDetailSheet.tsx",
+      "line": 115,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryDetailSheet.tsx",
+      "line": 123,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryDetailSheet.tsx",
+      "line": 131,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryDetailSheet.tsx",
+      "line": 141,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/EntryDetailSheet.tsx",
+      "line": 234,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/ReceiptPreviewSheet.tsx",
+      "line": 30,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/ReceiptPreviewSheet.tsx",
+      "line": 68,
+      "tag": "a",
+      "kind": "navigation",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/RecentEntriesList.tsx",
+      "line": 127,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/RecentEntriesList.tsx",
+      "line": 141,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/ledger/RecentEntriesList.tsx",
+      "line": 161,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/rate/RatePage.tsx",
+      "line": 409,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/rate/RatePage.tsx",
+      "line": 430,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/rate/RatePage.tsx",
+      "line": 513,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 68,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 347,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 372,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 381,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 390,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/DebugLogPage.tsx",
+      "line": 398,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 163,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 183,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 241,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 282,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 346,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 411,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRuleFormPage.tsx",
+      "line": 420,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRulesPage.tsx",
+      "line": 39,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/RecurringRulesPage.tsx",
+      "line": 64,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/SettingsPage.tsx",
+      "line": 29,
+      "tag": "div",
+      "kind": "role",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/ThemePage.tsx",
+      "line": 73,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/settings/ThemePage.tsx",
+      "line": 100,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/CategoryDetailSheet.tsx",
+      "line": 158,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx",
+      "line": 54,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/MonthNavBar.tsx",
+      "line": 20,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/MonthNavBar.tsx",
+      "line": 30,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/StatsPage.tsx",
+      "line": 230,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/StatsPage.tsx",
+      "line": 239,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/StatsPage.tsx",
+      "line": 291,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/TrendControls.tsx",
+      "line": 15,
+      "tag": "button",
+      "kind": "native",
+      "protected": true
+    },
+    {
+      "file": "washi-ledger/src/features/stats/TrendLegend.tsx",
+      "line": 90,
+      "tag": "div",
+      "kind": "role",
+      "protected": true
+    }
+  ]
+}

@@ -1,56 +1,75 @@
 {
+  "date": "2026-11-29",
+  "version": "1.0.0-20261129-dev.4",
+  "pushed": false,
+  "ipaStarted": false,
+  "state": "Integrated locally; waiting for release authorization",
   "sources": [
     {
-      "sha256": "9ade924556b5b31cad2adeb8d008dadc22615360f455ff509c05e6ed1efb578b",
-      "path": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx"
+      "path": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "sha256": "d7f3f98dcdb226026209d5621e6ae8e8d998680490f5a4499c0d7abfbc1f8eec"
     },
     {
-      "sha256": "764c071a8053c64049ab6b99f2423747470fe34a6817f11a0dd186a25203ef6b",
-      "path": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx"
+      "path": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "sha256": "888f2f2f211712a4f3bb5b929590ce3b639f57d42d90c17939dcd7f5114e53e1"
     },
     {
-      "sha256": "48679077c8156d3d12208722da3d78bb4fd111cc894a7187d56ab6ab824ea823",
-      "path": "washi-ledger/src/lib/receiptReview.ts"
+      "path": "washi-ledger/src/lib/receiptPaymentMethod.ts",
+      "sha256": "946b65746da646ceb40a896d2cf01d22232a094f02e5771442c94cf02aace4f6"
     },
     {
-      "sha256": "5adb39b90ad34665e0876a670f9612f35068e3d063706f964f519c5aa1681d88",
-      "path": "washi-ledger/src/lib/receiptPoints.ts"
+      "path": "washi-ledger/src/lib/receiptAi.ts",
+      "sha256": "618635561c4f6085f769702fc13617311375ff6a3731dfe38e29dd02d9cad83a"
     },
     {
-      "sha256": "7d991dc0dac0cc4b57a4b3a60078de6bd8f9db02cdfac4bb773ca3f49a63c7fa",
-      "path": "washi-ledger/src/lib/receiptManifest.ts"
+      "path": "washi-ledger/src/lib/receiptFieldExtract.ts",
+      "sha256": "ebfe76efd0ff2b06d243b4e42835fb2e9e005c85a1c7b0836a64d91514612408"
     },
     {
-      "sha256": "591f66f2fc6cb72902deeac088c6774e4710a6b20884fec303711199dac3ad25",
-      "path": "washi-ledger/src/lib/receiptAi.ts"
+      "path": "washi-ledger/src/lib/receiptReview.ts",
+      "sha256": "48679077c8156d3d12208722da3d78bb4fd111cc894a7187d56ab6ab824ea823"
     },
     {
-      "sha256": "6efab343520e1dc5e3d41005a159694c6ee7a3d6bd08f777de60cac6e82fead3",
-      "path": "washi-ledger/src/lib/receiptFieldExtract.ts"
+      "path": "washi-ledger/src/lib/receiptPoints.ts",
+      "sha256": "5adb39b90ad34665e0876a670f9612f35068e3d063706f964f519c5aa1681d88"
     },
     {
-      "sha256": "437f9b8f1b766fa4cefe109540d7dcd826b8db6cab274be9733980b9025d56dc",
-      "path": "washi-ledger/src/lib/i18n/dict.ts"
+      "path": "washi-ledger/src/lib/receiptManifest.ts",
+      "sha256": "7d991dc0dac0cc4b57a4b3a60078de6bd8f9db02cdfac4bb773ca3f49a63c7fa"
     },
     {
-      "sha256": "0d455a17b89ca85717a9c35b99ab2fd3b5e00c800504c9b4a563ce3fc78bb144",
-      "path": "washi-ledger/src/data/catalog.ts"
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "7a1d45c598630e4f146b277878ce83b014a7bd5228463dfdfc9daccbcdfd499e"
     },
     {
-      "sha256": "5b80557d9cc278ad399807540956f3329fcbdf8c36fc21b376298e489978937b",
-      "path": "washi-ledger/src/types/index.ts"
+      "path": "washi-ledger/shared/receiptAi.ts",
+      "sha256": "9af15a7cd283f80d22cd768085f527c89db1868f4db0c8323b43ea7f06e00229"
     },
     {
-      "sha256": "9af15a7cd283f80d22cd768085f527c89db1868f4db0c8323b43ea7f06e00229",
-      "path": "washi-ledger/shared/receiptAi.ts"
+      "path": "washi-ledger/tests/receiptPaymentMethod.test.cjs",
+      "sha256": "23b7fb7f9c30f11b8a1a9cd3668a89a291c591d95f51ee21e90cb0d07e43b889"
     },
     {
-      "sha256": "fb65f4f988cd4f3e42e0080c6343a7d2266be8df9e11ff3fbd20adb77aa832b1",
-      "path": "washi-ledger/worker/src/receipts/openai.ts"
+      "path": "washi-ledger/tests/receiptPaymentMethod.browser.cjs",
+      "sha256": "bb8d5b3fcbc647150f12b3d829042c17f3f286441c931effa6fa553c6ee1b48e"
+    },
+    {
+      "path": "washi-ledger/tests/receiptAi.test.cjs",
+      "sha256": "58c248ef1cfccd86439278fed9918034042847a712ba6bce57f672f84ca4c0cb"
     }
   ],
-  "version": "1.0.0-20261128-dev.2",
-  "name": "小票价格、编辑与积分",
-  "entry": "index.html",
-  "history": "20261128-02"
+  "nodeChecks": 39,
+  "browserChecks": 13,
+  "build": "passed",
+  "lint": "6 existing warnings",
+  "workerChanged": false,
+  "databaseChanged": false,
+  "liveAiCalled": false,
+  "notes": [
+    "Only the structured printed paymentMethod is matched against existing options.",
+    "Unique match only; unknown/ambiguous/missing leaves selection unchanged.",
+    "Preview displays recognized name and automatic-selection/keep-current status.",
+    "Preview and confirmation use the same payment matching and points rules.",
+    "New/edit/copy, manual override, retry, cancel and upload failure verified."
+  ]
 }
