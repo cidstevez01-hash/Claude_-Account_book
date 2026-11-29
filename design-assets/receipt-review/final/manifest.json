@@ -1,9 +1,9 @@
 {
   "date": "2026-11-29",
   "version": "1.0.0-20261129-dev.4",
-  "pushed": false,
-  "ipaStarted": false,
-  "state": "Integrated locally; waiting for release authorization",
+  "pushed": true,
+  "ipaStarted": true,
+  "state": "Released; IPA build succeeded",
   "sources": [
     {
       "path": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
@@ -71,5 +71,21 @@
     "Preview displays recognized name and automatic-selection/keep-current status.",
     "Preview and confirmation use the same payment matching and points rules.",
     "New/edit/copy, manual override, retry, cancel and upload failure verified."
-  ]
+  ],
+  "commit": "69efbf58b6f82bf6d181cb4abb86157bef3cf518",
+  "ipa": {
+    "runId": 46265757963,
+    "number": 133,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963",
+    "artifact": {
+      "id": 15311872284,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.4-133",
+      "expired": false,
+      "size": 25331826,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963/artifacts/15311872284"
+    }
+  },
+  "realDeviceVerification": "pending"
 }

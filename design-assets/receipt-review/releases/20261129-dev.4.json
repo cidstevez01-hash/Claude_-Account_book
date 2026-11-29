@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0-20261129-dev.4",
+  "date": "2026-11-29",
+  "branch": "pigbang_20261031",
+  "commit": "69efbf58b6f82bf6d181cb4abb86157bef3cf518",
+  "pushed": true,
+  "scope": [
+    "Receipt printed payment matching to existing options only, previewed before confirmation",
+    "Same matcher for automatic selection and points preview; add/edit/copy, manual override and failed upload protected",
+    "iOS control selection/callout guards across buttons and control links, editors/plain text preserved",
+    "Approved winter pill checkmark spacing without empty slot on unselected options"
+  ],
+  "nodeTests": 39,
+  "receiptBrowserChecks": 13,
+  "spacingBrowserChecks": 4,
+  "previousButtonAudit": {
+    "sourceControls": 125,
+    "pageCombinations": 90,
+    "controlInstances": 1368,
+    "descendantChecks": 4840
+  },
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "ipa": {
+    "runId": 46265757963,
+    "number": 133,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963",
+    "artifact": {
+      "id": 15311872284,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.4-133",
+      "expired": false,
+      "size": 25331826,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963/artifacts/15311872284"
+    }
+  },
+  "realDeviceVerification": "pending",
+  "workerChanged": false,
+  "databaseChanged": false
+}

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "version": "1.0.0-20261129-dev.4",
-  "pushed": false,
+  "pushed": true,
   "spacingIntegrated": true,
   "buttonGuardsIntegratedLocally": true,
   "sourceControls": 125,
@@ -36,5 +36,23 @@
       "sha256": "da0b5c1bbfb7e841fa59dd9c4d1e09520b3dec31d981e423fc928a0fd93f8c07"
     }
   ],
-  "verification": "Actual Chrome React pages with production CSS, no injected proposal. Native iOS system callout remains for device verification."
+  "verification": "Actual Chrome React pages with production CSS, no injected proposal. Native iOS system callout remains for device verification.",
+  "ipaStarted": true,
+  "commit": "69efbf58b6f82bf6d181cb4abb86157bef3cf518",
+  "ipa": {
+    "runId": 46265757963,
+    "number": 133,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963",
+    "artifact": {
+      "id": 15311872284,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.4-133",
+      "expired": false,
+      "size": 25331826,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46265757963/artifacts/15311872284"
+    }
+  },
+  "realDeviceVerification": "pending",
+  "state": "Released; IPA build succeeded"
 }
