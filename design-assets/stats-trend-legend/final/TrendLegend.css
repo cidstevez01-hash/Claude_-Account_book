@@ -1,0 +1,8 @@
+.trend-legend {min-width:0;font-variant-numeric:tabular-nums;}
+.trend-legend .trend-legend-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding-right:12px;}
+.trend-legend .trend-legend-total {text-align:right;white-space:nowrap;}
+.trend-legend .trend-legend-rows {display:flex;flex-direction:column;gap:4px;}
+.trend-legend .trend-legend-row {display:grid;grid-template-columns:minmax(0,1fr) 2.5rem var(--trend-value-width);align-items:center;column-gap:8px;min-width:0;}
+.trend-legend .trend-legend-category {display:flex;align-items:center;gap:8px;min-width:0;}
+.trend-legend .trend-legend-category > .truncate {min-width:0;}
+.trend-legend .trend-legend-ratio,.trend-legend .trend-legend-value {text-align:right;white-space:nowrap;}

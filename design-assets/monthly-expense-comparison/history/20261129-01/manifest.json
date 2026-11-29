@@ -1,0 +1,39 @@
+{
+  "title": "月度支出对比",
+  "date": "2026-11-29",
+  "previewOnly": true,
+  "integrated": false,
+  "versionChanged": false,
+  "placement": "Between monthly income/expense summary and existing trend section",
+  "themes": [
+    {
+      "id": "default",
+      "name": "PigBang"
+    },
+    {
+      "id": "nostalgia",
+      "name": "怀旧"
+    },
+    {
+      "id": "summer",
+      "name": "花火"
+    },
+    {
+      "id": "autumn",
+      "name": "红叶"
+    },
+    {
+      "id": "winter",
+      "name": "冬雪 · 暖金"
+    },
+    {
+      "id": "winter-silver",
+      "name": "冬雪 · 银灰"
+    }
+  ],
+  "defaultCategoryCount": 3,
+  "totalExampleCategories": 8,
+  "defaultComparison": "Current month through today vs previous month through the same day; historical months use complete months",
+  "syntheticData": true,
+  "checks": 14
+}

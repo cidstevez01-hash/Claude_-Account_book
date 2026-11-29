@@ -1,0 +1,63 @@
+{
+  "scope": "Independent actual React stats preview. Six themes, same-day vs full-month math, all categories, monthly navigation, original top geometry and320px/Chinese fit. Synthetic examples; all live writes blocked; status/safe-area simulated.",
+  "results": [
+    {
+      "name": "existing stats baseline default",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline summer",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline autumn",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout default",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout summer",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout autumn",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout winter",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized comparison 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized comparison 390 zh",
+      "result": "passed"
+    }
+  ],
+  "retryNote": "Initial nostalgia baseline browser did not reach app-shell before timeout; the dependent geometry case also failed. Both rerun cases passed with date-independent isolated authentication. Initial and retry results retained.",
+  "productionSourceUnchanged": true
+}

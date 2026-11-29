@@ -311,7 +311,6 @@ export function StatsPage() {
               valuePrefix={symbolFor(settings.currency)}
               valueColorClass={trendType === 'expense' ? 'text-expense' : 'text-income'}
               onSelectCategory={(catCode) => setDetailCatCode(catCode)}
-              onClosePoint={() => setSelectedTrendIdx(null)}
               resetKey={`${trendDim}-${trendType}-${trendPeriodLabel}`}
             />
           </section>
@@ -335,7 +334,6 @@ export function StatsPage() {
               aggregate={[]}
               selectedBucket={selectedPointsTrendIdx != null ? pointsTrendBuckets[selectedPointsTrendIdx] : null}
               valuePrefix="+"
-              onClosePoint={() => setSelectedPointsTrendIdx(null)}
             />
           </section>
         </>

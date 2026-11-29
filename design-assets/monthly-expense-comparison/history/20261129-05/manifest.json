@@ -1,0 +1,12 @@
+{
+  "title": "支出卡片隐藏本月零金额分类",
+  "date": "2026-11-29",
+  "previewOnly": true,
+  "integrated": false,
+  "hideZeroCurrentCategories": true,
+  "totalComparisonUsesCompleteData": true,
+  "fontsAndColorsUnchanged": true,
+  "interactionUnchanged": true,
+  "checks": 9,
+  "syntheticData": true
+}

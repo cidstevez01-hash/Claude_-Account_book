@@ -1,0 +1,51 @@
+{
+  "title": "原支出卡片点击展开分类百分比",
+  "date": "2026-11-29",
+  "previewOnly": true,
+  "integrated": false,
+  "newStandaloneCard": false,
+  "collapsedHeightChanged": false,
+  "trendMovesWhenExpanded": false,
+  "fields": [
+    "existing current expense amount",
+    "total direction and percentage",
+    "category label and direction/percentage"
+  ],
+  "basis": "Selected month cumulative expenditure vs previous complete month",
+  "interaction": [
+    "press scale feedback",
+    "attached floating expansion",
+    "toggle to close",
+    "outside click to close",
+    "Escape and reduced motion"
+  ],
+  "themes": [
+    {
+      "id": "default",
+      "name": "PigBang"
+    },
+    {
+      "id": "nostalgia",
+      "name": "怀旧"
+    },
+    {
+      "id": "summer",
+      "name": "花火"
+    },
+    {
+      "id": "autumn",
+      "name": "红叶"
+    },
+    {
+      "id": "winter",
+      "name": "冬雪 · 暖金"
+    },
+    {
+      "id": "winter-silver",
+      "name": "冬雪 · 银灰"
+    }
+  ],
+  "checks": 14,
+  "syntheticData": true,
+  "prototype": "Actual React screenshots with a clickable tile region; floating category markup and theme variables exported from the real preview DOM. Other screenshot buttons are not active."
+}

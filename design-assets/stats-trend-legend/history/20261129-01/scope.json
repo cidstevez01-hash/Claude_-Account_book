@@ -1,0 +1,7 @@
+{
+  "sourceBefore": "bc93f3a",
+  "chartSource": "washi-ledger/src/design-system/components/TrendBarChart.tsx",
+  "chartSha256": "88dc70a434e98193bd40ed34040ccfd2eabc94b0bbdab58f09e2de1d8559a05d",
+  "intended": "Remove redundant close button; preserve same-bar second-click deselection; align label/ratio/value columns in aggregate and selected states; move list top spacing outside scrolling content",
+  "pendingBugForm": "bug-intake-trend-legend-20261129.html"
+}

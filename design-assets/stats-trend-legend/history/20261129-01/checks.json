@@ -1,0 +1,57 @@
+{
+  "scope": "Actual StatsPage with synthetic mixed-length/decimal amounts. All six themes320/390px: day/month aggregate and selected column edges, header/amount right edge, five whole visible rows, no close button, existing same-bar second click, income and points modes. No live writes.",
+  "results": [
+    {
+      "name": "before screenshots use original component",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect default 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect default 320",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect nostalgia 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect nostalgia 320",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect summer 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect summer 320",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect autumn 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect autumn 320",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter-silver 320",
+      "result": "passed"
+    }
+  ]
+}

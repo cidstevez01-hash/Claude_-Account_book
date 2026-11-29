@@ -1,0 +1,44 @@
+/* Independent preview only; none of these rules target the existing stats cards. */
+.expense-comparison{--cmp-accent:#A75B54;--cmp-wash:#F5E8E2;--cmp-up:#B6535D;--cmp-down:#467B64;padding:14px;background:color-mix(in srgb,var(--color-surface-container-lowest) 91%,transparent);color:var(--color-on-surface);font-variant-numeric:tabular-nums}
+[data-theme="nostalgia"] .expense-comparison{--cmp-accent:#AD754B;--cmp-wash:#EFE4D0;--cmp-up:#AD5A4B;--cmp-down:#607D58}
+[data-theme="summer"] .expense-comparison{--cmp-accent:#E4BC7E;--cmp-wash:#213452;--cmp-up:#F09EAA;--cmp-down:#8FD8BB}
+[data-theme="autumn"] .expense-comparison{--cmp-accent:#B26F45;--cmp-wash:#F3E5D4;--cmp-up:#B2544A;--cmp-down:#5B7D54}
+[data-theme="winter"] .expense-comparison{--cmp-accent:#B38C69;--cmp-wash:#FAEDD8;--cmp-up:#B0576C;--cmp-down:#4E8978}
+[data-theme="winter-silver"] .expense-comparison{--cmp-accent:#9297B8;--cmp-wash:#EEEAF6;--cmp-up:#A75D82;--cmp-down:#5B8E8A}
+.expense-comparison .comparison-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.expense-comparison .comparison-heading h3{font-size:17px;white-space:nowrap}
+.expense-comparison .comparison-basis{display:flex;gap:2px;border:1px solid var(--color-outline-variant);border-radius:9px;padding:2px;background:color-mix(in srgb,var(--cmp-wash) 45%,transparent)}
+.expense-comparison .comparison-basis button{font-size:11px;line-height:1.4;padding:5px 7px;border:1px solid transparent;border-radius:6px;color:var(--color-on-surface-variant);white-space:nowrap}
+.expense-comparison .comparison-basis button[aria-pressed=true]{background:var(--cmp-wash);border-color:var(--cmp-accent);color:var(--color-on-surface)}
+.expense-comparison .comparison-basis button:focus-visible,.expense-comparison .comparison-expand:focus-visible{outline:2px solid var(--cmp-accent);outline-offset:2px}
+.expense-comparison .comparison-range{font-size:11px;color:var(--color-on-surface-variant);margin-top:7px;display:flex;align-items:center;gap:7px;line-height:1.5}
+.expense-comparison .comparison-range>span{font-size:10px;opacity:.8}
+.expense-comparison .comparison-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 13px}
+.expense-comparison .comparison-total-label{font-size:11px;color:var(--color-on-surface-variant);margin-bottom:2px}
+.expense-comparison .comparison-current{font-size:27px;line-height:1.15;font-weight:600;letter-spacing:-.6px}
+.expense-comparison .comparison-previous{font-size:10px;color:var(--color-on-surface-variant);margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.expense-comparison .comparison-previous>span{font-size:11px}
+.expense-comparison [data-tone=up]{color:var(--cmp-up)}
+.expense-comparison [data-tone=down]{color:var(--cmp-down)}
+.expense-comparison [data-tone=flat]{color:var(--color-on-surface-variant)}
+.expense-comparison .comparison-delta{display:flex;align-items:flex-end;flex-direction:column;gap:4px;padding:8px 9px;border-radius:10px;background:color-mix(in srgb,currentColor 8%,transparent);white-space:nowrap}
+.expense-comparison .comparison-delta strong{font-size:12px;font-weight:500}
+.expense-comparison .comparison-delta>span{font-size:17px;line-height:1.2;font-weight:600}
+.expense-comparison .comparison-column-labels,.expense-comparison .comparison-row{display:grid;grid-template-columns:minmax(0,1fr) 82px 84px;column-gap:6px;align-items:center}
+.expense-comparison .comparison-column-labels{border-top:1px dashed var(--color-outline-variant);padding:10px 0 5px;font-size:10px;color:var(--color-on-surface-variant)}
+.expense-comparison .comparison-column-labels>span:not(:first-child){text-align:right}
+.expense-comparison .comparison-row{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--color-outline-variant) 50%,transparent);min-height:46px}
+.expense-comparison .comparison-row:last-child{border-bottom:0}
+.expense-comparison .comparison-category{display:flex;gap:6px;align-items:center;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.expense-comparison .comparison-category>i{display:block;flex:0 0 5px;width:5px;height:5px;border-radius:50%}
+.expense-comparison .comparison-amounts,.expense-comparison .comparison-row-delta{display:flex;flex-direction:column;gap:3px;text-align:right;line-height:1.2}
+.expense-comparison .comparison-amounts>strong{font-size:14px;font-weight:500}
+.expense-comparison .comparison-amounts>span{font-size:10px;color:var(--color-on-surface-variant)}
+.expense-comparison .comparison-row-delta>strong{font-size:12px;font-weight:500;white-space:nowrap}
+.expense-comparison .comparison-row-delta>span{font-size:10px;line-height:1.3}
+.expense-comparison .comparison-expand{display:flex;justify-content:center;gap:8px;align-items:center;width:100%;border-top:1px dashed var(--color-outline-variant);padding:8px 0 3px;font-size:11px;color:var(--cmp-accent);margin-top:2px}
+.expense-comparison .comparison-expand>span{font-size:15px}
+.expense-comparison .comparison-sort-note{font-size:9px;color:var(--color-on-surface-variant);text-align:center;opacity:.8;margin-top:3px}
+.expense-comparison .comparison-period-note{font-size:10px;color:var(--color-on-surface-variant)}
+.expense-comparison .comparison-empty{padding:20px 0;text-align:center;font-size:12px;color:var(--color-on-surface-variant)}
+@media(max-width:340px){.expense-comparison{padding:12px}.expense-comparison .comparison-heading h3{font-size:16px}.expense-comparison .comparison-basis button{padding:5px}.expense-comparison .comparison-column-labels,.expense-comparison .comparison-row{grid-template-columns:minmax(0,1fr) 70px 76px;gap:5px}.expense-comparison .comparison-current{font-size:25px}.expense-comparison .comparison-delta{padding:7px}.expense-comparison .comparison-delta strong{font-size:11px}}

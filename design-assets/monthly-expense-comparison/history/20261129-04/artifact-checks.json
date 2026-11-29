@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "theme": "default",
+      "result": "passed"
+    },
+    {
+      "theme": "nostalgia",
+      "result": "passed"
+    },
+    {
+      "theme": "summer",
+      "result": "passed"
+    },
+    {
+      "theme": "autumn",
+      "result": "passed"
+    },
+    {
+      "theme": "winter",
+      "result": "passed"
+    },
+    {
+      "theme": "winter-silver",
+      "result": "passed"
+    },
+    {
+      "case": "320px click fit and no script errors",
+      "result": "passed"
+    }
+  ]
+}

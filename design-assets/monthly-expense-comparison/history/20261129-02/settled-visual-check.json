@@ -1,0 +1,6 @@
+{
+  "opacity": "1",
+  "background": "rgb(255, 252, 247)",
+  "result": "passed",
+  "note": "The earlier interactive-prototype image captured an intermediate animation frame; use interactive-prototype-settled.png for the fully expanded view."
+}

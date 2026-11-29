@@ -1,0 +1,25 @@
+{
+  "title": "支出卡片金额与涨跌字体层级",
+  "date": "2026-11-29",
+  "previewOnly": true,
+  "integrated": false,
+  "amountRetained": true,
+  "amount": {
+    "size": 15,
+    "weight": 600,
+    "font": "serif",
+    "color": "theme on-surface"
+  },
+  "percentage": {
+    "size": 11,
+    "weight": 400,
+    "font": "sans-serif",
+    "color": "red increase / green decrease / neutral flat"
+  },
+  "interactionUnchanged": true,
+  "trendMovesWhenExpanded": false,
+  "checks": 8,
+  "previousInteractionEvidence": "../20261129-02/checks.json",
+  "basis": "Selected month cumulative expense vs previous complete month",
+  "syntheticData": true
+}

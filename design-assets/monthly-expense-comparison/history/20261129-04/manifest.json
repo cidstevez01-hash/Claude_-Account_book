@@ -1,0 +1,22 @@
+{
+  "title": "支出金额无衬线字体与主题支出色",
+  "date": "2026-11-29",
+  "previewOnly": true,
+  "integrated": false,
+  "amount": {
+    "size": 15,
+    "weight": 600,
+    "font": "Noto Sans SC, sans-serif",
+    "color": "var(--color-expense)",
+    "standaloneColorExported": true
+  },
+  "percentage": {
+    "size": 11,
+    "weight": 400,
+    "color": "red increase / green decrease / neutral flat"
+  },
+  "interactionUnchanged": true,
+  "trendMovesWhenExpanded": false,
+  "checks": 8,
+  "syntheticData": true
+}

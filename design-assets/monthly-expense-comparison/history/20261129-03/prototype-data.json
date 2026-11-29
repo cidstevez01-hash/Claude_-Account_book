@@ -1,0 +1,140 @@
+{
+  "default": {
+    "theme": "default",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#231a13",
+      "--color-on-surface-variant": "#56423f",
+      "--color-outline-variant": "#dcc0bc"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  },
+  "nostalgia": {
+    "theme": "nostalgia",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#3a2f28",
+      "--color-on-surface-variant": "#a99c86",
+      "--color-outline-variant": "#e7dcc4"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  },
+  "summer": {
+    "theme": "summer",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#f0e9d8",
+      "--color-on-surface-variant": "#93a6c4",
+      "--color-outline-variant": "#2a3d63"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  },
+  "autumn": {
+    "theme": "autumn",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#241d17",
+      "--color-on-surface-variant": "#76604e",
+      "--color-outline-variant": "#dfc7ac"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  },
+  "winter": {
+    "theme": "winter",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#483C35",
+      "--color-on-surface-variant": "#66574F",
+      "--color-outline-variant": "#D0B58A"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  },
+  "winter-silver": {
+    "theme": "winter-silver",
+    "host": {
+      "x": 0,
+      "y": 267.15625,
+      "w": 390,
+      "h": 71
+    },
+    "button": {
+      "x": 201,
+      "y": 267.15625,
+      "w": 173,
+      "h": 71
+    },
+    "panel": "<div id=\"expense-category-comparison\" class=\"expense-category-comparison\" data-expense-details=\"true\" data-open=\"true\" aria-hidden=\"false\"><div class=\"expense-change-row\" data-category=\"housing\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(197, 155, 82);\"></i>住宅</span><span class=\"expense-change-amount\">JP¥73,440</span><span data-tone=\"flat\" class=\"expense-change-value\">— 0.0%</span></div><div class=\"expense-change-row\" data-category=\"food\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(191, 128, 85);\"></i>食費</span><span class=\"expense-change-amount\">JP¥48,044</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 14.4%</span></div><div class=\"expense-change-row\" data-category=\"hobby\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(170, 134, 172);\"></i>趣味・娯楽</span><span class=\"expense-change-amount\">JP¥24,150</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 24.5%</span></div><div class=\"expense-change-row\" data-category=\"utilities\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(210, 176, 98);\"></i>水道・光熱費</span><span class=\"expense-change-amount\">JP¥13,200</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 32.0%</span></div><div class=\"expense-change-row\" data-category=\"other\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(145, 161, 178);\"></i>その他</span><span class=\"expense-change-amount\">JP¥12,215</span><span data-tone=\"up\" class=\"expense-change-value\">↑ 22.1%</span></div><div class=\"expense-change-row\" data-category=\"daily\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(143, 161, 131);\"></i>日用品</span><span class=\"expense-change-amount\">JP¥8,000</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 36.0%</span></div><div class=\"expense-change-row\" data-category=\"transport\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(119, 153, 157);\"></i>交通費</span><span class=\"expense-change-amount\">JP¥6,770</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 15.4%</span></div><div class=\"expense-change-row\" data-category=\"medical\"><span class=\"expense-change-category\"><i aria-hidden=\"true\" style=\"background: rgb(183, 136, 146);\"></i>医療・健康</span><span class=\"expense-change-amount\">JP¥0</span><span data-tone=\"down\" class=\"expense-change-value\">↓ 100.0%</span></div></div>",
+    "vars": {
+      "--color-on-surface": "#3B3F43",
+      "--color-on-surface-variant": "#575B5F",
+      "--color-outline-variant": "#B3BDD0"
+    },
+    "font": "\"Noto Sans SC\", sans-serif",
+    "aria": "今月の支出 ↓ 7.1%、カテゴリ別前月比"
+  }
+}

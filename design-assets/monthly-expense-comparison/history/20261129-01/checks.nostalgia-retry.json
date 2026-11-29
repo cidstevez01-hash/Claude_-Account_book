@@ -1,0 +1,13 @@
+{
+  "scope": "Independent actual React stats preview. Six themes, same-day vs full-month math, all categories, monthly navigation, original top geometry and320px/Chinese fit. Synthetic examples; all live writes blocked; status/safe-area simulated.",
+  "results": [
+    {
+      "name": "existing stats baseline nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout nostalgia",
+      "result": "passed"
+    }
+  ]
+}

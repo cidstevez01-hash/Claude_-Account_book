@@ -1,0 +1,8 @@
+{
+  "source": "washi-ledger/src/features/stats/StatsPage.tsx",
+  "sha256": "40463264c8b0a4949945b9f5aff2a7f3d7f15960651ad21e67626e654ffc82ba",
+  "productionModified": false,
+  "previewOnly": true,
+  "basis": "Selected month cumulative expenditure vs previous complete month",
+  "scope": "Preview05 hides zero-current categories from the expanded list only. Total comparison retains all previous-month expenses, including hidden categories. Font, color and interaction unchanged."
+}

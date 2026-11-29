@@ -1,0 +1,69 @@
+{
+  "scope": "Actual StatsPage with synthetic mixed-length/decimal amounts. All six themes320/390px: day/month aggregate and selected column edges, header/amount right edge, five whole visible rows, no close button, existing same-bar second click, income and points modes. No live writes.",
+  "results": [
+    {
+      "name": "before screenshots use original component",
+      "result": "passed"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect default 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect default 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect nostalgia 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect nostalgia 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect summer 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect summer 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect autumn 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect autumn 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter-silver 390",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    },
+    {
+      "name": "day/month, aggregate/selected alignment and second-click deselect winter-silver 320",
+      "result": "failed",
+      "error": "locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main section').first().locator('svg rect[fill=\"transparent\"]').first()\u001b[22m\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:86:118\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:82:115"
+    }
+  ]
+}

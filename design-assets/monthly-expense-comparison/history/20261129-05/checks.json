@@ -1,0 +1,41 @@
+{
+  "scope": "Revision05 focused checks: zero-current categories hidden without changing total comparisons; all-zero current-month case included. all six themes retain correct category amounts, theme expense-colored15px semibold sans-serif amount vs11px regular percentage, no overlaps or trend displacement;320px and Chinese. Existing revision02 interaction validation retained separately. Synthetic examples; no live writes.",
+  "results": [
+    {
+      "name": "zero-current hidden; full total retained default",
+      "result": "passed"
+    },
+    {
+      "name": "zero-current hidden; full total retained nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "zero-current hidden; full total retained summer",
+      "result": "passed"
+    },
+    {
+      "name": "zero-current hidden; full total retained autumn",
+      "result": "passed"
+    },
+    {
+      "name": "zero-current hidden; full total retained winter",
+      "result": "passed"
+    },
+    {
+      "name": "zero-current hidden; full total retained winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "amount and percentage fit 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "amount and percentage fit 390 zh",
+      "result": "passed"
+    },
+    {
+      "name": "all current expenses zero: empty list and full prior-month total retained",
+      "result": "passed"
+    }
+  ]
+}

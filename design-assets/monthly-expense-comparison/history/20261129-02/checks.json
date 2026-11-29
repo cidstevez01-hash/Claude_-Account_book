@@ -1,0 +1,61 @@
+{
+  "scope": "Actual React preview on existing expense tile. Six themes: exact baseline geometry, full-month percentage math, eight categories, click/close/outside/Escape, unchanged trend placement, press feedback/reduced motion;320px and Chinese fit. All examples synthetic; all live writes blocked.",
+  "results": [
+    {
+      "name": "existing stats baseline default",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline summer",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline autumn",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement default",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement summer",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement autumn",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement winter",
+      "result": "passed"
+    },
+    {
+      "name": "expense tile click, percentages and no layout displacement winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "compact clickable expense tile 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "compact clickable expense tile 390 zh",
+      "result": "passed"
+    }
+  ]
+}

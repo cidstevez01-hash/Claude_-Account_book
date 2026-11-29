@@ -1,0 +1,63 @@
+{
+  "scope": "Independent actual React stats preview. Six themes, same-day vs full-month math, all categories, monthly navigation, original top geometry and320px/Chinese fit. Synthetic examples; all live writes blocked; status/safe-area simulated.",
+  "results": [
+    {
+      "name": "existing stats baseline default",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline nostalgia",
+      "result": "failed",
+      "error": "locator.waitFor: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.app-shell') to be visible\u001b[22m\n\n    at go (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:61:120)\n    at async prepare (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:73:36)\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:303)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:78:112"
+    },
+    {
+      "name": "existing stats baseline summer",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline autumn",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter",
+      "result": "passed"
+    },
+    {
+      "name": "existing stats baseline winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout default",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout nostalgia",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     h: 64,\n+     w: 390,\n+     x: 0,\n+     y: 54\n+   },\n+   {\n+     h: 52.65625,\n+     w: 358,\n+     x: 16,\n+     y: 198.5\n+   },\n+   {\n+     h: 71,\n+     w: 173,\n+     x: 16,\n+     y: 267.15625\n+   },\n+   {\n+     h: 71,\n+     w: 173,\n+     x: 201,\n+     y: 267.15625\n+   }\n+ ]\n- undefined\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:80:84\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:334)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:79:87"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout summer",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout autumn",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout winter",
+      "result": "passed"
+    },
+    {
+      "name": "actual stats preview, comparison states and original layout winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized comparison 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized comparison 390 zh",
+      "result": "passed"
+    }
+  ]
+}
