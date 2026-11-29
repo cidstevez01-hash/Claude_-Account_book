@@ -2,16 +2,18 @@
   "title": "统计日别/月别图例修正",
   "date": "2026-11-29",
   "integratedLocally": true,
-  "pushed": false,
-  "fixVersion": null,
+  "pushed": true,
+  "fixVersion": "1.0.0-20261129-dev.2",
   "baseVersion": "1.0.0-20261129-dev.1",
-  "trackerState": "B-96 recorded verbatim in Bug!A97:K97; status 处理中; fix version and test result blank; read-back verified",
+  "trackerState": "B-96 release verified: status 验证中; fix version 1.0.0-20261129-dev.2; real-device test result blank",
   "tracker": {
     "id": "B-96",
     "range": "Bug!A97:K97",
-    "status": "处理中",
+    "status": "验证中",
     "verified": true,
-    "evidence": "../tracking/20261129-b96.json"
+    "evidence": "../tracking/20261129-b96.json",
+    "fixVersion": "1.0.0-20261129-dev.2",
+    "releaseEvidence": "../releases/20261129-dev.2.json"
   },
   "changes": [
     "Remove redundant X button and unused parent callbacks",
@@ -29,5 +31,20 @@
   },
   "syntheticFixture": true,
   "firstRunNote": "Initial harness targeted the points donut section instead of the trend chart. Corrected the chart selector; full regression rerun passed. Initial results retained.",
-  "preparedVersion": "1.0.0-20261129-dev.2"
+  "preparedVersion": "1.0.0-20261129-dev.2",
+  "commit": "630c14c05f4173fd29c57a92deddfd43ec9c460c",
+  "ipa": {
+    "runId": 46237206572,
+    "number": 131,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46237206572",
+    "artifact": {
+      "id": 15300706645,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261129-dev.2-131",
+      "size": 25326846,
+      "expired": false,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46237206572/artifacts/15300706645"
+    }
+  }
 }

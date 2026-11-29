@@ -1,9 +1,11 @@
 {
-  "state": "Current local stats baseline after trend-legend fix; monthly-comparison feature is still not integrated",
+  "state": "Stats baseline released in 1.0.0-20261129-dev.2; monthly-comparison feature remains a preview",
   "sourceHashes": {
     "washi-ledger/src/features/stats/TrendLegend.tsx": "071ac0bff02df3bd32cc344a28d8e89ca29acd6f2fdbadc324c7aa86fceb9596",
     "washi-ledger/src/features/stats/TrendLegend.css": "3aa53dc62329079bd433a25643ff9474e1a8ae714fbee14aa9aecd55e1d96916",
     "washi-ledger/src/features/stats/StatsPage.tsx": "0dc1992122838437ab6a13f513039dd667bd350c62362f4fce02c390dcaa4c1f"
   },
-  "syntheticData": true
+  "syntheticData": true,
+  "baselineVersion": "1.0.0-20261129-dev.2",
+  "baselineCommit": "630c14c05f4173fd29c57a92deddfd43ec9c460c"
 }
