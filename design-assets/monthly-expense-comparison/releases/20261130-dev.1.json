@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0-20261130-dev.1",
+  "date": "2026-11-30",
+  "branch": "pigbang_20261031",
+  "commit": "d03f786b19fb525082417f29d11b5e0fb05af84c",
+  "pushed": true,
+  "approvedPreview": "20261129-12 B",
+  "scope": [
+    "Connected expense panel with pearl border and neutral black shadow; six themes, lift/lower and reduced motion",
+    "Current-month category records within same panel, internal scrolling and category scroll restoration",
+    "Home donut and stats bar category sheets above navigation/FAB, including delete confirmation and native edit/copy transitions"
+  ],
+  "nodeChecks": 5,
+  "browserChecks": 23,
+  "build": "passed",
+  "lint": "passed with 6 existing warnings",
+  "ipa": {
+    "runId": 46409862020,
+    "number": 134,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020",
+    "artifact": {
+      "id": 15373663901,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261130-dev.1-134",
+      "expired": false,
+      "size": 25334688,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020/artifacts/15373663901"
+    }
+  },
+  "realDeviceVerification": "pending",
+  "workerChanged": false,
+  "databaseChanged": false,
+  "tracker": {
+    "spreadsheet": "1O16augh0qIpCahCbuP8SjSgZI0iqR-E-jzDsMNdiwEo",
+    "bug": {
+      "id": "B-97",
+      "range": "Bug!A98:K98",
+      "status": "已处理"
+    },
+    "requirement": {
+      "id": "R-61",
+      "range": "需求!A61:H61",
+      "status": "已处理"
+    },
+    "readback": "Values, status dropdowns, blank real-device result and WRAP verified via API; native visual render not inspected"
+  }
+}

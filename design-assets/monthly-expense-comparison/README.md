@@ -1,6 +1,6 @@
 # 月度支出对比
 
-当前已接入12-B：1.0.0-20261130-dev.1，灰黑投影与单面板明细；首页/统计分类明细导航遮挡修复。5项计算+23项实际页面及构建/lint通过；[当前内容](final/index.html)、[接入记录](history/20261130-01/index.html)。准备发布，旧final已归档；此前预览待选文字为当时记录。
+当前已接入12-B：1.0.0-20261130-dev.1，灰黑投影与单面板明细；首页/统计分类明细导航遮挡修复。5项计算+23项实际页面及构建/lint通过；[当前内容](final/index.html)、[接入记录](history/20261130-01/index.html)。已推送d03f786，IPA #134成功；旧final已归档，此前预览待选文字为历史记录。
 
 最新预览（2026-11-30）：[12 · 三种边框实际页面对比与扫光录像](history/20261129-12/index.html)。A柔和高光、B珠光渐变、C玻璃双边+一次扫光；暖色/银灰共用灰黑投影与连接形状，11项检查通过，尚未选定或接入。正式App与final保持已发布内容，导航遮挡Bug待同批修复。
 
@@ -13,3 +13,5 @@
 - [当前接入页面](final/index.html)，[接入记录06](history/20261129-06/index.html)，[原预览05](history/20261129-05/index.html)。01—05及旧final只增不删，示例数据不代表用户账目。
 
 - 发布记录：[releases/20261129-dev.3.json](releases/20261129-dev.3.json)，源码a93e37a，IPA132成功；真机安装验证待用户完成。
+
+- 发布记录：[releases/20261130-dev.1.json](releases/20261130-dev.1.json)；[IPA #134 下载](https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020/artifacts/15373663901)。iOS真机待安装验证。

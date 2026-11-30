@@ -1,10 +1,10 @@
 {
   "date": "2026-11-30",
   "version": "1.0.0-20261130-dev.1",
-  "state": "Approved12-B integrated locally; release prepared",
+  "state": "Released; IPA build succeeded",
   "approvedPreview": "20261129-12 B",
-  "pushed": false,
-  "ipaStarted": false,
+  "pushed": true,
+  "ipaStarted": true,
   "browserChecks": 23,
   "nodeChecks": 5,
   "build": "passed",
@@ -74,5 +74,20 @@
   "workerChanged": false,
   "databaseChanged": false,
   "realDeviceVerification": "pending",
-  "notes": "Initial native copy test counted old DOM before route render settled; it now waits for the actual add form/portal detach. Final complete23 checks passed. No real account writes."
+  "notes": "Initial native copy test counted old DOM before route render settled; it now waits for the actual add form/portal detach. Final complete23 checks passed. No real account writes.",
+  "commit": "d03f786b19fb525082417f29d11b5e0fb05af84c",
+  "ipa": {
+    "runId": 46409862020,
+    "number": 134,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020",
+    "artifact": {
+      "id": 15373663901,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261130-dev.1-134",
+      "expired": false,
+      "size": 25334688,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020/artifacts/15373663901"
+    }
+  }
 }
