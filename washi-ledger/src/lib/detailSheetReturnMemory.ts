@@ -15,19 +15,30 @@
  *   字符串)一起存下来，回来后先用它重新张开CategoryDetailSheet，再把entryId
  *   转发给CategoryDetailSheet自己的消费逻辑(用initialViewEntryId prop传下去，
  *   不是让CategoryDetailSheet自己也调一次consume——避免两处都想读同一份memory
- *   产生谁先读到的竞争) */
+ *   产生谁先读到的竞争)
+ * - categoryListPosition：分类列表自己的滚动值、原记录偏移和相邻记录，编辑往返后
+ *   恢复列表；记录移出筛选或删除时用相邻记录保持附近位置，不滚动底下的主页面。 */
 export type DetailSheetOrigin = 'dashboard' | 'dashboard-category' | 'history' | 'stats-category' | 'calendar'
+
+export interface CategoryListPosition {
+  scrollTop: number
+  entryId: string
+  offset: number
+  nextId?: string
+  previousId?: string
+}
 
 interface DetailSheetReturnMemory {
   origin: DetailSheetOrigin
   entryId: string
   categorySelection?: unknown
+  categoryListPosition?: CategoryListPosition
 }
 
 let memory: DetailSheetReturnMemory | null = null
 
-export function setDetailSheetReturnMemory(origin: DetailSheetOrigin, entryId: string, categorySelection?: unknown): void {
-  memory = { origin, entryId, categorySelection }
+export function setDetailSheetReturnMemory(origin: DetailSheetOrigin, entryId: string, categorySelection?: unknown, categoryListPosition?: CategoryListPosition): void {
+  memory = { origin, entryId, categorySelection, categoryListPosition }
 }
 
 /** 只有origin匹配才会真的消费(清空)并返回，不匹配原样保留给其它消费方，

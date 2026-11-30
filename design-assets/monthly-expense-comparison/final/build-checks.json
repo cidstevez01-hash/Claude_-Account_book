@@ -1,6 +1,6 @@
 {
-  "unitExit": 0,
-  "buildExit": 0,
   "lintExit": 0,
-  "version": "1.0.0-20261130-dev.1"
+  "buildExit": 0,
+  "unitExit": 0,
+  "version": "1.0.0-20261130-dev.2"
 }

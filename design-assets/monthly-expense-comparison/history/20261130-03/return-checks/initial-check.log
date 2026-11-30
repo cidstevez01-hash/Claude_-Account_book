@@ -1,0 +1,17 @@
+dashboard close: passed
+dashboard cancel: failed
+dashboard save: passed
+dashboard copy: failed
+dashboard delete: passed
+dashboard cancel-delete: passed
+dashboard move-out: passed
+stats close: passed
+stats cancel: failed
+stats save: passed
+stats copy: failed
+stats delete: passed
+stats cancel-delete: passed
+stats move-out: passed
+stats previous month day: passed
+stats previous month month: failed
+[{"name":"dashboard close","result":"passed","isolatedWrites":0},{"name":"dashboard cancel","result":"failed","error":"locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '戻る', exact: true })\u001b[22m\n\n    at scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:101:79)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:120:129"},{"name":"dashboard save","result":"passed","isolatedWrites":1},{"name":"dashboard copy","result":"failed","error":"AssertionError [ERR_ASSERTION]: route return did not restore category list scroll\n    at scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:105:3)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:120:129"},{"name":"dashboard delete","result":"passed","isolatedWrites":1},{"name":"dashboard cancel-delete","result":"passed","isolatedWrites":0},{"name":"dashboard move-out","result":"passed","isolatedWrites":1},{"name":"stats close","result":"passed","isolatedWrites":0},{"name":"stats cancel","result":"failed","error":"locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '戻る', exact: true })\u001b[22m\n\n    at scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:101:79)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:120:129"},{"name":"stats save","result":"passed","isolatedWrites":1},{"name":"stats copy","result":"failed","error":"AssertionError [ERR_ASSERTION]: route return did not restore category list scroll\n    at scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:105:3)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:120:129"},{"name":"stats delete","result":"passed","isolatedWrites":1},{"name":"stats cancel-delete","result":"passed","isolatedWrites":0},{"name":"stats move-out","result":"passed","isolatedWrites":1},{"name":"stats previous month day","result":"passed","isolatedWrites":1},{"name":"stats previous month month","result":"failed","error":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:107:27)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:122:34"}]

@@ -14,10 +14,6 @@ interface EntryCardProps {
   entry: Entry
   category?: Category
   paymentMethod?: PaymentMethod
-  /** R-42：点击整张卡片直接打开EntryDetailSheet——原来的展开操作抽屉(编辑/复制/
-   * 删除/查看详情四个按钮)整个废弃，这几个操作全部挪进详情弹层自己的头部图标，
-   * EntryCard不再需要expanded/onToggle/onEdit/onCopy/onDelete这些 */
-  onOpenDetail: (entry: Entry) => void
   /** DOM id，配合仪表盘/明细页"保存后定位到这条记录"用scrollIntoView找它 */
   id?: string
   /** 新建/编辑/复制保存后跳回来，需要有个视觉提示告诉用户"就是这条"，
@@ -30,15 +26,21 @@ interface EntryCardProps {
   amountTone?: 'theme' | 'income-expense'
 }
 
+/** Regular cards open EntryDetailSheet; inline comparison records only reuse the artwork. */
+type EntryCardInteraction =
+  | { readOnly: true; onOpenDetail?: never }
+  | { readOnly?: false; onOpenDetail: (entry: Entry) => void }
+
 /** 单条记账记录卡片——R-42改版：不再是"点击展开操作抽屉"，点击整张卡片直接打开
  * EntryDetailSheet(查看详情只读弹层，编辑/复制/删除三个图标现在挂在那个弹层自己的
  * 头部，见EntryDetailSheet.tsx)。之前"编辑/复制/删除只在仪表盘提供"这条限制随这次
  * 改版一起取消了——操作入口统一收进详情弹层，复用EntryCard的5个地方(仪表盘/明细页/
  * 日历页/仪表盘和统计页各自的分类钻取弹层)现在都一样，不再需要按调用方传不传
  * handler来决定要不要显示按钮 */
-export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, highlighted, amountDisplay = 'currency', amountTone = 'theme' }: EntryCardProps) {
+export function EntryCard({ entry, category, paymentMethod, onOpenDetail, readOnly = false, id, highlighted, amountDisplay = 'currency', amountTone = 'theme' }: EntryCardProps & EntryCardInteraction) {
   const { t, lang } = useI18n()
   const isIncome = entry.type === 'income'
+  const CardContent = readOnly ? 'div' : 'button'
 
   // R-43：恢复卡片右上角"骑缝章"小票角标(2026-09-16定稿，R-41合并进详情弹层时被
   // 删掉)——方便不点进详情弹层就能一眼看出哪条记录带凭证，角标本身也是独立的
@@ -106,13 +108,13 @@ export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, hi
             没变过(查过从R-32首次加上到R-40删除到R-43恢复全部提交，这组数值从没
             被调过)，不去碰它避免牵连出之前修过的"角标压日期分组标题"那个问题，
             只调金额这边留白。只给有小票的卡片加，没有角标的卡片不需要多留白 */}
-        <button
-          type="button"
-          className={`w-full flex items-center p-3 text-left ${entry.receiptPaths.length > 0 ? 'pr-7' : ''}`}
-          onClick={() => onOpenDetail(entry)}
+        <CardContent
+          type={readOnly ? undefined : 'button'}
+          className={`w-full flex items-center p-3 text-left ${!readOnly && entry.receiptPaths.length > 0 ? 'pr-7' : ''}`}
+          onClick={readOnly ? undefined : () => onOpenDetail?.(entry)}
         >
           <div
-            className="w-[38px] h-[38px] rounded-full flex items-center justify-center mr-3 shrink-0"
+            className="entry-category-icon w-[38px] h-[38px] rounded-full flex items-center justify-center mr-3 shrink-0"
             style={{ background: category ? tintColor(category.color, 0.85) : 'var(--color-surface-container-highest)' }}
           >
             <ThemeIcon
@@ -130,7 +132,7 @@ export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, hi
             {(paymentMethod || entry.note) && (
               <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                 {paymentMethod && (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-on-surface-variant bg-surface-container rounded-md px-1.5 py-px shrink-0">
+                  <span className="entry-payment-badge inline-flex items-center gap-1 text-[11px] text-on-surface-variant bg-surface-container rounded-md px-1.5 py-px shrink-0">
                     <PaymentMethodIcon method={paymentMethod} size={12} />
                     {payLabel(paymentMethod, lang)}
                   </span>
@@ -161,7 +163,7 @@ export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, hi
               {formatCurrency(entry.amount, entry.currency)}
             </p>
           )}
-        </button>
+        </CardContent>
       </div>
 
       {/* R-43：角标是.entry-card(relative)的直接子节点，跟上面overflow-hidden的
@@ -169,7 +171,7 @@ export function EntryCard({ entry, category, paymentMethod, onOpenDetail, id, hi
           overflow-hidden裁掉。不能嵌进上面那个<button>内部(HTML不允许button套
           button)，所以只能放在这里，用stopPropagation()防止点击角标时顺带冒泡
           触发卡片整体的onOpenDetail */}
-      {entry.receiptPaths.length > 0 && (
+      {!readOnly && entry.receiptPaths.length > 0 && (
         <button
           type="button"
           aria-label={t('receiptViewAria')}

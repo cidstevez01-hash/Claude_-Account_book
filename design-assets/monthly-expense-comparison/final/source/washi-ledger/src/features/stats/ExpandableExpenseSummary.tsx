@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { OverlayPortal } from '../../design-system/components/OverlayPortal'
 import type { Category, Entry, PaymentMethod } from '../../types'
-import { catLabel, payLabel, subLabel } from '../../lib/catalogLabel'
+import { catLabel } from '../../lib/catalogLabel'
+import { ThemeIcon } from '../../design-system/components/ThemeIcon'
+import { EntryCard } from '../ledger/EntryCard'
 import { useI18n } from '../../lib/i18n'
 import { formatCurrency } from '../../data/currencyDisplay'
 import { expenseChange, monthlyExpenseComparison } from '../../data/expenseComparison'
@@ -90,16 +92,15 @@ export function ExpandableExpenseSummary({ entries, categories, paymentMethods, 
       <button type="button" className="autumn-summary-tile expandable-expense-tile p-sm text-center connected-expense-summary" data-open="true" aria-expanded="true" aria-controls={panelId} aria-label={summaryLabel} onClick={() => close()}>{summary()}</button>
       <div ref={panel} id={panelId} className="expense-category-comparison connected-expense-panel" data-expense-details data-open="true" data-view={selected ? 'entries' : 'categories'} role="region" aria-label={t('expenseComparisonAria')}>
         {selected && <header className="expense-panel-heading">
-          <button type="button" className="expense-return" data-return-categories onClick={() => setSelected(null)} aria-label={t('expenseComparisonBackAria')}>‹ <span>{t('expenseComparisonBack')}</span></button>
+          <button type="button" className="expense-return" data-return-categories onClick={() => setSelected(null)} aria-label={t('expenseComparisonBackAria')}><ThemeIcon icon="chevron_left" style={{ fontSize: 16 }} /><span>{t('expenseComparisonBack')}</span></button>
           <span className="expense-panel-category">{chosen ? catLabel(chosen, lang) : selected}</span><strong className="expense-panel-total">{formatCurrency(details.reduce((sum, e) => sum + e.amount, 0), currency)}</strong>
-          <button type="button" className="expense-panel-close" aria-label={t('expenseComparisonCloseDetail')} onClick={() => setSelected(null)}>×</button>
+          <button type="button" className="expense-panel-close" aria-label={t('expenseComparisonCloseDetail')} onClick={() => setSelected(null)}><ThemeIcon icon="close" style={{ fontSize: 20 }} /></button>
         </header>}
         <div key={selected ?? 'categories'} className="expense-panel-scroll" ref={scroll}>
           {selected ? <div className="expense-records">{groups.size === 0 && <p className="expense-change-empty">{t('historyNoResults')}</p>}{[...groups].map(([date, records]) => <section className="expense-record-day" key={date}>
-            <div className="expense-record-date">{date}</div>
-            {records.map(entry => <article className="expense-record" data-expense-entry key={entry.id}>
-              <div className="expense-record-line"><span>{chosen ? catLabel(chosen, lang) : selected}{chosen?.subs.find(sub => sub.code === entry.subCode) ? ` · ${subLabel(chosen.subs.find(sub => sub.code === entry.subCode), lang)}` : ''}</span><strong>{formatCurrency(entry.amount, currency)}</strong></div>
-              <div className="expense-record-note">{entry.note?.trim() || payLabel(paymentMethods.find(method => method.code === entry.paymentMethod), lang) || '—'}</div>
+            <div className="expense-record-date"><span>{date}</span></div>
+            {records.map(entry => <article data-expense-entry key={entry.id}>
+              <EntryCard entry={{ ...entry, currency }} category={chosen} paymentMethod={paymentMethods.find(method => method.code === entry.paymentMethod)} readOnly />
             </article>)}
           </section>)}</div> : rows.map(row => {
             const category = categories.find(item => item.code === row.code), value = change(row.current, row.previous)

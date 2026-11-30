@@ -29,6 +29,7 @@ import { firstOfMonthStr, lastOfMonthStr, formatDateRangeLabel } from '../../lib
 import { consumeDashboardReturnMemory, saveDashboardScrollTop, saveDashboardSearch } from '../../lib/dashboardFocusMemory'
 import { setAddEntryOrigin } from '../../lib/addEntryOrigin'
 import { consumeDetailSheetReturnMemory, setDetailSheetReturnMemory } from '../../lib/detailSheetReturnMemory'
+import type { CategoryListPosition } from '../../lib/detailSheetReturnMemory'
 import { loadDashboardRange, saveDashboardRange } from '../../lib/dateRangeStorage'
 import type { EntryType } from '../../types'
 
@@ -146,11 +147,13 @@ export function DashboardPage() {
   // 由它自己挂载后的effect去打开嵌套的详情弹层(不在这里直接consume两次，避免
   // 和CategoryDetailSheet自己的逻辑抢着读同一份memory)
   const [categoryDetailInitialEntryId, setCategoryDetailInitialEntryId] = useState<string | null>(null)
+  const [categoryDetailInitialPosition, setCategoryDetailInitialPosition] = useState<CategoryListPosition | null>(null)
   useEffect(() => {
     const m = consumeDetailSheetReturnMemory('dashboard-category')
     if (!m) return
     setDetailSelection((m.categorySelection as DetailSelection | undefined) ?? null)
     setCategoryDetailInitialEntryId(m.entryId)
+    setCategoryDetailInitialPosition(m.categoryListPosition ?? null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const categories = useMemo(
@@ -354,16 +357,17 @@ export function DashboardPage() {
             entries={detailEntries}
             currency={settings.currency}
             onClose={() => setDetailSelection(null)}
-            onEdit={(entry) => {
-              setDetailSheetReturnMemory('dashboard-category', entry.id, detailSelection)
+            onEdit={(entry, position) => {
+              setDetailSheetReturnMemory('dashboard-category', entry.id, detailSelection, position)
               goToAdd(`/add?editId=${entry.id}`)
             }}
-            onCopy={(entry) => {
-              setDetailSheetReturnMemory('dashboard-category', entry.id, detailSelection)
+            onCopy={(entry, position) => {
+              setDetailSheetReturnMemory('dashboard-category', entry.id, detailSelection, position)
               goToAdd(`/add?copyId=${entry.id}`)
             }}
             onDelete={(entry) => setPendingDeleteId(entry.id)}
             initialViewEntryId={categoryDetailInitialEntryId}
+            initialListPosition={categoryDetailInitialPosition}
           />
         </>
       )}

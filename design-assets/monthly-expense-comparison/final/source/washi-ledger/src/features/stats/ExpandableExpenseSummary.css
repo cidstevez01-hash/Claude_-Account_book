@@ -50,20 +50,18 @@
 .expense-panel-heading{display:flex;align-items:center;gap:8px;min-height:42px;padding:1px 0 7px;border-bottom:1px solid color-mix(in srgb,var(--expand-accent) 25%,transparent);flex-shrink:0;color:var(--color-on-surface)}
 .expense-panel-close{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;font-size:22px;line-height:1;color:var(--color-on-surface-variant);border-radius:50%;background:none;border:0}
 .expense-panel-close:active,.expense-return:active{opacity:.55;transform:scale(.96)}
-.expense-return{display:flex;align-items:center;gap:3px;font-size:23px;line-height:1;background:none;border:0;padding:3px 0;color:var(--expand-accent);white-space:nowrap}
-.expense-return>span{font-size:11px}
-.expense-panel-category{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expense-return{display:inline-flex;align-items:center;justify-content:center;gap:2px;height:28px;flex-shrink:0;font-size:11px;line-height:16px;background:none;border:0;padding:0;color:var(--expand-accent);white-space:nowrap}
+.expense-return>.material-symbols-outlined{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;line-height:1}
+.expense-panel-category{font-size:12px;line-height:16px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .expense-panel-total{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--color-expense);white-space:nowrap}
 .expense-panel-scroll{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:0;flex:1;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--expand-accent) 45%,transparent) transparent}
 .expense-panel-scroll .expense-change-row{width:100%;background:none;text-align:left;border-left:0;border-right:0;border-top:0;cursor:pointer;border-radius:0}
 .expense-panel-scroll .expense-change-row:active{background:color-mix(in srgb,var(--expand-accent) 9%,transparent)}
 .expense-panel-scroll .expense-change-row:focus-visible{outline:2px solid var(--expand-accent);outline-offset:-2px}
 .expense-records{padding:3px 0 5px}
-.expense-record-date{font-size:10px;color:var(--color-on-surface-variant);margin:8px 0 6px;font-variant-numeric:tabular-nums}
-.expense-record{padding:10px 11px;border:1px solid color-mix(in srgb,var(--expand-accent) 38%,transparent);border-radius:10px;margin-bottom:8px;background:color-mix(in srgb,var(--color-surface) 50%,var(--expand-paper))}
-.expense-record-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
-.expense-record-line strong{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:600;white-space:nowrap;color:var(--color-expense)}
-.expense-record-note{font-size:11px;color:var(--color-on-surface-variant);margin-top:4px;overflow-wrap:anywhere;line-height:1.5}
+.expense-record-date{font-size:10px;color:var(--color-on-surface-variant);margin:8px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--color-outline-variant);font-variant-numeric:tabular-nums}
+.expense-record-date>span{display:inline-block;padding:3px 6px;border-radius:5px;background:var(--color-surface-container)}
+.expense-records .entry-card{margin-bottom:10px}
 
 .connected-expense-portal{--edge-base:#CFB8B4;--edge-pearl-1:#FFF8EC;--edge-pearl-2:#DBBDA5;--edge-pearl-3:#D8B3BD;--edge-pearl-4:#EACCB9}
 [data-theme="nostalgia"] .connected-expense-portal{--edge-base:#C9B89B;--edge-pearl-1:#FFF6DD;--edge-pearl-2:#CFB58B;--edge-pearl-3:#C7B59C;--edge-pearl-4:#E5D5B5}
@@ -72,4 +70,3 @@
 [data-theme="winter"] .connected-expense-portal{--edge-base:#CDBB9B;--edge-pearl-1:#FFF0CB;--edge-pearl-2:#D8BC7D;--edge-pearl-3:#E1B3A6;--edge-pearl-4:#ECD1B6}
 [data-theme="winter-silver"] .connected-expense-portal{--edge-base:#B4BFCC;--edge-pearl-1:#EDF8FF;--edge-pearl-2:#A6C7DE;--edge-pearl-3:#BFB1D6;--edge-pearl-4:#E0BFD2}
 .connected-expense-shadow .edge-pearl{vector-effect:non-scaling-stroke;pointer-events:none}
-.expense-record-note{white-space:pre-wrap}

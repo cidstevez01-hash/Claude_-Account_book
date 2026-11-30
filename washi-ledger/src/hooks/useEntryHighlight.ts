@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState, type RefObject } from 'react'
 
 /** R-XX：编辑/复制保存后改落到详情弹层而不是列表+高亮(见AddTransactionPage.tsx
  * handleSave的说明)，"列表定位高亮"这个动作挪到了"关闭详情弹层"这一步——不分这条
@@ -10,18 +10,26 @@ import { useState } from 'react'
  * 复用——idPrefix用来避免分类钻取弹层打开时跟仪表盘自己RecentEntriesList里同一条
  * entry的DOM id撞车(那边还在DOM里没卸载，只是被盖住)：钻取弹层内部的卡片用
  * 'cat-entry'前缀，跟外层列表的'entry'前缀区分开，不会互相定位错 */
-export function useEntryHighlight(idPrefix = 'entry') {
+export function useEntryHighlight(idPrefix = 'entry', containerRef?: RefObject<HTMLElement | null>) {
   const [highlightedId, setHighlightedId] = useState<string | null>(null)
 
-  function highlightEntry(id: string) {
+  const highlightEntry = useCallback((id: string) => {
     requestAnimationFrame(() => {
-      document.getElementById(`${idPrefix}-${id}`)?.scrollIntoView({ block: 'center' })
+      const container = containerRef?.current
+      const target = container
+        ? Array.from(container.querySelectorAll<HTMLElement>('[id]')).find(el => el.id === `${idPrefix}-${id}`)
+        : document.getElementById(`${idPrefix}-${id}`)
+      if (container && target) {
+        container.scrollTop += target.getBoundingClientRect().top - container.getBoundingClientRect().top
+          - (container.clientHeight - target.offsetHeight) / 2
+      } else if (!containerRef) target?.scrollIntoView({ block: 'center' })
+      if (!target) return
       setHighlightedId(id)
       window.setTimeout(() => {
         setHighlightedId((cur) => (cur === id ? null : cur))
       }, 2000)
     })
-  }
+  }, [idPrefix, containerRef])
 
   return { highlightedId, highlightEntry }
 }

@@ -1,0 +1,113 @@
+{
+  "scope": "Production React UI; isolated API/data. Six theme single-panel pearl integration;30 records; actual navbar/FAB hit testing under isolated/native transition parents; last row scrolling; delete cancellation; narrow/Chinese; native edit/copy snapshot. No live account writes. Return icon/label/category vertical centres within1px; reuse shared EntryCard border/icon/payment appearance; 320/390 long category and million-yen amount; branded payment; read-only receipt fixture cannot open another layer.",
+  "results": [
+    {
+      "name": "integrated pearl, connected layout and30 records default",
+      "result": "passed"
+    },
+    {
+      "name": "integrated pearl, connected layout and30 records nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "integrated pearl, connected layout and30 records summer",
+      "result": "passed"
+    },
+    {
+      "name": "integrated pearl, connected layout and30 records autumn",
+      "result": "passed"
+    },
+    {
+      "name": "integrated pearl, connected layout and30 records winter",
+      "result": "passed"
+    },
+    {
+      "name": "integrated pearl, connected layout and30 records winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking default dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking default stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking nostalgia dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking nostalgia stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking summer dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking summer stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking autumn dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking autumn stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter-silver dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter-silver stats",
+      "result": "passed"
+    },
+    {
+      "name": "delete cancellation remains above portalled category detail",
+      "result": "passed"
+    },
+    {
+      "name": "short screen restores category scroll and shows last inline record",
+      "result": "passed"
+    },
+    {
+      "name": "Chinese labels and missing payment cannot invent cash",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter-silver 320",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter-silver 390",
+      "result": "passed"
+    },
+    {
+      "name": "native transition captures chart detail before 編集",
+      "result": "passed"
+    },
+    {
+      "name": "native transition captures chart detail before コピー",
+      "result": "passed"
+    }
+  ]
+}

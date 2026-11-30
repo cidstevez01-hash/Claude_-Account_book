@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AppLayout } from '../../design-system/components/AppLayout'
 import { useAppNavigate } from '../../hooks/useAppNavigate'
 import { ConfirmDialog } from '../../design-system/components/ConfirmDialog'
@@ -34,10 +34,21 @@ import { APP_ICONS } from '../../lib/appIcons'
 import { setAddEntryOrigin } from '../../lib/addEntryOrigin'
 import { consumeStatsNeedsRefresh } from '../../lib/statsRefreshSignal'
 import { consumeDetailSheetReturnMemory, setDetailSheetReturnMemory } from '../../lib/detailSheetReturnMemory'
+import type { CategoryListPosition } from '../../lib/detailSheetReturnMemory'
 import type { EntryType } from '../../types'
 
 type StatsTab = 'cashflow' | 'points'
 type TrendDim = 'day' | 'month'
+
+interface CategoryReturnContext {
+  catCode: string | null
+  year: number
+  month: number
+  trendDim: TrendDim
+  trendType: EntryType
+  selectedTrendIdx: number | null
+  mainScrollTop: number
+}
 
 function stepMonth(year: number, month: number, delta: number): [number, number] {
   let y = year
@@ -81,6 +92,8 @@ export function StatsPage() {
   const { entries, reload, removeLocal } = useEntries(user?.id ?? null)
   const { settings } = useSettings()
   const rates = useDisplayRates(settings.currency)
+  const mainRef = useRef<HTMLElement>(null)
+  const pendingMainScroll = useRef<number | null>(null)
 
   const [tab, setTab] = useState<StatsTab>('cashflow')
   const [monthAnchor, setMonthAnchor] = useState(() => new Date())
@@ -148,18 +161,34 @@ export function StatsPage() {
 
   // 点收支趋势图的聚合图例一行——钻取那个分类在当前趋势图可见范围(按日=当月，按月=当年)内的明细
   const [detailCatCode, setDetailCatCode] = useState<string | null>(null)
-  // B-66：从CategoryDetailSheet嵌套的详情弹层点编辑/复制跳去/add又点返回，要重新
-  // 张开这个分类钻取弹层+里面那条记录的详情弹层——只恢复detailCatCode本身，当时
-  // 趋势图的维度与页顶月份不在恢复范围内，回来后
-  // 退回当前默认周期，这是有意的范围限定，不是漏做
+  // Editing must return to the same category, period, dimension and page position.
   const [categoryDetailInitialEntryId, setCategoryDetailInitialEntryId] = useState<string | null>(null)
+  const [categoryDetailInitialPosition, setCategoryDetailInitialPosition] = useState<CategoryListPosition | null>(null)
   useEffect(() => {
     const m = consumeDetailSheetReturnMemory('stats-category')
     if (!m) return
-    setDetailCatCode((m.categorySelection as string | undefined) ?? null)
+    const context = m.categorySelection as CategoryReturnContext | string | undefined
+    if (context && typeof context !== 'string') {
+      setDetailCatCode(context.catCode)
+      setMonthAnchor(new Date(context.year, context.month - 1, 1))
+      setTrendDim(context.trendDim)
+      setTrendType(context.trendType)
+      setSelectedTrendIdx(context.selectedTrendIdx)
+      pendingMainScroll.current = context.mainScrollTop
+    } else setDetailCatCode(context ?? null)
     setCategoryDetailInitialEntryId(m.entryId)
+    setCategoryDetailInitialPosition(m.categoryListPosition ?? null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  useLayoutEffect(() => {
+    const main = mainRef.current, top = pendingMainScroll.current
+    if (!main || top == null || !catalog) return
+    main.scrollTop = top
+    if (main.scrollTop >= Math.min(top, main.scrollHeight - main.clientHeight) && displayEntries.length) pendingMainScroll.current = null
+  }, [catalog, displayEntries, monthAnchor, trendDim])
+  function categoryReturnContext(): CategoryReturnContext {
+    return { catCode: detailCatCode, year: trendYear, month: trendMonth, trendDim, trendType, selectedTrendIdx, mainScrollTop: mainRef.current?.scrollTop ?? 0 }
+  }
   const detailCategory = categories.find((c) => c.code === detailCatCode) ?? null
   const detailHeader: CategoryDetailHeader | null = detailCategory
     ? { icon: detailCategory.icon, color: detailCategory.color, label: catLabel(detailCategory, lang) }
@@ -206,6 +235,7 @@ export function StatsPage() {
 
   return (
     <AppLayout
+      mainRef={mainRef}
       title={t('tabStats')}
       onRefresh={handleRefresh}
       hideRateFab
@@ -356,16 +386,17 @@ export function StatsPage() {
         entries={detailEntries}
         currency={settings.currency}
         onClose={() => setDetailCatCode(null)}
-        onEdit={(entry) => {
-          setDetailSheetReturnMemory('stats-category', entry.id, detailCatCode)
+        onEdit={(entry, position) => {
+          setDetailSheetReturnMemory('stats-category', entry.id, categoryReturnContext(), position)
           goToAdd(`/add?editId=${entry.id}`)
         }}
-        onCopy={(entry) => {
-          setDetailSheetReturnMemory('stats-category', entry.id, detailCatCode)
+        onCopy={(entry, position) => {
+          setDetailSheetReturnMemory('stats-category', entry.id, categoryReturnContext(), position)
           goToAdd(`/add?copyId=${entry.id}`)
         }}
         onDelete={(entry) => setPendingDeleteId(entry.id)}
         initialViewEntryId={categoryDetailInitialEntryId}
+        initialListPosition={categoryDetailInitialPosition}
       />
 
       <ConfirmDialog

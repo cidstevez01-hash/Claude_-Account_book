@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-30",
+  "baseVersion": "1.0.0-20261130-dev.1",
+  "state": "Local card style and heading alignment correction; not released",
+  "pushed": false,
+  "ipaStarted": false,
+  "browserChecks": 27,
+  "build": "passed",
+  "lint": "passed with six existing warnings",
+  "source": [
+    {
+      "path": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "sha256": "1117e6dc2accb31a332d27c16f570f9f650e3f6152d8e54b83bf3fc465b8ce6f"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx",
+      "sha256": "323b18a289092a5c926a12f1d090d36b73109413eef384dd507534787ceb7783"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.css",
+      "sha256": "7a58d9071eb0f727ccdbfc2af2971695df99ff96342b63baad1c0a0adda6ccc7"
+    },
+    {
+      "path": "washi-ledger/tests/expensePanel.browser.cjs",
+      "sha256": "ca62b974c483d6de4fa6d508de406fff3c4f3fe6abef36cacdd73b9207748624"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/StatsPage.tsx",
+      "sha256": "b44020ee0d2a441d4abc975040efcaf5b17c4cc8a821a5dd8771ae2d2efa9692"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/CategoryDetailSheet.tsx",
+      "sha256": "fc6304d9ad3aabcc3505302a4cca44eeb0d6168dd00d838a608e3f06dfb79d44"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/CategoryDetailSheet.tsx",
+      "sha256": "335273d6965dd9df82aac8a028d525a5058b3247790276932d02cff8d5aff932"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/OverlayPortal.tsx",
+      "sha256": "518a6ab847d40d7072fd6c08083623fbb0bb6772496e105a255fce90c9602d6f"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/ConfirmDialog.tsx",
+      "sha256": "6ff7f3800e8827da0b6f700d707ca3445c7658bfbc9154c3465318e71e6cb834"
+    },
+    {
+      "path": "washi-ledger/src/index.css",
+      "sha256": "728755b02310ff0f3b9f5193ea190ae1f840369b7ab03b345faff8a7cf0da1f7"
+    },
+    {
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "b6c7bc63f330892fbfc4f08ddffbcd30f40bf90b2d162b85f4e16e00dae2df9f"
+    },
+    {
+      "path": "washi-ledger/tests/expenseComparison.test.cjs",
+      "sha256": "5baaaef59e801ce15f9e946761c3a0223b033c08cd6fad93f686a2fd5c8147ff"
+    },
+    {
+      "path": "washi-ledger/package.json",
+      "sha256": "592064bf6dfc0bcd4369e7f25290ed5181c5018c9cdd5f81eec45c5c920a7bd7"
+    },
+    {
+      "path": "washi-ledger/package-lock.json",
+      "sha256": "241bd5f48c591ca71eb1f3a07a97e4e02b9e2f6e68fad733fc97a9b501060734"
+    }
+  ],
+  "changes": [
+    "Shared chevron icon and explicit 16px line boxes vertically align return label and category",
+    "Inline records reuse EntryCard category icon, theme border, payment badge, amount and note styling",
+    "Read-only inline mode does not add entry or receipt popups; standard cards retain existing interaction",
+    "Connected pearl border, shadow, same-panel browsing and scroll restoration retained"
+  ],
+  "realDeviceVerification": "pending",
+  "notes": "Autumn retains its existing1px card border, other themes2px. Initial sandbox localhost denial and obsolete uniform2px test expectation were corrected; final checks passed. API/account responses are isolated."
+}

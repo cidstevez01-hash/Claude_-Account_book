@@ -1,34 +1,41 @@
 {
   "date": "2026-11-30",
-  "version": "1.0.0-20261130-dev.1",
-  "state": "Released; IPA build succeeded",
-  "approvedPreview": "20261129-12 B",
-  "pushed": true,
-  "ipaStarted": true,
-  "browserChecks": 23,
+  "version": "1.0.0-20261130-dev.2",
+  "state": "Prepared, not pushed",
+  "pushed": false,
+  "ipaStarted": false,
+  "browserChecks": 49,
   "nodeChecks": 5,
   "build": "passed",
-  "lint": "passed with6 existing warnings",
+  "lint": "passed with six existing warnings",
   "source": [
     {
+      "path": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "sha256": "1117e6dc2accb31a332d27c16f570f9f650e3f6152d8e54b83bf3fc465b8ce6f"
+    },
+    {
       "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx",
-      "sha256": "9acf801724eca2f6f1a1e2cd160e0fb8121fb49dae3e4daaa6d8ccd98ecbabea"
+      "sha256": "323b18a289092a5c926a12f1d090d36b73109413eef384dd507534787ceb7783"
     },
     {
       "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.css",
-      "sha256": "d14246988358295002660052f6cd61133f7031a5cfd48e1ec71dcb19c9769f13"
+      "sha256": "7a58d9071eb0f727ccdbfc2af2971695df99ff96342b63baad1c0a0adda6ccc7"
+    },
+    {
+      "path": "washi-ledger/tests/expensePanel.browser.cjs",
+      "sha256": "ca62b974c483d6de4fa6d508de406fff3c4f3fe6abef36cacdd73b9207748624"
     },
     {
       "path": "washi-ledger/src/features/stats/StatsPage.tsx",
-      "sha256": "b44020ee0d2a441d4abc975040efcaf5b17c4cc8a821a5dd8771ae2d2efa9692"
+      "sha256": "79f2990008c0dd3f1b7329f7e84fd1db613569898f62c3f7c69277986491613d"
     },
     {
       "path": "washi-ledger/src/features/stats/CategoryDetailSheet.tsx",
-      "sha256": "fc6304d9ad3aabcc3505302a4cca44eeb0d6168dd00d838a608e3f06dfb79d44"
+      "sha256": "4b386afaa39f23d27efaa714858aee68ac1ab886e51c88d1a753d5689a651de0"
     },
     {
       "path": "washi-ledger/src/features/ledger/CategoryDetailSheet.tsx",
-      "sha256": "335273d6965dd9df82aac8a028d525a5058b3247790276932d02cff8d5aff932"
+      "sha256": "48c115d427708b63b67e6bda484ae5c1abee71aeb3611faa4caf6eb6d23059eb"
     },
     {
       "path": "washi-ledger/src/design-system/components/OverlayPortal.tsx",
@@ -47,47 +54,46 @@
       "sha256": "b6c7bc63f330892fbfc4f08ddffbcd30f40bf90b2d162b85f4e16e00dae2df9f"
     },
     {
-      "path": "washi-ledger/tests/expensePanel.browser.cjs",
-      "sha256": "cdb03f76b948a82adc20e341920a7f4f76c9c9666cfec0e6552d3a5aa54aea72"
-    },
-    {
       "path": "washi-ledger/tests/expenseComparison.test.cjs",
       "sha256": "5baaaef59e801ce15f9e946761c3a0223b033c08cd6fad93f686a2fd5c8147ff"
     },
     {
       "path": "washi-ledger/package.json",
-      "sha256": "592064bf6dfc0bcd4369e7f25290ed5181c5018c9cdd5f81eec45c5c920a7bd7"
+      "sha256": "48959abf870132215a42accc74a55ac9a1e9f6db697b088621a5fb8130be8835"
     },
     {
       "path": "washi-ledger/package-lock.json",
-      "sha256": "241bd5f48c591ca71eb1f3a07a97e4e02b9e2f6e68fad733fc97a9b501060734"
+      "sha256": "1e343f9b54dc9c7e04ea31e2835e96b248f8f35bff39bb71fb9708a0522496f5"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/DashboardPage.tsx",
+      "sha256": "20b3cfacbf0743064e1e5f7fa7f1084adc0156f1fffbd824d06a3ee2ccd52392"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useCategoryDetailNavigation.ts",
+      "sha256": "17010e5608879ae0ca991ebbb48bd8e5020536b95b39833733c8321315ad5cac"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useEntryHighlight.ts",
+      "sha256": "3b00b1490ed3504b93527f88e246a0cc48e07fbeebd669e050ba9374ba541556"
+    },
+    {
+      "path": "washi-ledger/src/lib/detailSheetReturnMemory.ts",
+      "sha256": "6c4beee09e9d9dcdafe8ed07dac67dd7d37277f1fd965c6b85fee5982d8fd1b3"
+    },
+    {
+      "path": "washi-ledger/tests/categoryDetailReturn.browser.cjs",
+      "sha256": "ee44a0435079f793ccabc912a3c33c8bf1b0c8851becb0f7ef03cddd5c539e05"
     }
   ],
-  "features": [
-    "Connected pearl-gradient border matching approved B; warm/silver exact palette, six themes supported",
-    "Neutral black contact+ambient shadows, click lift/lower, reduced-motion behavior",
-    "One panel switches current-month category records and preserves list scroll on return/close",
-    "Home donut and stats bar detail sheets are body portals above navigation/FAB; bottom scroll and safe area retained",
-    "Delete confirmation also portalled above nested entry details; cancellation preserves context",
-    "Named overlay remains in native edit/copy snapshots; callbacks and return memory unchanged"
+  "scope": [
+    "Approved inline EntryCard style and return-heading alignment",
+    "Chart category list scroll/record anchor survives edit, copy, cancel and delayed data synchronization",
+    "Closing detail scopes centering/highlight to its own list; deletion falls back to adjacent record",
+    "Stats source month, day/month dimension, expense/income filter, selected bar and underlying page position restored"
   ],
+  "realDeviceVerification": "pending",
   "workerChanged": false,
   "databaseChanged": false,
-  "realDeviceVerification": "pending",
-  "notes": "Initial native copy test counted old DOM before route render settled; it now waits for the actual add form/portal detach. Final complete23 checks passed. No real account writes.",
-  "commit": "d03f786b19fb525082417f29d11b5e0fb05af84c",
-  "ipa": {
-    "runId": 46409862020,
-    "number": 134,
-    "attempt": 1,
-    "conclusion": "success",
-    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020",
-    "artifact": {
-      "id": 15373663901,
-      "name": "pigbang-unsigned-ipa-v1.0.0-20261130-dev.1-134",
-      "expired": false,
-      "size": 25334688,
-      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46409862020/artifacts/15373663901"
-    }
-  }
+  "notes": "Initial regression used an incorrect Japanese back-button selector and active-class expectation; copy must retain anchor geometry rather than identical scrollTop after insertion. Corrected checks all pass, initial output retained."
 }

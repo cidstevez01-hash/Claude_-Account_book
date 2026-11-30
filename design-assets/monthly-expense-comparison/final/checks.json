@@ -1,5 +1,5 @@
 {
-  "scope": "Production React UI; isolated API/data. Six theme single-panel pearl integration;30 records; actual navbar/FAB hit testing under isolated/native transition parents; last row scrolling; delete cancellation; narrow/Chinese; native edit/copy snapshot. No live account writes.",
+  "scope": "Production React UI; isolated API/data. Six theme single-panel pearl integration;30 records; actual navbar/FAB hit testing under isolated/native transition parents; last row scrolling; delete cancellation; narrow/Chinese; native edit/copy snapshot. No live account writes. Return icon/label/category vertical centres within1px; reuse shared EntryCard border/icon/payment appearance; 320/390 long category and million-yen amount; branded payment; read-only receipt fixture cannot open another layer.",
   "results": [
     {
       "name": "integrated pearl, connected layout and30 records default",
@@ -83,6 +83,22 @@
     },
     {
       "name": "Chinese labels and missing payment cannot invent cash",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter 320",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter 390",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter-silver 320",
+      "result": "passed"
+    },
+    {
+      "name": "record alignment, brand badge and long title winter-silver 390",
       "result": "passed"
     },
     {

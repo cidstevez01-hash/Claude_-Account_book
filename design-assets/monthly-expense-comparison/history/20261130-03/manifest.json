@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-30",
+  "version": "1.0.0-20261130-dev.2",
+  "state": "Prepared, not pushed",
+  "pushed": false,
+  "ipaStarted": false,
+  "browserChecks": 49,
+  "nodeChecks": 5,
+  "build": "passed",
+  "lint": "passed with six existing warnings",
+  "source": [
+    {
+      "path": "washi-ledger/src/features/ledger/EntryCard.tsx",
+      "sha256": "1117e6dc2accb31a332d27c16f570f9f650e3f6152d8e54b83bf3fc465b8ce6f"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.tsx",
+      "sha256": "323b18a289092a5c926a12f1d090d36b73109413eef384dd507534787ceb7783"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/ExpandableExpenseSummary.css",
+      "sha256": "7a58d9071eb0f727ccdbfc2af2971695df99ff96342b63baad1c0a0adda6ccc7"
+    },
+    {
+      "path": "washi-ledger/tests/expensePanel.browser.cjs",
+      "sha256": "ca62b974c483d6de4fa6d508de406fff3c4f3fe6abef36cacdd73b9207748624"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/StatsPage.tsx",
+      "sha256": "79f2990008c0dd3f1b7329f7e84fd1db613569898f62c3f7c69277986491613d"
+    },
+    {
+      "path": "washi-ledger/src/features/stats/CategoryDetailSheet.tsx",
+      "sha256": "4b386afaa39f23d27efaa714858aee68ac1ab886e51c88d1a753d5689a651de0"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/CategoryDetailSheet.tsx",
+      "sha256": "48c115d427708b63b67e6bda484ae5c1abee71aeb3611faa4caf6eb6d23059eb"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/OverlayPortal.tsx",
+      "sha256": "518a6ab847d40d7072fd6c08083623fbb0bb6772496e105a255fce90c9602d6f"
+    },
+    {
+      "path": "washi-ledger/src/design-system/components/ConfirmDialog.tsx",
+      "sha256": "6ff7f3800e8827da0b6f700d707ca3445c7658bfbc9154c3465318e71e6cb834"
+    },
+    {
+      "path": "washi-ledger/src/index.css",
+      "sha256": "728755b02310ff0f3b9f5193ea190ae1f840369b7ab03b345faff8a7cf0da1f7"
+    },
+    {
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "b6c7bc63f330892fbfc4f08ddffbcd30f40bf90b2d162b85f4e16e00dae2df9f"
+    },
+    {
+      "path": "washi-ledger/tests/expenseComparison.test.cjs",
+      "sha256": "5baaaef59e801ce15f9e946761c3a0223b033c08cd6fad93f686a2fd5c8147ff"
+    },
+    {
+      "path": "washi-ledger/package.json",
+      "sha256": "48959abf870132215a42accc74a55ac9a1e9f6db697b088621a5fb8130be8835"
+    },
+    {
+      "path": "washi-ledger/package-lock.json",
+      "sha256": "1e343f9b54dc9c7e04ea31e2835e96b248f8f35bff39bb71fb9708a0522496f5"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/DashboardPage.tsx",
+      "sha256": "20b3cfacbf0743064e1e5f7fa7f1084adc0156f1fffbd824d06a3ee2ccd52392"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useCategoryDetailNavigation.ts",
+      "sha256": "17010e5608879ae0ca991ebbb48bd8e5020536b95b39833733c8321315ad5cac"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useEntryHighlight.ts",
+      "sha256": "3b00b1490ed3504b93527f88e246a0cc48e07fbeebd669e050ba9374ba541556"
+    },
+    {
+      "path": "washi-ledger/src/lib/detailSheetReturnMemory.ts",
+      "sha256": "6c4beee09e9d9dcdafe8ed07dac67dd7d37277f1fd965c6b85fee5982d8fd1b3"
+    },
+    {
+      "path": "washi-ledger/tests/categoryDetailReturn.browser.cjs",
+      "sha256": "ee44a0435079f793ccabc912a3c33c8bf1b0c8851becb0f7ef03cddd5c539e05"
+    }
+  ],
+  "scope": [
+    "Approved inline EntryCard style and return-heading alignment",
+    "Chart category list scroll/record anchor survives edit, copy, cancel and delayed data synchronization",
+    "Closing detail scopes centering/highlight to its own list; deletion falls back to adjacent record",
+    "Stats source month, day/month dimension, expense/income filter, selected bar and underlying page position restored"
+  ],
+  "realDeviceVerification": "pending",
+  "workerChanged": false,
+  "databaseChanged": false,
+  "notes": "Initial regression used an incorrect Japanese back-button selector and active-class expectation; copy must retain anchor geometry rather than identical scrollTop after insertion. Corrected checks all pass, initial output retained."
+}

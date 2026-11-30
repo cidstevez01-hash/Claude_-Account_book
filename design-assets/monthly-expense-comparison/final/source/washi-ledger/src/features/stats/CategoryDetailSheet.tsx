@@ -7,8 +7,8 @@ import { EntryCard } from '../ledger/EntryCard'
 import { EntryDetailSheet } from '../ledger/EntryDetailSheet'
 import { dayLabel } from '../ledger/dayLabel'
 import { useI18n } from '../../lib/i18n'
-import { useEntryHighlight } from '../../hooks/useEntryHighlight'
-import { useEntryDetailSelection } from '../../hooks/useEntryDetailSelection'
+import { useCategoryDetailNavigation } from '../../hooks/useCategoryDetailNavigation'
+import type { CategoryListPosition } from '../../lib/detailSheetReturnMemory'
 import type { Category, Entry, PaymentMethod, Tag } from '../../types'
 
 export interface CategoryDetailHeader {
@@ -40,13 +40,14 @@ interface CategoryDetailSheetProps {
    * 这个币种了，这里只管格式化，不做换算 */
   currency?: string
   onClose: () => void
-  onEdit: (entry: Entry) => void
-  onCopy: (entry: Entry) => void
+  onEdit: (entry: Entry, position?: CategoryListPosition) => void
+  onCopy: (entry: Entry, position?: CategoryListPosition) => void
   onDelete: (entry: Entry) => void
   /** B-66：StatsPage从detailSheetReturnMemory里恢复detailCatCode重新张开这个弹层
    * 后，转发过来的"要重新打开哪条记录的详情弹层"，见
    * features/ledger/CategoryDetailSheet.tsx同款prop的说明 */
   initialViewEntryId?: string | null
+  initialListPosition?: CategoryListPosition | null
 }
 
 /** 分类/标签明细钻取——统计页专属版本，点收支趋势图例或分类环状图的图例行，弹出
@@ -69,26 +70,9 @@ export function CategoryDetailSheet({
   onCopy,
   onDelete,
   initialViewEntryId,
+  initialListPosition,
 }: CategoryDetailSheetProps) {
   const { t } = useI18n()
-  const [viewEntry, setViewEntry] = useEntryDetailSelection(allEntries)
-  const { highlightedId, highlightEntry } = useEntryHighlight('cat-entry')
-
-  // B-66→R-XX：同features/ledger/CategoryDetailSheet.tsx
-  const pendingViewIdRef = useRef<string | null>(null)
-  useEffect(() => {
-    pendingViewIdRef.current = initialViewEntryId ?? null
-  }, [initialViewEntryId])
-  useEffect(() => {
-    const pendingId = pendingViewIdRef.current
-    if (!pendingId) return
-    const found = allEntries.find((e) => e.id === pendingId)
-    if (found) {
-      setViewEntry(found)
-      pendingViewIdRef.current = null
-    }
-  }, [allEntries, setViewEntry])
-
   // 弹出/收起做平缓过渡——照旧仓库index.html真实的.sheet/.sheet.show搬：初始
   // transform:translateY(105%)，show时translateY(0)，0.3s cubic-bezier(.32,.72,0,1)。
   // 之前open变false就直接return null，没有退场动画，弹窗是"啪"一下消失/出现，
@@ -134,6 +118,10 @@ export function CategoryDetailSheet({
     return () => window.clearTimeout(timer)
   }, [open])
 
+  const { listRef, viewEntry, highlightedId, openEntry, closeEntry, capturePosition } = useCategoryDetailNavigation({
+    active: open && mounted && !!header, entries, allEntries, initialViewEntryId, initialListPosition,
+  })
+
   if (!mounted || !snapshotRef.current) return null
   const snap = snapshotRef.current
 
@@ -163,6 +151,8 @@ export function CategoryDetailSheet({
 
         {/* B-65：同EntryDetailSheet，叠加env(safe-area-inset-bottom)避让Home Indicator */}
         <div
+          ref={listRef}
+          data-category-list
           className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-md py-md"
           style={{ paddingBottom: 'calc(var(--spacing-md) + env(safe-area-inset-bottom))' }}
         >
@@ -208,7 +198,7 @@ export function CategoryDetailSheet({
                     entry={entry}
                     category={snap.categories.find((c) => c.code === entry.catCode)}
                     paymentMethod={snap.paymentMethods.find((p) => p.code === entry.paymentMethod)}
-                    onOpenDetail={setViewEntry}
+                    onOpenDetail={openEntry}
                   />
                 ))}
               </div>
@@ -223,13 +213,10 @@ export function CategoryDetailSheet({
         category={viewEntry ? snap.categories.find((c) => c.code === viewEntry.catCode) : undefined}
         paymentMethod={viewEntry ? snap.paymentMethods.find((p) => p.code === viewEntry.paymentMethod) : undefined}
         tag={viewEntry ? snap.tags.find((tg) => tg.code === viewEntry.tagCode) : undefined}
-        onClose={() => {
-          if (viewEntry) highlightEntry(viewEntry.id)
-          setViewEntry(null)
-        }}
-        onEdit={onEdit}
-        onCopy={onCopy}
-        onDelete={onDelete}
+        onClose={closeEntry}
+        onEdit={entry => onEdit(entry, capturePosition(entry.id))}
+        onCopy={entry => onCopy(entry, capturePosition(entry.id))}
+        onDelete={entry => { capturePosition(entry.id); onDelete(entry) }}
       />
     </div></OverlayPortal>
   )
