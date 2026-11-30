@@ -1,0 +1,31 @@
+/* Preview11: neutral black contact + ambient shadows, no colored thickness layer. */
+.connected-expense-portal{position:fixed;z-index:90;isolation:isolate;pointer-events:none;--raised-edge:color-mix(in srgb,var(--expand-accent) 74%,var(--color-on-surface));transform:translateY(-3px);animation:connected-paper-lift 180ms cubic-bezier(.2,.7,.3,1) both}
+.connected-expense-shadow{position:absolute;inset:0;overflow:visible;pointer-events:none;filter:drop-shadow(4px 7px 2px rgba(0,0,0,.28)) drop-shadow(0 14px 14px rgba(0,0,0,.20))}
+@keyframes connected-paper-lift{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.connected-expense-portal[data-phase=closing]{animation:connected-paper-lower 160ms ease-in both}
+@keyframes connected-paper-lower{from{transform:translateY(-3px);opacity:1}to{transform:translateY(0);opacity:0}}
+@keyframes expense-entry-in{from{opacity:.4;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
+@keyframes expense-category-in{from{opacity:.4;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
+.connected-expense-panel[data-view=entries] .expense-panel-scroll{animation:expense-entry-in 140ms ease-out both}
+.connected-expense-panel[data-view=categories] .expense-panel-scroll{animation:expense-category-in 140ms ease-out both}
+@media(prefers-reduced-motion:reduce){.connected-expense-portal,.connected-expense-panel .expense-panel-scroll{animation:none!important}}
+.comparison-summary-host .connected-expense-summary[data-open=true]{position:absolute;left:var(--preview-tile-left);top:0;width:var(--preview-tile-width);height:calc(var(--preview-tile-height) + 1px);border:1px solid transparent!important;border-radius:12px 12px 0 0;box-shadow:none!important;background:transparent!important;pointer-events:auto;z-index:2;cursor:pointer}
+.connected-expense-portal .connected-expense-panel{position:relative;top:auto;left:auto;right:auto;margin-top:var(--preview-tile-height);max-height:var(--preview-panel-max);display:flex;flex-direction:column;overflow:hidden;padding:7px 12px;border:1px solid transparent;border-radius:12px 0 12px 12px;background:transparent;box-shadow:none;pointer-events:auto;z-index:1}
+.connected-expense-portal .connected-expense-panel::before{display:none}
+.expense-panel-heading{display:flex;align-items:center;gap:8px;min-height:42px;padding:1px 0 7px;border-bottom:1px solid color-mix(in srgb,var(--expand-accent) 25%,transparent);flex-shrink:0;color:var(--color-on-surface)}
+.expense-panel-close{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;font-size:22px;line-height:1;color:var(--color-on-surface-variant);border-radius:50%;background:none;border:0}
+.expense-panel-close:active,.expense-return:active{opacity:.55;transform:scale(.96)}
+.expense-return{display:flex;align-items:center;gap:3px;font-size:23px;line-height:1;background:none;border:0;padding:3px 0;color:var(--expand-accent);white-space:nowrap}
+.expense-return>span{font-size:11px}
+.expense-panel-category{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expense-panel-total{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--color-expense);white-space:nowrap}
+.expense-panel-scroll{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:0;flex:1;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--expand-accent) 45%,transparent) transparent}
+.expense-panel-scroll .expense-change-row{width:100%;background:none;text-align:left;border-left:0;border-right:0;border-top:0;cursor:pointer;border-radius:0}
+.expense-panel-scroll .expense-change-row:active{background:color-mix(in srgb,var(--expand-accent) 9%,transparent)}
+.expense-panel-scroll .expense-change-row:focus-visible{outline:2px solid var(--expand-accent);outline-offset:-2px}
+.expense-records{padding:3px 0 5px}
+.expense-record-date{font-size:10px;color:var(--color-on-surface-variant);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.expense-record{padding:10px 11px;border:1px solid color-mix(in srgb,var(--expand-accent) 38%,transparent);border-radius:10px;margin-bottom:8px;background:color-mix(in srgb,var(--color-surface) 50%,var(--expand-paper))}
+.expense-record-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.expense-record-line strong{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:600;white-space:nowrap;color:var(--color-expense)}
+.expense-record-note{font-size:11px;color:var(--color-on-surface-variant);margin-top:4px;overflow-wrap:anywhere;line-height:1.5}

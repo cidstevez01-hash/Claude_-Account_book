@@ -1,0 +1,43 @@
+{
+  "scope": "Actual StatsPage with isolated candidate module/CSS, synthetic account only. Connected original expense tile and panel, unified silhouette shadow, no gap or added category header; single panel categories/30 records, fixed detail header, return scroll, six themes and short screen, no live writes. Production source untouched.",
+  "results": [
+    {
+      "name": "current connected panel baseline",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records default",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "single panel categories and30 records nostalgia",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "single panel categories and30 records summer",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "single panel categories and30 records autumn",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "single panel categories and30 records winter",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "single panel categories and30 records winter-silver",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await tile.evaluate(el=>el===document.activeElement))\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:83:1166\n    at async run (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:77:433)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:81:86"
+    },
+    {
+      "name": "320x568 bounded panel preserves list scroll and reveals final record",
+      "result": "passed"
+    }
+  ]
+}

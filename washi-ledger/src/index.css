@@ -443,6 +443,15 @@
 .bottom-nav-shell {
   view-transition-name: bottom-nav-vt;
 }
+/* Portalled chart details must remain in the old edit/copy transition snapshot. */
+.category-detail-overlay {
+  view-transition-name: category-detail-overlay;
+}
+::view-transition-old(category-detail-overlay),
+::view-transition-new(category-detail-overlay) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
 .rate-fab-shell {
   view-transition-name: rate-fab-vt;
 }

@@ -1,4 +1,5 @@
 import { ThemeIcon } from '../../icons/Icon'
+import { OverlayPortal } from '../../design-system/components/OverlayPortal'
 import { useEffect, useRef, useState } from 'react'
 import { groupByDay } from '../../data/summary'
 import { formatCurrency } from '../../data/currencyDisplay'
@@ -148,7 +149,7 @@ export function CategoryDetailSheet({
   const groups = groupByDay(snap.entries)
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center">
+    <OverlayPortal><div data-category-detail-sheet="dashboard" className="category-detail-overlay fixed inset-0 z-[100] flex items-end justify-center">
       <div
         className="absolute inset-0 bg-inverse-surface/40 backdrop-blur-[2px] transition-opacity duration-300"
         style={{ opacity: visible ? 1 : 0 }}
@@ -170,7 +171,7 @@ export function CategoryDetailSheet({
 
         {/* B-65：同EntryDetailSheet，叠加env(safe-area-inset-bottom)避让Home Indicator */}
         <div
-          className="flex-1 overflow-y-auto overflow-x-hidden px-md py-md"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-md py-md"
           style={{ paddingBottom: 'calc(var(--spacing-md) + env(safe-area-inset-bottom))' }}
         >
           <div className="flex flex-col items-center mb-md">
@@ -238,6 +239,6 @@ export function CategoryDetailSheet({
         onCopy={onCopy}
         onDelete={onDelete}
       />
-    </div>
+    </div></OverlayPortal>
   )
 }

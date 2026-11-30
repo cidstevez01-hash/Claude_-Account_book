@@ -1,0 +1,49 @@
+{
+  "scope": "Actual isolated StatsPage, three edge styles in warm/silver, same black shadow and connected layout,30-entry single panel, short-screen list restoration, one-time sweep/open-close-back animations; synthetic data and no live writes.",
+  "results": [
+    {
+      "name": "border highlight categories and30 records winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "border pearl categories and30 records winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "border glass categories and30 records winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "border highlight categories and30 records winter",
+      "result": "passed"
+    },
+    {
+      "name": "border pearl categories and30 records winter",
+      "result": "passed"
+    },
+    {
+      "name": "border glass categories and30 records winter",
+      "result": "passed"
+    },
+    {
+      "name": "short screen highlight",
+      "result": "passed"
+    },
+    {
+      "name": "short screen pearl",
+      "result": "passed"
+    },
+    {
+      "name": "short screen glass",
+      "result": "passed"
+    },
+    {
+      "name": "glass single sweep and shared motion winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "glass single sweep and shared motion winter",
+      "result": "passed"
+    }
+  ]
+}

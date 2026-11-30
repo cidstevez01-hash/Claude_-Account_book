@@ -29,6 +29,9 @@ export const dict = {
     monthExpense: LEGACY_ZH.monthExpense,
     expenseComparisonNew: '新增',
     expenseComparisonAria: '分类支出环比',
+    expenseComparisonBack: '分类',
+    expenseComparisonBackAria: '返回全部分类',
+    expenseComparisonCloseDetail: '关闭明细并返回分类',
     recent: '最近记录', // 新App专属(旧App首页没有"最近记录"这个独立区块)
     viewAll: '查看全部', // 新App专属
     today: LEGACY_ZH.today,
@@ -357,6 +360,9 @@ export const dict = {
     monthExpense: LEGACY_JA.monthExpense,
     expenseComparisonNew: '新規',
     expenseComparisonAria: 'カテゴリ別前月比',
+    expenseComparisonBack: 'カテゴリ',
+    expenseComparisonBackAria: 'カテゴリ一覧に戻る',
+    expenseComparisonCloseDetail: '明細を閉じてカテゴリに戻る',
     recent: '最近の記録',
     viewAll: 'すべて見る',
     today: LEGACY_JA.today,

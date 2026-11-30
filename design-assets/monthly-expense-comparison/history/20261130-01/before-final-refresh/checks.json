@@ -1,0 +1,65 @@
+{
+  "scope": "Actual production StatsPage vs approved05 across six themes. Complete previous-month totals, zero-current filtering, original geometry and colors, click/outside/Escape/month/tab reset, press feedback/reduced motion, narrow/Chinese, B96 same-bar toggle/no X. Synthetic fixture; all live writes blocked.",
+  "results": [
+    {
+      "name": "approved05 baseline default",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline summer",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline autumn",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline winter",
+      "result": "passed"
+    },
+    {
+      "name": "approved05 baseline winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 default",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 summer",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 autumn",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter",
+      "result": "passed"
+    },
+    {
+      "name": "integrated math, styling, interaction and B96 winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized columns 320 ja",
+      "result": "passed"
+    },
+    {
+      "name": "narrow/localized columns 390 zh",
+      "result": "passed"
+    },
+    {
+      "name": "empty current month keeps prior-only expenses in total",
+      "result": "passed"
+    }
+  ]
+}

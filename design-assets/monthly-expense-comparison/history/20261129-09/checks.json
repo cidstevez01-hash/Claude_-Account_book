@@ -1,0 +1,37 @@
+{
+  "scope": "Actual StatsPage with isolated candidate module/CSS, synthetic account only. Connected original expense tile and panel, unified silhouette shadow, no gap or added category header; single panel categories/30 records, fixed detail header, return scroll, six themes and short screen, no live writes. Production source untouched.",
+  "results": [
+    {
+      "name": "current connected panel baseline",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records default",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records summer",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records autumn",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records winter",
+      "result": "passed"
+    },
+    {
+      "name": "single panel categories and30 records winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "320x568 bounded panel preserves list scroll and reveals final record",
+      "result": "passed"
+    }
+  ]
+}

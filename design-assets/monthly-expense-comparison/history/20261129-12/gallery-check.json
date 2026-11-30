@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "allImagesLoaded": true,
+  "themeAndVariantButtons": true,
+  "videos": {
+    "silver": {
+      "duration": 7.08,
+      "width": 390,
+      "height": 844
+    },
+    "warm": {
+      "duration": 7.08,
+      "width": 390,
+      "playing": true
+    }
+  }
+}

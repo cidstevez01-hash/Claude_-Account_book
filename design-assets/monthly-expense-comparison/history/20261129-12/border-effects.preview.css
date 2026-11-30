@@ -1,0 +1,7 @@
+/* Only the border changes between A/B/C. Connected face, black shadow and layout are shared. */
+.connected-expense-portal{--edge-base:#B4BFCC;--edge-light:#FFFFFF;--edge-shine:#FFFFFF;--edge-pearl-1:#EDF8FF;--edge-pearl-2:#A6C7DE;--edge-pearl-3:#BFB1D6;--edge-pearl-4:#E0BFD2}
+:root[data-theme= winter] .connected-expense-portal{--edge-base:#CDBB9B;--edge-light:#FFFCF1;--edge-shine:#FFF7D9;--edge-pearl-1:#FFF0CB;--edge-pearl-2:#D8BC7D;--edge-pearl-3:#E1B3A6;--edge-pearl-4:#ECD1B6}
+.connected-expense-shadow :is(.edge-highlight,.edge-pearl,.edge-glass-inner,.edge-glass-outer,.edge-glass-sweep){vector-effect:non-scaling-stroke;pointer-events:none}
+.edge-glass-sweep{opacity:0;animation:expense-edge-sweep 900ms cubic-bezier(.3,.1,.4,1) 100ms 1 both;filter:drop-shadow(0 0 2px rgba(255,255,255,.9))}
+@keyframes expense-edge-sweep{0%{stroke-dashoffset:1000;opacity:0}12%{opacity:1}78%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.edge-glass-sweep{animation:none!important;opacity:0!important}}

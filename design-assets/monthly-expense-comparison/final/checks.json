@@ -1,64 +1,96 @@
 {
-  "scope": "Actual production StatsPage vs approved05 across six themes. Complete previous-month totals, zero-current filtering, original geometry and colors, click/outside/Escape/month/tab reset, press feedback/reduced motion, narrow/Chinese, B96 same-bar toggle/no X. Synthetic fixture; all live writes blocked.",
+  "scope": "Production React UI; isolated API/data. Six theme single-panel pearl integration;30 records; actual navbar/FAB hit testing under isolated/native transition parents; last row scrolling; delete cancellation; narrow/Chinese; native edit/copy snapshot. No live account writes.",
   "results": [
     {
-      "name": "approved05 baseline default",
+      "name": "integrated pearl, connected layout and30 records default",
       "result": "passed"
     },
     {
-      "name": "approved05 baseline nostalgia",
+      "name": "integrated pearl, connected layout and30 records nostalgia",
       "result": "passed"
     },
     {
-      "name": "approved05 baseline summer",
+      "name": "integrated pearl, connected layout and30 records summer",
       "result": "passed"
     },
     {
-      "name": "approved05 baseline autumn",
+      "name": "integrated pearl, connected layout and30 records autumn",
       "result": "passed"
     },
     {
-      "name": "approved05 baseline winter",
+      "name": "integrated pearl, connected layout and30 records winter",
       "result": "passed"
     },
     {
-      "name": "approved05 baseline winter-silver",
+      "name": "integrated pearl, connected layout and30 records winter-silver",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 default",
+      "name": "chart sheet escapes navigation and page stacking default dashboard",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 nostalgia",
+      "name": "chart sheet escapes navigation and page stacking default stats",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 summer",
+      "name": "chart sheet escapes navigation and page stacking nostalgia dashboard",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 autumn",
+      "name": "chart sheet escapes navigation and page stacking nostalgia stats",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 winter",
+      "name": "chart sheet escapes navigation and page stacking summer dashboard",
       "result": "passed"
     },
     {
-      "name": "integrated math, styling, interaction and B96 winter-silver",
+      "name": "chart sheet escapes navigation and page stacking summer stats",
       "result": "passed"
     },
     {
-      "name": "narrow/localized columns 320 ja",
+      "name": "chart sheet escapes navigation and page stacking autumn dashboard",
       "result": "passed"
     },
     {
-      "name": "narrow/localized columns 390 zh",
+      "name": "chart sheet escapes navigation and page stacking autumn stats",
       "result": "passed"
     },
     {
-      "name": "empty current month keeps prior-only expenses in total",
+      "name": "chart sheet escapes navigation and page stacking winter dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter stats",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter-silver dashboard",
+      "result": "passed"
+    },
+    {
+      "name": "chart sheet escapes navigation and page stacking winter-silver stats",
+      "result": "passed"
+    },
+    {
+      "name": "delete cancellation remains above portalled category detail",
+      "result": "passed"
+    },
+    {
+      "name": "short screen restores category scroll and shows last inline record",
+      "result": "passed"
+    },
+    {
+      "name": "Chinese labels and missing payment cannot invent cash",
+      "result": "passed"
+    },
+    {
+      "name": "native transition captures chart detail before 編集",
+      "result": "passed"
+    },
+    {
+      "name": "native transition captures chart detail before コピー",
       "result": "passed"
     }
   ]

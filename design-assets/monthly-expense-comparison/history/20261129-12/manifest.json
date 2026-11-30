@@ -1,0 +1,81 @@
+{
+  "completedDate": "2026-11-30",
+  "startedDate": "2026-11-29",
+  "state": "Preview only; three border choices awaiting user selection",
+  "baseVersion": "1.0.0-20261129-dev.4",
+  "productionChanged": false,
+  "pushed": false,
+  "checks": 11,
+  "variants": [
+    {
+      "key": "highlight",
+      "title": "A · 柔和高光边"
+    },
+    {
+      "key": "pearl",
+      "title": "B · 珠光渐变边"
+    },
+    {
+      "key": "glass",
+      "title": "C · 玻璃双边＋扫光"
+    }
+  ],
+  "themes": [
+    "winter-silver",
+    "winter"
+  ],
+  "sameAcrossVariants": [
+    "connected shape",
+    "black contact and ambient shadows",
+    "3px click lift / close lower",
+    "single panel categories and30 records",
+    "amount fonts, colors and layout"
+  ],
+  "glassSweep": {
+    "iterations": 1,
+    "durationMs": 900,
+    "replay": "Only on a new open; does not restart when returning from records",
+    "reducedMotion": "disabled"
+  },
+  "files": [
+    {
+      "path": "ExpandableExpenseSummary.preview.tsx",
+      "sha256": "863592a80e2d4dffa97edda145a5f082f9db900eb9aa6b2aa0d20a52c212bdd3"
+    },
+    {
+      "path": "connected-panel.preview.css",
+      "sha256": "5c3da1e2b322896db84f5969c823de08c47be7f298d8cb78f6ca5be72a31b3ad"
+    },
+    {
+      "path": "border-effects.preview.css",
+      "sha256": "7ec060da07a9c5cbd285b5416ba63a6f3c0261c2be5e001cf40b8aebbaed5b63"
+    },
+    {
+      "path": "preview-server.mjs",
+      "sha256": "1d0ab6cc1432d4b632a92f218c1d8ddbaf04a1ade69df96d7fca0fce643f2f1d"
+    },
+    {
+      "path": "preview-runner.cjs",
+      "sha256": "821c4d7de7391d3023166c611a547d895847b0f7fa75891852434c585b028864"
+    },
+    {
+      "path": "fixture.json",
+      "sha256": "b4585d71b52f5c4fe011b98ad08dd0655a569383fbcfd957f6cfcd514261c832"
+    },
+    {
+      "path": "winter-silver-glass-interaction.webm",
+      "sha256": "67c3dcab71cec7a3a97a6574e8bf5fc9463fa7f749e6fc2bce8a690ca3dacd9d"
+    },
+    {
+      "path": "winter-glass-interaction.webm",
+      "sha256": "adf8ebe4bf2758c5f1198632dd35a087a15519a8c8c744fc6594982c613df80c"
+    }
+  ],
+  "verification": "Actual isolated React/Chrome page and recording; no paid/live writes. Native iOS verification pending.",
+  "outstandingProductionWork": [
+    "Select border styling, then integrate approved single-panel interaction",
+    "Fix home donut and stats bar category sheets obscured by navigation/FAB"
+  ],
+  "notes": "First runner had a local harness catalog variable collision, corrected before screenshots. A later execution was interrupted during the warm recording; final full11 checks rerun and passed.",
+  "galleryVerified": true
+}

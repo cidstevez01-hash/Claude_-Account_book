@@ -1,0 +1,23 @@
+/* Isolated preview only: appended to production CSS by the preview server. */
+.comparison-summary-host .preview-detached-tile[data-open=true]{border-radius:12px;border-bottom-color:var(--expand-accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--expand-accent) 16%,transparent)}
+.expense-panel-portal{position:fixed;z-index:90;isolation:isolate}
+.expense-panel-portal .detached-expense-panel{position:relative;top:auto;left:auto;right:auto;display:flex;flex-direction:column;max-height:inherit;overflow:hidden;padding:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--expand-accent) 82%,var(--color-outline-variant));box-shadow:0 18px 38px color-mix(in srgb,var(--color-on-surface) 20%,transparent),0 3px 9px color-mix(in srgb,var(--color-on-surface) 10%,transparent)}
+.expense-panel-portal .detached-expense-panel::before{display:none}
+.expense-panel-heading{display:flex;align-items:center;gap:8px;min-height:45px;padding:8px 12px;border-bottom:1px solid color-mix(in srgb,var(--expand-accent) 25%,transparent);flex-shrink:0;background:var(--expand-paper);color:var(--color-on-surface)}
+.expense-panel-title{font-size:12px;font-weight:500;flex:1}
+.expense-panel-close{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;font-size:22px;line-height:1;color:var(--color-on-surface-variant);border-radius:50%;background:none;border:0}
+.expense-panel-close:active,.expense-return:active{opacity:.55;transform:scale(.96)}
+.expense-return{display:flex;align-items:center;gap:3px;font-size:23px;line-height:1;background:none;border:0;padding:3px 0;color:var(--expand-accent);white-space:nowrap}
+.expense-return>span{font-size:11px}
+.expense-panel-category{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expense-panel-total{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--color-expense);white-space:nowrap}
+.expense-panel-scroll{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:0 12px;flex:1;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--expand-accent) 45%,transparent) transparent}
+.expense-panel-scroll .expense-change-row{width:100%;background:none;text-align:left;border-left:0;border-right:0;border-top:0;cursor:pointer;border-radius:0}
+.expense-panel-scroll .expense-change-row:active{background:color-mix(in srgb,var(--expand-accent) 9%,transparent)}
+.expense-panel-scroll .expense-change-row:focus-visible{outline:2px solid var(--expand-accent);outline-offset:-2px}
+.expense-records{padding:8px 0 12px}
+.expense-record-date{font-size:10px;color:var(--color-on-surface-variant);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.expense-record{padding:10px 11px;border:1px solid color-mix(in srgb,var(--expand-accent) 38%,transparent);border-radius:10px;margin-bottom:8px;background:color-mix(in srgb,var(--color-surface) 50%,var(--expand-paper))}
+.expense-record-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.expense-record-line strong{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:600;white-space:nowrap;color:var(--color-expense)}
+.expense-record-note{font-size:11px;color:var(--color-on-surface-variant);margin-top:4px;overflow-wrap:anywhere;line-height:1.5}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-29",
+  "name": "Connected expense tile with unified raised shadow",
+  "baseVersion": "1.0.0-20261129-dev.4",
+  "state": "Preview only; not integrated",
+  "productionChanged": false,
+  "pushed": false,
+  "previousDetachedProposal": "08 rejected; retained only as history",
+  "files": [
+    {
+      "path": "ExpandableExpenseSummary.preview.tsx",
+      "sha256": "3eb3b98e66e3f023e5de65d48abec9f89eefac15fee24f0ac730b7132caf4430"
+    },
+    {
+      "path": "connected-panel.preview.css",
+      "sha256": "45b5b30bd35833d13bb309e055bcc0c38072b4830d73fa480481eb73aa709573"
+    },
+    {
+      "path": "preview-server.mjs",
+      "sha256": "55a825f028f123d1e266768c407097f19c994490e91c49e9a7c7ee7e1b94f3c8"
+    },
+    {
+      "path": "preview-runner.cjs",
+      "sha256": "994c5ce026fe4a9dc4496209ee696a9d6577330f198dfc2eb33e7128f4f23a76"
+    },
+    {
+      "path": "fixture.json",
+      "sha256": "b4585d71b52f5c4fe011b98ad08dd0655a569383fbcfd957f6cfcd514261c832"
+    }
+  ],
+  "checks": 8,
+  "syntheticData": true,
+  "features": [
+    "Original connected outline and no tile/panel gap",
+    "No extra heading in category list; original amount type, size and colors retained",
+    "One unified L-shaped surface shadow on click-open",
+    "Categories and30 entries replace content in one panel, no nested category sheet",
+    "Detail close/back restores category list scroll",
+    "Six themes plus320x568 bounded internal scrolling"
+  ],
+  "limitations": [
+    "Read-only record samples in prototype; not the final entry edit integration",
+    "Native iOS device verification pending",
+    "Existing home/chart category sheet navigation overlap has not yet been changed in production"
+  ],
+  "testNotes": "Initial keyboard focus restoration failed because hidden original tile was focused before visibility updated. Fixed with post-commit layout focus restoration; final eight checks passed, first result retained in checks-initial.json."
+}

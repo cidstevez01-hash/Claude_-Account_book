@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "animation": {
+    "name": "connected-paper-lift",
+    "duration": "0.18s",
+    "keyframes": [
+      "translateY(0px)",
+      "translateY(-3px)"
+    ]
+  },
+  "closeAnimation": "connected-paper-lower 160ms",
+  "entryAnimation": "expense-entry-in",
+  "backAnimation": "expense-category-in",
+  "finalLift": -3,
+  "recording": "Actual isolated React UI in Chrome; real open/close, category and back clicks, synthetic data; not iOS device verification."
+}

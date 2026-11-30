@@ -275,6 +275,7 @@ export function StatsPage() {
               key={`${monthLabel}-${settings.currency}`}
               entries={displayEntries}
               categories={categories}
+              paymentMethods={paymentMethods}
               month={monthAnchor}
               currency={settings.currency}
               amount={summary.expense}
