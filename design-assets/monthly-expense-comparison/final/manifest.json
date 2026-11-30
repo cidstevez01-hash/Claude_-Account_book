@@ -1,9 +1,9 @@
 {
   "date": "2026-11-30",
   "version": "1.0.0-20261130-dev.2",
-  "state": "Prepared, not pushed",
-  "pushed": false,
-  "ipaStarted": false,
+  "state": "Released; IPA build succeeded",
+  "pushed": true,
+  "ipaStarted": true,
   "browserChecks": 49,
   "nodeChecks": 5,
   "build": "passed",
@@ -95,5 +95,27 @@
   "realDeviceVerification": "pending",
   "workerChanged": false,
   "databaseChanged": false,
-  "notes": "Initial regression used an incorrect Japanese back-button selector and active-class expectation; copy must retain anchor geometry rather than identical scrollTop after insertion. Corrected checks all pass, initial output retained."
+  "notes": "Initial regression used an incorrect Japanese back-button selector and active-class expectation; copy must retain anchor geometry rather than identical scrollTop after insertion. Corrected checks all pass, initial output retained.",
+  "commit": "f183bf9c045777258ad9643d80b228291bbe8b08",
+  "ipa": {
+    "runId": 46433545803,
+    "number": 135,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46433545803",
+    "artifact": {
+      "id": 15385504328,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261130-dev.2-135",
+      "expired": false,
+      "size": 25335359,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46433545803/artifacts/15385504328"
+    }
+  },
+  "tracker": {
+    "bug": "B-98",
+    "requirement": "R-61",
+    "status": "已处理",
+    "spreadsheet": "1O16augh0qIpCahCbuP8SjSgZI0iqR-E-jzDsMNdiwEo",
+    "verification": "Cell values/dropdowns/WRAP read back; native sheet screenshot not inspected"
+  }
 }

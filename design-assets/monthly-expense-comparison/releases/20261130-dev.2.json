@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0-20261130-dev.2",
+  "date": "2026-11-30",
+  "branch": "pigbang_20261031",
+  "commit": "f183bf9c045777258ad9643d80b228291bbe8b08",
+  "pushed": true,
+  "scope": [
+    "Inline record cards use existing category icon, border, payment badge and amount appearance; header aligned",
+    "Home donut and stats bar category scroll/anchor restored after edit/copy/cancel/deletion; adjacent anchor when moved out or deleted",
+    "Stats source period, dimension, income/expense type, bar selection and main scroll restored"
+  ],
+  "nodeChecks": 5,
+  "browserChecks": 49,
+  "build": "passed",
+  "lint": "passed with six existing warnings",
+  "ipa": {
+    "runId": 46433545803,
+    "number": 135,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46433545803",
+    "artifact": {
+      "id": 15385504328,
+      "name": "pigbang-unsigned-ipa-v1.0.0-20261130-dev.2-135",
+      "expired": false,
+      "size": 25335359,
+      "url": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/46433545803/artifacts/15385504328"
+    }
+  },
+  "tracker": {
+    "bug": "B-98",
+    "requirement": "R-61",
+    "status": "已处理",
+    "spreadsheet": "1O16augh0qIpCahCbuP8SjSgZI0iqR-E-jzDsMNdiwEo",
+    "verification": "Cell values/dropdowns/WRAP read back; native sheet screenshot not inspected"
+  },
+  "realDeviceVerification": "pending",
+  "workerChanged": false,
+  "databaseChanged": false
+}
