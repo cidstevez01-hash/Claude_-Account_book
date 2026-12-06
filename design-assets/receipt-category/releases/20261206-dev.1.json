@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0-20261206-dev.1",
+  "branch": "pigbang_20261204",
+  "sourceCommit": "42859bbc7f39f2cb04c93e5d4e18e05cc8f030dc",
+  "workerVersionId": "2fe0434c-a19a-4f5a-9139-4a76154475bb",
+  "runId": 47626553721,
+  "runNumber": 136,
+  "runUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721",
+  "state": "success",
+  "databaseChanged": false,
+  "artifactId": 15977449142,
+  "artifactUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721/artifacts/15977449142",
+  "artifactSize": 25337862,
+  "artifactDigest": "sha256:5a0b2dd2feb13b2d45909270899acd2d7681f45e6f850b23f31f4b96ffd64e81",
+  "ciRunId": 47626464638,
+  "ciConclusion": "success",
+  "tracking": {
+    "requirements": [
+      "R-62",
+      "R-63",
+      "R-64"
+    ],
+    "range": "需求!A62:H64",
+    "status": "已处理",
+    "metadataVerified": true,
+    "visualVerified": false,
+    "visualLimitation": "Browser Google login unavailable; values, validation and WRAP verified by connector."
+  }
+}

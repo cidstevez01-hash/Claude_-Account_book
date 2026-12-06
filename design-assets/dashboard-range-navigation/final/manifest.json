@@ -4,8 +4,8 @@
   "baseCommit": "bfc5127aaa9cfde2d901a3aa80ef0e308308db83",
   "state": "Implemented locally; unpublished",
   "packageVersion": "1.0.0-20261130-dev.2",
-  "pushed": false,
-  "ipaStarted": false,
+  "pushed": true,
+  "ipaStarted": true,
   "source": [
     {
       "path": "washi-ledger/src/features/ledger/DashboardPage.tsx",
@@ -72,5 +72,13 @@
   "workerChanged": false,
   "notes": "Screenshots and tests use isolated account responses and sample entries. No real account writes. Native iOS device touch/resume still requires installation verification. Initial failure reproduced chart center overlay receiving touch; full chart wrapper now excluded.",
   "releaseVersion": "1.0.0-20261206-dev.1",
-  "releaseState": "Authorized; preparing push"
+  "releaseState": "Released; Worker deployed; IPA136 succeeded",
+  "sourceCommit": "42859bbc7f39f2cb04c93e5d4e18e05cc8f030dc",
+  "ipaRunId": 47626553721,
+  "ipaUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721",
+  "ipaConclusion": "success",
+  "artifactId": 15977449142,
+  "artifactUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721/artifacts/15977449142",
+  "ciRunId": 47626464638,
+  "ciConclusion": "success"
 }

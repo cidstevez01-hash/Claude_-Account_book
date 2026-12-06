@@ -3,8 +3,8 @@
   "branch": "pigbang_20261204",
   "baseCommit": "bfc5127aaa9cfde2d901a3aa80ef0e308308db83",
   "state": "Implemented locally, not released",
-  "pushed": false,
-  "ipaStarted": false,
+  "pushed": true,
+  "ipaStarted": true,
   "source": [
     {
       "path": "washi-ledger/src/features/rate/RatePage.tsx",
@@ -29,5 +29,13 @@
   "notes": "Removed rate-page central bank fetching. No database/migration/new backend endpoint. Existing history API reused; invalid/null amplitude displays dash, genuine zero stays0.00%. Added latest-request guard after reproducing stale period overwrite. Sample screenshots use isolated quotations, not live rates. All remote heads checked; latest remote equals local baseline. Lifecycle request cleanup now uses a stable useCallback; Dec4 browser evidence retained, current combined build/lint passed Dec5.",
   "sourceSyncedAt": "2026-12-06",
   "releaseVersion": "1.0.0-20261206-dev.1",
-  "releaseState": "Authorized; preparing push"
+  "releaseState": "Released; Worker deployed; IPA136 succeeded",
+  "sourceCommit": "42859bbc7f39f2cb04c93e5d4e18e05cc8f030dc",
+  "ipaRunId": 47626553721,
+  "ipaUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721",
+  "ipaConclusion": "success",
+  "artifactId": 15977449142,
+  "artifactUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721/artifacts/15977449142",
+  "ciRunId": 47626464638,
+  "ciConclusion": "success"
 }

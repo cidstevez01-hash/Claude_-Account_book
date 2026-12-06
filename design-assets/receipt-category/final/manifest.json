@@ -2,10 +2,10 @@
   "date": "2026-12-06",
   "branch": "pigbang_20261204",
   "version": "1.0.0-20261206-dev.1",
-  "state": "Authorized; preparing push",
-  "pushed": false,
-  "workerDeployed": false,
-  "ipaStarted": false,
+  "state": "Released; Worker deployed; IPA136 succeeded",
+  "pushed": true,
+  "workerDeployed": true,
+  "ipaStarted": true,
   "databaseChanged": false,
   "workerDeploymentRequired": true,
   "source": [
@@ -79,5 +79,14 @@
   ],
   "notes": "All screenshots use synthetic goods and isolated camera/OCR/AI/storage; no real model calls, paid charges, live account writes or deployment. Native/real receipt accuracy awaits deployment and installation verification.",
   "releaseVersion": "1.0.0-20261206-dev.1",
-  "releaseState": "Authorized; preparing push"
+  "releaseState": "Released; Worker deployed; IPA136 succeeded",
+  "sourceCommit": "42859bbc7f39f2cb04c93e5d4e18e05cc8f030dc",
+  "ipaRunId": 47626553721,
+  "ipaUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721",
+  "workerVersionId": "2fe0434c-a19a-4f5a-9139-4a76154475bb",
+  "ipaConclusion": "success",
+  "artifactId": 15977449142,
+  "artifactUrl": "https://github.com/cidstevez01-hash/Claude_-Account_book/actions/runs/47626553721/artifacts/15977449142",
+  "ciRunId": 47626464638,
+  "ciConclusion": "success"
 }
