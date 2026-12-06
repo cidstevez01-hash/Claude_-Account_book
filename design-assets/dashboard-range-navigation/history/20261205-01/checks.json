@@ -1,0 +1,65 @@
+{
+  "scope": "Actual React home, isolated data, local-date midnight/foreground/reload, automatic/manual intent, contiguous custom and natural-month paging, real touch direction/cancellation/controls and six themes.",
+  "results": [
+    {
+      "name": "automatic month on cold start and next-month reload",
+      "result": "passed"
+    },
+    {
+      "name": "automatic foreground focus, pageshow and visibility recheck",
+      "result": "passed"
+    },
+    {
+      "name": "mounted midnight rollover across year",
+      "result": "passed"
+    },
+    {
+      "name": "custom sixteen-day contiguous paging and persistence",
+      "result": "passed"
+    },
+    {
+      "name": "manual month browsing does not resume automatic mode until current-month confirmation",
+      "result": "passed"
+    },
+    {
+      "name": "vertical diagonal short cancelled and multi-touch do not page; horizontal does not refresh",
+      "result": "passed"
+    },
+    {
+      "name": "chart and entry detail retain their own touch controls",
+      "result": "passed"
+    },
+    {
+      "name": "custom day count survives landing on February and restart",
+      "result": "passed"
+    },
+    {
+      "name": "paging animation finishes and ordinary vertical refresh still works",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging default",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging summer",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging autumn",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging winter",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme month paging winter-silver",
+      "result": "passed"
+    }
+  ]
+}

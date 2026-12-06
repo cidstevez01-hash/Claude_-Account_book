@@ -37,15 +37,34 @@ export function usePullToRefresh<T extends HTMLElement>(onRefresh: (() => Promis
     if (!el || !hasRefresh) return
 
     let startY: number | null = null
+    let startX = 0
+    let direction: 'pending' | 'vertical' = 'pending'
     let isRefreshing = false
 
     function onTouchStart(e: TouchEvent) {
-      if (isRefreshing || !el || el.scrollTop > 0) return
+      if (isRefreshing || !el || el.scrollTop > 0 || e.touches.length !== 1) return
       startY = e.touches[0].clientY
+      startX = e.touches[0].clientX
+      direction = 'pending'
     }
 
     function onTouchMove(e: TouchEvent) {
       if (startY == null || isRefreshing || !el) return
+      if (e.touches.length !== 1) {
+        startY = null
+        setDragging(false)
+        setPullDistance(0)
+        return
+      }
+      const dx = Math.abs(e.touches[0].clientX - startX)
+      const dy = Math.abs(e.touches[0].clientY - startY)
+      if (direction === 'pending') {
+        if (Math.max(dx, dy) < 8) return
+        // A horizontal gesture belongs to range/calendar navigation, never to refresh.
+        if (dx > dy * 1.2) { startY = null; return }
+        if (dy < dx * 1.2) return
+        direction = 'vertical'
+      }
       // 拉到一半松手又反手往上滑回正常滚动：容器已经不在顶部了，说明这是一次正常
       // 滚动而不是下拉手势，放弃追踪，让浏览器原生滚动接管
       if (el.scrollTop > 0) {

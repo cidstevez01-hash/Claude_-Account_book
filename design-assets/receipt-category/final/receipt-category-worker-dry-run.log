@@ -1,0 +1,29 @@
+
+ ⛅️ wrangler 3.114.17 (update available 4.171.0)
+------------------------------------------------
+
+▲ [WARNING] The version of Wrangler you are using is now out-of-date.
+
+  Please update to the latest version to prevent critical errors.
+  Run `npm install --save-dev wrangler@4` to update to the latest version.
+  After installation, run Wrangler with `npx wrangler`.
+
+
+▲ [WARNING] Processing wrangler.toml configuration:
+
+    - "unsafe" fields are experimental and may change or break at any time.
+
+
+Total Upload: 823.71 KiB / gzip: 169.05 KiB
+Your worker has access to the following bindings:
+- Unsafe Metadata:
+  - ratelimit: RECEIPT_AI_RATE_LIMIT
+- Vars:
+  - SUPABASE_URL: "https://echqjmtouxvwybxdfcqk.supabase..."
+  - SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."
+--dry-run: exiting now.
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

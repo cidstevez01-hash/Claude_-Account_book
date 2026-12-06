@@ -123,7 +123,7 @@ export function CategoryDonutCard({
           <p className="text-center text-body-md text-on-surface-variant py-8">{t('noRecordsThisMonth')}</p>
         ) : (
           <div className="flex flex-col items-center py-2">
-            <div className="relative w-48 h-48 mb-3">
+            <div className="relative w-48 h-48 mb-3" data-dashboard-swipe-ignore>
               <DonutRing shares={shares.map((s) => ({ key: s.catCode, color: s.color, ratio: s.ratio }))} />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="text-[10px] font-sans text-on-surface-variant uppercase">

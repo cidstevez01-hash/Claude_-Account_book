@@ -1,0 +1,48 @@
+
+> pigbang@1.0.0-20261130-dev.2 build
+> tsc -b && vite build
+
+vite v8.2.1 building client environment for production...
+[2K
+transforming...✓ 461 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                           1.87 kB │ gzip:   1.25 kB
+dist/assets/pm-merpay-DgxhbL3r.png                        4.09 kB
+dist/assets/pm-suica-D7p1wHhK.png                         6.22 kB
+dist/assets/paper-zfy2mVVI.webp                           6.78 kB
+dist/assets/pm-paidy-3SrjAY7m.png                        11.34 kB
+dist/assets/leaf-cJXeZfIj.webp                           21.34 kB
+dist/assets/cash-gloss-winter-silver-BCgYmMP7.png        50.06 kB
+dist/assets/cash-gloss-winter-9Gop8CC4.png               50.85 kB
+dist/assets/cash-gloss-summer-DwTM4Scl.png               51.21 kB
+dist/assets/cash-gloss-autumn-Cf0r3XuZ.png               51.62 kB
+dist/assets/cash-gloss-default-DnmuS1g-.png              51.88 kB
+dist/assets/cash-gloss-nostalgia-28xnWQwV.png            51.92 kB
+dist/assets/point-gift-23-silver-lCPZ-L0W.png            78.22 kB
+dist/assets/point-gift-23-summer-mqLspMBO.png            80.27 kB
+dist/assets/point-gift-23-warm-D8pV9EPU.png              80.40 kB
+dist/assets/point-gift-23-DlI3oAmA.png                   80.43 kB
+dist/assets/foliage-C9UtiEgb.webp                        81.00 kB
+dist/assets/point-gift-23-nostalgia-Cn_KI0An.png         81.02 kB
+dist/assets/point-gift-23-autumn-F5G_8Ybh.png            82.04 kB
+dist/assets/warm-snowflake-DluxCzTu.png                 351.15 kB
+dist/assets/silver-snowflake-EcyITrKA.png               403.67 kB
+dist/assets/silver-ink-DPtvePEy.webp                    538.50 kB
+dist/assets/warm-ink-pYWwoOVx.webp                      560.92 kB
+dist/assets/material-symbols-outlined-Td_iXd40.woff2  3,967.04 kB
+dist/assets/index-DkHrMY4k.css                          131.85 kB │ gzip:  23.18 kB
+dist/assets/web-CCOD8g7_.js                               0.24 kB │ gzip:   0.20 kB
+dist/assets/web-R-VO1Dq5-B-_n6yOf.js                      0.56 kB │ gzip:   0.20 kB
+dist/assets/web-DrQwZZFC.js                               0.76 kB │ gzip:   0.35 kB
+dist/assets/purify.es-7fJ1DZ6H.js                        26.92 kB │ gzip:  10.69 kB
+dist/assets/index.es-l739Yx0s.js                        151.40 kB │ gzip:  48.89 kB
+dist/assets/html2canvas-Ck5dZRZ8.js                     199.49 kB │ gzip:  46.77 kB
+dist/assets/index-Bj80xVLY.js                         1,284.91 kB │ gzip: 393.22 kB
+
+✓ built in 785ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

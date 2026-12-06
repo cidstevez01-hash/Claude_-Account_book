@@ -25,12 +25,14 @@ import { computeRecurringEntriesToGenerate } from '../../lib/recurringGeneration
 import { useI18n } from '../../lib/i18n'
 import { catLabel } from '../../lib/catalogLabel'
 import { APP_ICONS } from '../../lib/appIcons'
-import { firstOfMonthStr, lastOfMonthStr, formatDateRangeLabel } from '../../lib/date'
+import { formatDateRangeLabel } from '../../lib/date'
 import { consumeDashboardReturnMemory, saveDashboardScrollTop, saveDashboardSearch } from '../../lib/dashboardFocusMemory'
 import { setAddEntryOrigin } from '../../lib/addEntryOrigin'
 import { consumeDetailSheetReturnMemory, setDetailSheetReturnMemory } from '../../lib/detailSheetReturnMemory'
 import type { CategoryListPosition } from '../../lib/detailSheetReturnMemory'
-import { loadDashboardRange, saveDashboardRange } from '../../lib/dateRangeStorage'
+import { useDashboardRange } from '../../hooks/useDashboardRange'
+import { useDashboardRangeSwipe } from '../../hooks/useDashboardRangeSwipe'
+import type { RangeDirection } from '../../lib/dashboardRange'
 import type { EntryType } from '../../types'
 
 /** 分类明细钻取(#7扩展)——照旧App openMonthDetail(filter, monthKey)真实逻辑，filter
@@ -51,19 +53,8 @@ export function DashboardPage() {
   const rates = useDisplayRates(settings.currency)
   const navigate = useAppNavigate()
 
-  // 起止日期区间——默认当月完整一个月(1日到月末最后一天)，仪表盘结余/环状图/最近明细
-  // 全部跟着这个区间走；区间本身可以自由改成任意起止(#8)，只是初始值不能是"1日到今天"，
-  // 那样月中打开App时后半个月的数据(包括预先录入的未来日期记录)会被默认区间挡在外面，
-  // 看起来像"数据缺失"。
-  //
-  // storedRange(dateRangeStorage.ts，真正跨App重启持久化，用户明确要求过)只在用户
-  // 真的点过日历"确定"/预设选项时才写入(见下面DateRangeBar的onChange)，不是随
-  // state变化无脑存——如果不这样区分，组件挂载时自动算出来的"当月"默认值第一次算出
-  // 就会被当成"用户选择"存进localStorage，之后不管进入几月都只会读到这个存量的旧值，
-  // "每月1日区间该自动跟着变成新的当月"这个需求就实现不了(这正是被报的bug：进了9月
-  // 还停在8月1日~8月31日)
-  const [startDate, setStartDate] = useState(() => loadDashboardRange()?.startDate ?? firstOfMonthStr())
-  const [endDate, setEndDate] = useState(() => loadDashboardRange()?.endDate ?? lastOfMonthStr())
+  // Automatic current month is distinct from a fixed, persisted browsing window.
+  const { startDate, endDate, mode: rangeMode, chooseRange, shiftRange } = useDashboardRange()
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const mainRef = useRef<HTMLElement>(null)
   // R-22：最近记录搜索框——状态放在这里(不是RecentEntriesList自己的useState)，
@@ -140,6 +131,23 @@ export function DashboardPage() {
   // 点分类环状图图例钻取明细——照design-assets-v2/_40，逻辑照旧App openMonthDetail搬：
   // 记住点的是分类还是标签维度、具体是哪一个+当时环状图在看支出还是收入
   const [detailSelection, setDetailSelection] = useState<DetailSelection | null>(null)
+  const slideDirection = useRef<RangeDirection | null>(null)
+  const slideAnimation = useRef<Animation | null>(null)
+  const { surfaceRef, handlers: rangeSwipe } = useDashboardRangeSwipe(direction => {
+    slideDirection.current = direction
+    shiftRange(direction)
+  }, detailSelection != null || pendingDeleteId != null)
+  useLayoutEffect(() => {
+    const direction = slideDirection.current
+    slideDirection.current = null
+    if (!direction || !surfaceRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    slideAnimation.current?.cancel()
+    slideAnimation.current = surfaceRef.current.animate([
+      { transform: 'translateX(' + (direction === 'next' ? 10 : -10) + 'px)', opacity: .8 },
+      { transform: 'translateX(0)', opacity: 1 },
+    ], { duration: 160, easing: 'ease-out' })
+    return () => { slideAnimation.current?.cancel() }
+  }, [startDate, endDate, surfaceRef])
   // B-66：从CategoryDetailSheet里嵌套的详情弹层点编辑/复制跳去/add又点返回，要
   // 重新张开这个分类钻取弹层+里面那条记录的详情弹层。DashboardPage跳/add会整个
   // 卸载重挂载，detailSelection也丢了，回来后先从memory里恢复detailSelection
@@ -288,55 +296,53 @@ export function DashboardPage() {
         <CatalogLoadState loading={catalogLoading} onRetry={reloadCatalog} />
       ) : (
         <>
-          <div className="mx-md mt-md mb-2">
-            <DateRangeBar
-              startDate={startDate}
-              endDate={endDate}
-              onChange={(s, e) => {
-                setStartDate(s)
-                setEndDate(e)
-                saveDashboardRange({ startDate: s, endDate: e })
+          <div ref={surfaceRef} {...rangeSwipe} data-dashboard-range-content data-range-mode={rangeMode} data-range-start={startDate} data-range-end={endDate}>
+            <div className="mx-md mt-md mb-2">
+              <DateRangeBar
+                startDate={startDate}
+                endDate={endDate}
+                onChange={chooseRange}
+              />
+            </div>
+            <BalanceCard summary={summary} currency={settings.currency} />
+            <CategoryDonutCard
+              expenseShares={expenseShares}
+              incomeShares={incomeShares}
+              onSelectCategory={(catCode, type) => setDetailSelection({ kind: 'category', catCode, type })}
+              onSelectTagGroup={(sel: TagGroupSelection) => setDetailSelection({ kind: 'tag', ...sel })}
+              resetKey={rangeLabel}
+              currency={settings.currency}
+              tagDimension={{
+                entries: displayEntries,
+                expenseTags: catalog.expenseTags,
+                incomeTags: catalog.incomeTags,
+                startDate,
+                endDate,
               }}
             />
+            {/* R-22搜索框(标题下方、列表上方)在组件内部自己渲染，见RecentEntriesList.tsx */}
+            <RecentEntriesList
+              entries={recentEntries}
+              allEntries={displayEntries}
+              categories={categories}
+              tags={tags}
+              paymentMethods={catalog.paymentMethods}
+              currency={settings.currency}
+              search={search}
+              onSearchChange={setSearch}
+              onViewAll={() => navigate('/history')}
+              onEdit={(entry) => {
+                setDetailSheetReturnMemory('dashboard', entry.id)
+                goToAdd(`/add?editId=${entry.id}`)
+              }}
+              onCopy={(entry) => {
+                setDetailSheetReturnMemory('dashboard', entry.id)
+                goToAdd(`/add?copyId=${entry.id}`)
+              }}
+              onDelete={(entry) => setPendingDeleteId(entry.id)}
+              focusEntryId={focusEntryId}
+            />
           </div>
-          <BalanceCard summary={summary} currency={settings.currency} />
-          <CategoryDonutCard
-            expenseShares={expenseShares}
-            incomeShares={incomeShares}
-            onSelectCategory={(catCode, type) => setDetailSelection({ kind: 'category', catCode, type })}
-            onSelectTagGroup={(sel: TagGroupSelection) => setDetailSelection({ kind: 'tag', ...sel })}
-            resetKey={rangeLabel}
-            currency={settings.currency}
-            tagDimension={{
-              entries: displayEntries,
-              expenseTags: catalog.expenseTags,
-              incomeTags: catalog.incomeTags,
-              startDate,
-              endDate,
-            }}
-          />
-          {/* R-22搜索框(标题下方、列表上方)在组件内部自己渲染，见RecentEntriesList.tsx */}
-          <RecentEntriesList
-            entries={recentEntries}
-            allEntries={displayEntries}
-            categories={categories}
-            tags={tags}
-            paymentMethods={catalog.paymentMethods}
-            currency={settings.currency}
-            search={search}
-            onSearchChange={setSearch}
-            onViewAll={() => navigate('/history')}
-            onEdit={(entry) => {
-              setDetailSheetReturnMemory('dashboard', entry.id)
-              goToAdd(`/add?editId=${entry.id}`)
-            }}
-            onCopy={(entry) => {
-              setDetailSheetReturnMemory('dashboard', entry.id)
-              goToAdd(`/add?copyId=${entry.id}`)
-            }}
-            onDelete={(entry) => setPendingDeleteId(entry.id)}
-            focusEntryId={focusEntryId}
-          />
 
           <ConfirmDialog
             open={pendingDeleteId != null}

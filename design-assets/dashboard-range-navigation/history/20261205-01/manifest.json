@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-05",
+  "branch": "pigbang_20261204",
+  "baseCommit": "bfc5127aaa9cfde2d901a3aa80ef0e308308db83",
+  "state": "Implemented locally; unpublished",
+  "packageVersion": "1.0.0-20261130-dev.2",
+  "pushed": false,
+  "ipaStarted": false,
+  "source": [
+    {
+      "path": "washi-ledger/src/features/ledger/DashboardPage.tsx",
+      "sha256": "5a969c501a0a8bf9f6a3c42379c33297fd9810b36545a62efa71645d5a98c291"
+    },
+    {
+      "path": "washi-ledger/src/features/ledger/CategoryDonutCard.tsx",
+      "sha256": "92d99841114a6806f8aa9bf1caac1b696fb78f4bb3e842b39de68899d2324edb"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useDashboardRange.ts",
+      "sha256": "935c05d25bf6bd7b5a177c67ddaaa17ee846891027c96e242982212802b6869b"
+    },
+    {
+      "path": "washi-ledger/src/hooks/useDashboardRangeSwipe.ts",
+      "sha256": "da08d80f4ee9e85d46b80d13d421ccab467da13572a4a3465b42d3e4a4ffb366"
+    },
+    {
+      "path": "washi-ledger/src/hooks/usePullToRefresh.ts",
+      "sha256": "fb1a8aac2538417df64de3118b719e45bfdb04b70e4f8984a8e6953a98e8ac15"
+    },
+    {
+      "path": "washi-ledger/src/lib/dashboardRange.ts",
+      "sha256": "1d1d90940d23ffd3d494937d707ca69cb8770d8a435077f793d662091497ba28"
+    },
+    {
+      "path": "washi-ledger/src/lib/dateRangeStorage.ts",
+      "sha256": "36f91feacf461a9b39ef3c0fd9e5624de0e5716bff2d160d3da8880b6952461b"
+    },
+    {
+      "path": "washi-ledger/tests/dashboardRange.test.cjs",
+      "sha256": "99085492bc324ccadb2856556c058933a7970c02be7f77c3cdb1bf88a5b35959"
+    },
+    {
+      "path": "washi-ledger/tests/dashboardRange.browser.cjs",
+      "sha256": "8c527cb3c144c84879ad1b08f5390ac7f3e3177b5015dee8b1374c524cb5c910"
+    },
+    {
+      "path": "washi-ledger/tests/categoryDetailReturn.browser.cjs",
+      "sha256": "ee44a0435079f793ccabc912a3c33c8bf1b0c8851becb0f7ef03cddd5c539e05"
+    },
+    {
+      "path": "washi-ledger/tests/winterRuntime.browser.cjs",
+      "sha256": "177e4d5c682020453cb80fc0869257f49738053a1149364bde242c37946dc086"
+    }
+  ],
+  "checks": {
+    "dateAndPersistence": 13,
+    "homeBrowser": 15,
+    "detailReturnBrowser": 22,
+    "build": "passed",
+    "lint": "passed; six existing warnings"
+  },
+  "rules": [
+    "Automatic full current calendar month; local midnight, foreground, focus, pageshow, reload and remount recheck.",
+    "Whole calendar-month browsing moves to the adjacent whole month.",
+    "Custom ranges move by the same inclusive calendar-day count without overlap/gaps; keep day-count intent even when landing on a full February.",
+    "Swipes and manual selection persist fixed browsing; confirm current month in the existing picker to resume following.",
+    "Legacy v2 historical/custom intervals retained; legacy current full month migrates to automatic.",
+    "Horizontal gesture direction lock; protect vertical scroll/refresh, chart (including center overlay), input, fixed sheets, multitouch and cancelled gestures.",
+    "160ms paging feedback; reduced motion respected; styles/layout unchanged."
+  ],
+  "databaseChanged": false,
+  "workerChanged": false,
+  "notes": "Screenshots and tests use isolated account responses and sample entries. No real account writes. Native iOS device touch/resume still requires installation verification. Initial failure reproduced chart center overlay receiving touch; full chart wrapper now excluded."
+}

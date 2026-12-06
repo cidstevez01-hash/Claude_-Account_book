@@ -1,0 +1,14 @@
+automatic month on cold start and next-month reload: passed
+automatic foreground focus, pageshow and visibility recheck: passed
+mounted midnight rollover across year: passed
+custom sixteen-day contiguous paging and persistence: passed
+manual month browsing does not resume automatic mode until current-month confirmation: passed
+vertical diagonal short cancelled and multi-touch do not page; horizontal does not refresh: passed
+chart and entry detail retain their own touch controls: failed
+six-theme month paging default: passed
+six-theme month paging nostalgia: passed
+six-theme month paging summer: passed
+six-theme month paging autumn: passed
+six-theme month paging winter: passed
+six-theme month paging winter-silver: passed
+[{"name":"automatic month on cold start and next-month reload","result":"passed"},{"name":"automatic foreground focus, pageshow and visibility recheck","result":"passed"},{"name":"mounted midnight rollover across year","result":"passed"},{"name":"custom sixteen-day contiguous paging and persistence","result":"passed"},{"name":"manual month browsing does not resume automatic mode until current-month confirmation","result":"passed"},{"name":"vertical diagonal short cancelled and multi-touch do not page; horizontal does not refresh","result":"passed"},{"name":"chart and entry detail retain their own touch controls","result":"failed","error":"page.waitForFunction: Timeout 7000ms exceeded.\n    at range (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:73:54)\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:84:170\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:75:760)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:84:2"},{"name":"six-theme month paging default","result":"passed"},{"name":"six-theme month paging nostalgia","result":"passed"},{"name":"six-theme month paging summer","result":"passed"},{"name":"six-theme month paging autumn","result":"passed"},{"name":"six-theme month paging winter","result":"passed"},{"name":"six-theme month paging winter-silver","result":"passed"}]

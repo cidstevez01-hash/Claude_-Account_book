@@ -30,6 +30,7 @@ import type { RecognizedReceiptFields } from '../../lib/receiptFieldExtract'
 import { formatReceiptNote } from '../../lib/receiptReview'
 import { earnedPointsTotal, syncReceiptRuleNote } from '../../lib/receiptPoints'
 import { matchReceiptPaymentMethod } from '../../lib/receiptPaymentMethod'
+import { matchReceiptCategory } from '../../../shared/receiptAi'
 import { addToOutbox, flushOutbox, removeFromOutbox } from '../../lib/entryOutbox'
 import { logModule } from '../../lib/appLog'
 import type { Entry, EntryType, ReceiptDetails } from '../../types'
@@ -77,6 +78,7 @@ export function AddTransactionPage() {
   const amountWasManuallyEditedRef = useRef(false)
   const [catCode, setCatCode] = useState<string | null>(() => initialSourceEntry?.catCode ?? null)
   const [subCode, setSubCode] = useState<string | null>(() => initialSourceEntry?.subCode ?? null)
+  const categorySelectionRevisionRef = useRef(0)
   const [payCode, setPayCode] = useState<string | null>(() => initialSourceEntry?.paymentMethod ?? null)
   const paymentSelectionRevisionRef = useRef(0)
   const [date, setDate] = useState(() =>
@@ -172,6 +174,8 @@ export function AddTransactionPage() {
     [catalog, type]
   )
   const paymentMethods = catalog?.paymentMethods ?? []
+  const categoryCatalogRef = useRef(categories)
+  categoryCatalogRef.current = categories
 
   // 分类默认值——新记录/切换收支类型后，若当前catCode不在新的分类列表里，兜底选第一个。
   // !prefilled时直接跳过：编辑/复制模式下，这个effect和上面的预填effect在同一次
@@ -370,12 +374,18 @@ export function AddTransactionPage() {
   async function handleReceiptConfirm(pdf: Blob, fields: RecognizedReceiptFields): Promise<boolean> {
     if (!user) return false
     const paymentRevision = paymentSelectionRevisionRef.current
+    const categoryRevision = categorySelectionRevisionRef.current
     const matchedPayment = matchReceiptPaymentMethod(fields.paymentMethod, paymentMethods)
     setReceiptBusy(true)
     try {
       const path = await uploadReceiptPdf(user.id, entryId, pdf)
       // Apply only after successful confirmation/upload; a later manual choice wins.
       if (matchedPayment && paymentSelectionRevisionRef.current === paymentRevision) setPayCode(matchedPayment)
+      const category = matchReceiptCategory(fields, categoryCatalogRef.current)
+      if (category && categorySelectionRevisionRef.current === categoryRevision) {
+        setCatCode(category.categoryCode)
+        setSubCode(category.subCode)
+      }
       setReceiptPaths((prev) => [...prev, path])
       setScanSheetOpen(false)
       if (fields.reviewEdits?.date || fields.date && !receiptDateLockedRef.current) {
@@ -495,7 +505,7 @@ export function AddTransactionPage() {
                 key={key}
                 type="button"
                 disabled={typeLocked}
-                onClick={() => setType(key)}
+                onClick={() => { categorySelectionRevisionRef.current++; setType(key) }}
                 className={`flex-1 py-2 text-center rounded-lg text-label-caps font-sans font-normal transition-colors ${
                   type === key ? 'bg-surface text-action-ink shadow-sm' : 'text-on-surface-variant'
                 } ${typeLocked ? 'opacity-60' : ''}`}
@@ -594,6 +604,7 @@ export function AddTransactionPage() {
           selectedCatCode={catCode}
           selectedSubCode={subCode}
           onSelectCat={(code) => {
+            categorySelectionRevisionRef.current++
             if (code !== catCode) {
               setCatCode(code)
               // 切换分类后默认选中新分类下的第一个子分类，不是清空成"不选"——
@@ -602,7 +613,7 @@ export function AddTransactionPage() {
               setSubCode(newCat?.subs[0]?.code ?? null)
             }
           }}
-          onSelectSub={setSubCode}
+          onSelectSub={code => { categorySelectionRevisionRef.current++; setSubCode(code) }}
           userId={user?.id ?? null}
           onCatalogChanged={reloadCatalog}
         />
@@ -725,6 +736,8 @@ export function AddTransactionPage() {
         onClose={() => setScanSheetOpen(false)}
         onConfirm={handleReceiptConfirm}
         pointsNote={previewReceiptPoints}
+        categories={categories}
+        categorySelection={{ categoryCode: catCode, subCode }}
         paymentPreview={fields => {
           const matchedCode = matchReceiptPaymentMethod(fields.paymentMethod, paymentMethods)
           return {

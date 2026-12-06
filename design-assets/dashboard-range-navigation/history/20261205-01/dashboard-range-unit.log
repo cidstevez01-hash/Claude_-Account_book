@@ -1,0 +1,21 @@
+✔ short month (86.5294ms)
+✔ leap month (17.9261ms)
+✔ year boundary (19.6079ms)
+✔ inclusive cross-month16 days (16.6511ms)
+✔ one day (17.9129ms)
+✔ leap-day custom window (18.5197ms)
+✔ DST calendar-day window (16.5919ms)
+✔ invalid or inverted windows cannot produce dates (12.3992ms)
+✔ automatic month ignores obsolete stored endpoints after a year boundary (15.4854ms)
+✔ fixed browsing window survives a month boundary (19.8175ms)
+✔ legacy custom and historical months are preserved; legacy current month follows current month (16.2333ms)
+✔ history persistence remains independent and unchanged (12.6803ms)
+✔ custom day-count intent survives landing on February and storage reload (18.3067ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.8968

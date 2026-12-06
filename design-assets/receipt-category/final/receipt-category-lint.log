@@ -1,0 +1,10 @@
+
+> pigbang@1.0.0-20261205-dev.1 lint
+> oxlint
+
+src/hooks/useDrawer.tsx:23:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/lib/i18n/index.tsx:33:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/ledger/CategoryDonutCard.tsx:67:19: warning react-hooks(exhaustive-deps): React hook useEffect depends on `currentTags`, which changes every render help: Try memoizing this variable with `useRef` or `useCallback`.
+src/hooks/useSettings.tsx:92:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/hooks/useCatalog.tsx:127:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/add-entry/AddTransactionPage.tsx:207:7: warning react-hooks(exhaustive-deps): React hook useEffect depends on `paymentMethods`, which changes every render help: Try memoizing this variable with `useRef` or `useCallback`.

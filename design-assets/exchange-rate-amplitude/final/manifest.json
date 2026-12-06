@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "branch": "pigbang_20261204",
+  "baseCommit": "bfc5127aaa9cfde2d901a3aa80ef0e308308db83",
+  "state": "Implemented locally, not released",
+  "pushed": false,
+  "ipaStarted": false,
+  "source": [
+    {
+      "path": "washi-ledger/src/features/rate/RatePage.tsx",
+      "sha256": "650331831b637b9fd66642e2fffafef5994400e0f2ababb9d632737a6529c87d"
+    },
+    {
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "93bc8c7f4b8b9dca5e34374f009d20a84aac205ca49d3640d64f0fd1da827dd0"
+    },
+    {
+      "path": "washi-ledger/tests/rateAmplitude.browser.cjs",
+      "sha256": "b15d44ff182c50fa75e52ec732a3468cb068e4325c9c6c4588e2c9f179e640d0"
+    }
+  ],
+  "browserChecks": 9,
+  "build": "passed",
+  "lint": "passed with six existing warnings",
+  "formula": "(high - low) / low * 100",
+  "field": "GET /rate/history-stats -> volatilityPct",
+  "databaseChanged": false,
+  "workerChanged": false,
+  "notes": "Removed rate-page central bank fetching. No database/migration/new backend endpoint. Existing history API reused; invalid/null amplitude displays dash, genuine zero stays0.00%. Added latest-request guard after reproducing stale period overwrite. Sample screenshots use isolated quotations, not live rates. All remote heads checked; latest remote equals local baseline. Lifecycle request cleanup now uses a stable useCallback; Dec4 browser evidence retained, current combined build/lint passed Dec5.",
+  "sourceSyncedAt": "2026-12-06",
+  "releaseVersion": "1.0.0-20261206-dev.1",
+  "releaseState": "Authorized; preparing push"
+}

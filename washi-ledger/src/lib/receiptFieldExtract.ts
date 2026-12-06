@@ -28,6 +28,8 @@ export interface RecognizedReceiptFields {
   storeName: string | null
   /** Actual printed tender returned by AI; absent when recognition cannot confirm it. */
   paymentMethod?: string | null
+  categoryCode?: string | null
+  subCode?: string | null
   items: string[]
   printedAmount?: number | null
   amountBasis?: 'before_points' | 'after_points' | 'unknown'

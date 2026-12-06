@@ -1,0 +1,17 @@
+category subcategory and existing payment/points /add: passed
+category subcategory and existing payment/points /add?editId=receipt-source: passed
+category subcategory and existing payment/points /add?copyId=receipt-source: passed
+unknown or older worker keeps current category null: passed
+unknown or older worker keeps current category invented: passed
+unknown or older worker keeps current category undefined: passed
+invalid child keeps recognized parent without inventing first child: passed
+manual review and explicit keep survive AI retry: passed
+changing review parent clears stale child and permits a manual replacement: passed
+cancel and failed upload leave category intact; retry applies only on success: passed
+six-theme Japanese category review default: passed
+six-theme Japanese category review nostalgia: passed
+six-theme Japanese category review summer: passed
+six-theme Japanese category review autumn: passed
+six-theme Japanese category review winter: passed
+six-theme Japanese category review winter-silver: passed
+[{"name":"category subcategory and existing payment/points /add","result":"passed"},{"name":"category subcategory and existing payment/points /add?editId=receipt-source","result":"passed"},{"name":"category subcategory and existing payment/points /add?copyId=receipt-source","result":"passed"},{"name":"unknown or older worker keeps current category null","result":"passed"},{"name":"unknown or older worker keeps current category invented","result":"passed"},{"name":"unknown or older worker keeps current category undefined","result":"passed"},{"name":"invalid child keeps recognized parent without inventing first child","result":"passed"},{"name":"manual review and explicit keep survive AI retry","result":"passed"},{"name":"changing review parent clears stale child and permits a manual replacement","result":"passed"},{"name":"cancel and failed upload leave category intact; retry applies only on success","result":"passed"},{"name":"six-theme Japanese category review default","result":"passed"},{"name":"six-theme Japanese category review nostalgia","result":"passed"},{"name":"six-theme Japanese category review summer","result":"passed"},{"name":"six-theme Japanese category review autumn","result":"passed"},{"name":"six-theme Japanese category review winter","result":"passed"},{"name":"six-theme Japanese category review winter-silver","result":"passed"}]

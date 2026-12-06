@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-06",
+  "branch": "pigbang_20261204",
+  "version": "1.0.0-20261206-dev.1",
+  "state": "Authorized; preparing push",
+  "pushed": false,
+  "workerDeployed": false,
+  "ipaStarted": false,
+  "databaseChanged": false,
+  "workerDeploymentRequired": true,
+  "source": [
+    {
+      "path": "washi-ledger/shared/receiptAi.ts",
+      "sha256": "f6d12511bd08bcef908989bcd8ea5a95232d17269f6982b5673656420ca82d60"
+    },
+    {
+      "path": "washi-ledger/worker/src/receipts/openai.ts",
+      "sha256": "ef6f048c65d4f019f33769b630950f55d94c9e3aafbc42f03c43c571ff66080b"
+    },
+    {
+      "path": "washi-ledger/worker/src/receipts/router.ts",
+      "sha256": "3f06b4d3804dde7324d29f5f845289db3e9b6439ece1c7068174841354b0d014"
+    },
+    {
+      "path": "washi-ledger/src/lib/receiptAi.ts",
+      "sha256": "44cb7d384de7ef69e11f8fb7c99f0254f24d34e9b605701022d73335be633d44"
+    },
+    {
+      "path": "washi-ledger/src/lib/receiptFieldExtract.ts",
+      "sha256": "84094ad83d5758ab83a7300ece9b51e504ece7fa6a4e24dccf53be7cf793c7a0"
+    },
+    {
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "93bc8c7f4b8b9dca5e34374f009d20a84aac205ca49d3640d64f0fd1da827dd0"
+    },
+    {
+      "path": "washi-ledger/src/features/add-entry/AddTransactionPage.tsx",
+      "sha256": "2e17aae4894009eb4582eb70d06075b62ddf60eb53596028f2ad2cd58758a98d"
+    },
+    {
+      "path": "washi-ledger/src/features/add-entry/ReceiptScanSheet.tsx",
+      "sha256": "adc8dac3be16c12e6e51d70e30f9e6167212d6245a870e926e9bef2dc45dde10"
+    },
+    {
+      "path": "washi-ledger/tests/receiptAi.test.cjs",
+      "sha256": "d60dba757b3e29b376dbfec4fa078bea6e794578229317c9d1b16faa91738b23"
+    },
+    {
+      "path": "washi-ledger/tests/receiptCategory.browser.cjs",
+      "sha256": "74001264a31ac4f46b0a209f23d6bc44a9227c7cfdfea121cd9c2a03b00e129b"
+    },
+    {
+      "path": "washi-ledger/package.json",
+      "sha256": "4fff8c2dbcf531f6dce5721038bf6fee9b96a1ada9617d98cf4adc2d231fc6bc"
+    },
+    {
+      "path": "washi-ledger/package-lock.json",
+      "sha256": "19573f8bd4180748ca5f82db4ea3d89860ecdf9af278b23d85b6939801c0acae"
+    }
+  ],
+  "checks": {
+    "receiptUnit": 128,
+    "categoryBrowser": 16,
+    "paymentBrowser": 13,
+    "build": "passed",
+    "lint": "passed; six existing warnings",
+    "workerTypecheck": "passed",
+    "workerDryRun": "passed"
+  },
+  "rules": [
+    "Same single AI request receives only active expense category and child codes/Chinese/Japanese labels, without account IDs.",
+    "Bounded catalog validation before paid call; strict catalog enums and server/client parent-child validation.",
+    "Choose one clear main consumption category from purchased items; ads/campaigns excluded; no guess or new category.",
+    "Unknown primary advice preserves current form selection; unknown/invalid child leaves child blank.",
+    "Preview permits category/subcategory correction or explicit keeping original; manual choices survive AI retry and reset on a new scan.",
+    "Apply only after successful PDF upload; subsequent manual form changes outrank late upload results.",
+    "New/edit/copy forms share behavior; payment, earned/used points, amount and note flow preserved.",
+    "Old client/Worker compatible: absent catalog/category advice preserves existing behavior."
+  ],
+  "notes": "All screenshots use synthetic goods and isolated camera/OCR/AI/storage; no real model calls, paid charges, live account writes or deployment. Native/real receipt accuracy awaits deployment and installation verification.",
+  "releaseVersion": "1.0.0-20261206-dev.1",
+  "releaseState": "Authorized; preparing push"
+}

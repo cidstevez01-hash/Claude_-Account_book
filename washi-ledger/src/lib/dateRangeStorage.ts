@@ -4,6 +4,8 @@
  * 数据范围)。仪表盘/明细页各自的区间是独立的两份设置，用不同的key分开存，不共用
  * 一份(两个页面的区间选择本来就可能不一样，仪表盘"看当月"、明细"看全部"是完全
  * 合理的两种默认，用户各自调过之后也应该各自记住) */
+import { currentDashboardMonth, dashboardRangePaging, isCurrentDashboardMonth, validDayRange, type DashboardRangeMode, type DashboardRangePaging, type DashboardRangeSelection } from './dashboardRange'
+
 interface StoredRange {
   startDate: string
   endDate: string
@@ -55,12 +57,28 @@ function save(key: string, range: StoredRange): void {
   }
 }
 
-export function loadDashboardRange(): StoredRange | null {
-  return load(DASHBOARD_KEY)
+export function loadDashboardRange(now = new Date()): DashboardRangeSelection | null {
+  try {
+    const raw = localStorage.getItem(DASHBOARD_KEY)
+    if (!raw) return null
+    const stored = JSON.parse(raw)
+    if (stored.v === 3 && stored.mode === 'current-month') return { ...currentDashboardMonth(now), mode: 'current-month', paging: 'month' }
+    if ((stored.v !== 2 && stored.v !== 3) || typeof stored.startDate !== 'string' || typeof stored.endDate !== 'string' || !validDayRange(stored)) return null
+    // Legacy fixed windows have no intent flag. Preserve them rather than guessing away a hand-picked range.
+    const mode = stored.v === 2 && isCurrentDashboardMonth(stored, now) ? 'current-month' : 'manual'
+    const paging = stored.v === 3 && stored.paging === 'days' ? 'days' : dashboardRangePaging(stored)
+    return { startDate: stored.startDate, endDate: stored.endDate, mode, paging }
+  } catch {
+    return null
+  }
 }
 
-export function saveDashboardRange(range: StoredRange): void {
-  save(DASHBOARD_KEY, range)
+export function saveDashboardRange(range: StoredRange, mode: DashboardRangeMode = isCurrentDashboardMonth(range) ? 'current-month' : 'manual', paging: DashboardRangePaging = dashboardRangePaging(range)): void {
+  try {
+    localStorage.setItem(DASHBOARD_KEY, JSON.stringify({ ...range, v: 3, mode, paging }))
+  } catch (e) {
+    console.error('写入首页日期区间失败', e)
+  }
 }
 
 export function loadHistoryRange(): StoredRange | null {

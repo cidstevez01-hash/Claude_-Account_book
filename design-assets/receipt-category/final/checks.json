@@ -1,0 +1,69 @@
+{
+  "scope": "Actual React category review and add/edit/copy forms; isolated camera/OCR/AI/uploads, no live or paid calls.",
+  "results": [
+    {
+      "name": "category subcategory and existing payment/points /add",
+      "result": "passed"
+    },
+    {
+      "name": "category subcategory and existing payment/points /add?editId=receipt-source",
+      "result": "passed"
+    },
+    {
+      "name": "category subcategory and existing payment/points /add?copyId=receipt-source",
+      "result": "passed"
+    },
+    {
+      "name": "unknown or older worker keeps current category null",
+      "result": "passed"
+    },
+    {
+      "name": "unknown or older worker keeps current category invented",
+      "result": "passed"
+    },
+    {
+      "name": "unknown or older worker keeps current category undefined",
+      "result": "passed"
+    },
+    {
+      "name": "invalid child keeps recognized parent without inventing first child",
+      "result": "passed"
+    },
+    {
+      "name": "manual review and explicit keep survive AI retry",
+      "result": "passed"
+    },
+    {
+      "name": "changing review parent clears stale child and permits a manual replacement",
+      "result": "passed"
+    },
+    {
+      "name": "cancel and failed upload leave category intact; retry applies only on success",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review default",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review summer",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review autumn",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review winter",
+      "result": "passed"
+    },
+    {
+      "name": "six-theme Japanese category review winter-silver",
+      "result": "passed"
+    }
+  ]
+}

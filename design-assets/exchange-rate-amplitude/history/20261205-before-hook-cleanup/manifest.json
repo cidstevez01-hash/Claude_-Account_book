@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "branch": "pigbang_20261204",
+  "baseCommit": "bfc5127aaa9cfde2d901a3aa80ef0e308308db83",
+  "state": "Implemented locally, not released",
+  "pushed": false,
+  "ipaStarted": false,
+  "source": [
+    {
+      "path": "washi-ledger/src/features/rate/RatePage.tsx",
+      "sha256": "861a217341fd5ed1535545c482c344ee7de36cc19e8bc50b61c88906bd6cc730"
+    },
+    {
+      "path": "washi-ledger/src/lib/i18n/dict.ts",
+      "sha256": "ac78a3d90d94db3b1d42963652eb0cc02d3a6fa9cdf210c41d276c3bec86c2e6"
+    },
+    {
+      "path": "washi-ledger/tests/rateAmplitude.browser.cjs",
+      "sha256": "b15d44ff182c50fa75e52ec732a3468cb068e4325c9c6c4588e2c9f179e640d0"
+    }
+  ],
+  "browserChecks": 9,
+  "build": "passed",
+  "lint": "passed with six existing warnings",
+  "formula": "(high - low) / low * 100",
+  "field": "GET /rate/history-stats -> volatilityPct",
+  "databaseChanged": false,
+  "workerChanged": false,
+  "notes": "Removed rate-page central bank fetching. No database/migration/new backend endpoint. Existing history API reused; invalid/null amplitude displays dash, genuine zero stays0.00%. Added latest-request guard after reproducing stale period overwrite. Sample screenshots use isolated quotations, not live rates. All remote heads checked; latest remote equals local baseline."
+}

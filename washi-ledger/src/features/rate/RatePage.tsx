@@ -4,11 +4,9 @@ import { ThemeIcon } from '../../design-system/components/ThemeIcon'
 import {
   fetchRates,
   fetchRateHistoryStats,
-  fetchCentralBankRates,
   CURRENCIES,
   type RateSnapshot,
   type RateHistoryStats,
-  type CentralBankRateEntry,
 } from '../../data/rate'
 import { useI18n } from '../../lib/i18n'
 
@@ -122,6 +120,8 @@ export function RatePage() {
   const [historyStats, setHistoryStats] = useState<RateHistoryStats | null>(null)
   const [historyLoading, setHistoryLoading] = useState(true)
   const [historyError, setHistoryError] = useState('')
+  const historyRequestId = useRef(0)
+  const invalidateHistoryRequest = useCallback(() => { historyRequestId.current++ }, [])
   // 折线图选中点(R-13)——照旧App selectedRatePointIdx同一套逻辑：默认高亮最新一个点
   // (null表示"还没选，用最后一个")，点任意点会把它移过去；每次历史数据换了(切换时间
   // 范围/切换货币对)都要清空回到"默认最新点"，不然可能残留一个超出新数组长度的下标
@@ -181,11 +181,13 @@ export function RatePage() {
   }, [fromCode])
 
   async function loadHistory(base: string, target: string, tf: TimeframeKey) {
+    const requestId = ++historyRequestId.current
     const days = TIMEFRAMES.find((t) => t.key === tf)!.days
     setHistoryLoading(true)
     setHistoryError('')
     try {
       const stats = await fetchRateHistoryStats(base, target, days)
+      if (requestId !== historyRequestId.current) return
       setHistoryStats(stats)
       // B-41：顶部换算卡片的unitRate来自fetchRates()单独查的"latest快照"接口，走势图
       // 走的是这里的历史区间接口——两条链路各查各的，历史接口如果查到了比"latest快照"
@@ -206,32 +208,18 @@ export function RatePage() {
         })
       }
     } catch (e) {
-      setHistoryError(e instanceof Error ? e.message : String(e))
+      if (requestId === historyRequestId.current) setHistoryError(e instanceof Error ? e.message : String(e))
     } finally {
-      setHistoryLoading(false)
+      if (requestId === historyRequestId.current) setHistoryLoading(false)
     }
   }
 
   useEffect(() => {
     setSelectedIdx(null)
     loadHistory(fromCode, toCode, timeframe)
+    return invalidateHistoryRequest
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fromCode, toCode, timeframe])
-
-  // R-XH：底部统计条第三项(两国央行利率)——一次性拿全部11个货币的利率(后端有14天
-  // 缓存，不用按需查询)，不跟着fromCode/toCode变化重复请求，只在进页面/下拉刷新时拉
-  const [centralBankRates, setCentralBankRates] = useState<Record<string, CentralBankRateEntry> | null>(null)
-  async function loadCentralBankRates() {
-    try {
-      const rates = await fetchCentralBankRates()
-      setCentralBankRates(rates)
-    } catch (e) {
-      console.error('央行利率拉取失败', e)
-    }
-  }
-  useEffect(() => {
-    loadCentralBankRates()
-  }, [])
+  }, [fromCode, toCode, timeframe, invalidateHistoryRequest])
 
   // R-XH：横向滚动默认停在最新数据(最右)——照旧App/B-XX同样的"新进页面/切换货币对
   // 时间范围时默认看最新"预期。这里直接改DOM的scrollLeft(而不是算数学值)，因为实际
@@ -245,11 +233,11 @@ export function RatePage() {
     setScrollLeft(el.scrollLeft)
   }, [historyStats])
 
-  // R-17：下拉刷新——当前货币对的实时汇率快照+走势图历史数据+央行利率都重新拉一次，
+  // 下拉刷新：快照和历史数据；期间振幅复用历史接口的 volatilityPct。
   // 互不依赖并行拉；不重置selectedIdx/timeframe/货币对，用户已经选的东西不因为
   // 刷新一下就被打乱
   async function handleRefresh() {
-    await Promise.all([refresh(fromCode), loadHistory(fromCode, toCode, timeframe), loadCentralBankRates()])
+    await Promise.all([refresh(fromCode), loadHistory(fromCode, toCode, timeframe)])
   }
 
   function handleSwap() {
@@ -651,17 +639,9 @@ export function RatePage() {
             )}
           </div>
 
-          {/* R-XH：底部统计条——照方案A设计稿是3列横排+2条分割线(週間最高値｜週間
-              最安値｜央行利率)，不是"最高/最低堆叠成左半+利率占右半"这种2栏布局
-              (我一开始看图看错了，用户拿设计稿逐像素纠正过)。三项各用一个主题色
-              区分开(最高=primary印章红/最低=secondary草木绿/利率=tertiary琥珀)。
-              第三列("央行利率"+"政策利率"标签，下面两行数据外面包一圈虚线边框
-              卡片)比前两列宽，用grid-cols-[1fr_1fr_1.3fr]而不是等分3列，不然
-              两行利率数据会被挤得很窄。
-              historyStats.high/low为null(数据点不够)时这一整条不显示，不展示
-              占位假数据 */}
-          {historyStats && historyStats.high != null && historyStats.low != null && (
-            <div className="grid grid-cols-[1fr_1fr_1.3fr] gap-2 pt-2 border-t border-dashed border-outline-variant/50">
+          {/* Same historical window: high, low and percentage range from the existing API. */}
+          {!historyLoading && !historyError && historyStats && historyStats.high != null && historyStats.low != null && (
+            <div data-rate-period-stats className="grid grid-cols-3 gap-2 pt-2 border-t border-dashed border-outline-variant/50">
               <div className="flex flex-col gap-0.5 pr-2 border-r border-dashed border-outline-variant/50">
                 <span className="flex items-center gap-1 text-[10px] font-sans text-action-ink">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
@@ -682,33 +662,16 @@ export function RatePage() {
                   {t(statsPrefixKey)}{t('rateStatLowCaptionSuffix')}
                 </span>
               </div>
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="flex items-center gap-1 text-[10px] font-sans text-tertiary">
-                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0" aria-hidden="true" />
-                    {t('rateStatRateLabel')}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-sans">
-                    {t('rateStatRateTag')}
-                  </span>
-                </div>
-                <div className="rounded-lg border border-dashed border-outline-variant/60 divide-y divide-dashed divide-outline-variant/60 overflow-hidden">
-                  {[fromCode, toCode].map((code) => {
-                    const entry = centralBankRates?.[code]
-                    return (
-                      <div key={code} className="flex items-center justify-between gap-2 px-2 py-1.5">
-                        <span className="text-[11px] font-sans text-on-surface-variant shrink-0">{entry?.country ?? code}</span>
-                        {entry == null ? (
-                          <span className="text-body-md font-serif font-semibold text-tertiary">···</span>
-                        ) : entry.rate == null ? (
-                          <span className="text-[11px] italic font-sans text-on-surface-variant text-right">{t('rateStatNoRateTarget')}</span>
-                        ) : (
-                          <span className="text-body-md font-serif font-semibold text-tertiary">{entry.rate.toFixed(2)}%</span>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
+              <div className="flex flex-col gap-0.5 min-w-0" data-rate-amplitude title={t('rateStatAmplitudeExplanation')}>
+                <span className="flex items-center gap-1 text-[10px] font-sans text-tertiary">
+                  <span className="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0" aria-hidden="true" />
+                  {t('rateStatAmplitudeLabel')}
+                </span>
+                <span className="text-body-lg font-serif font-semibold text-tertiary" data-rate-amplitude-value>
+                  {historyStats.volatilityPct != null && Number.isFinite(historyStats.volatilityPct) && historyStats.volatilityPct >= 0
+                    ? historyStats.volatilityPct.toFixed(2) + '%' : '—'}
+                </span>
+                <span className="text-[10px] font-sans text-on-surface-variant">{t('rateStatAmplitudeCaption')}</span>
               </div>
             </div>
           )}

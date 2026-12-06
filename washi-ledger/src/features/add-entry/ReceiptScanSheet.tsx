@@ -7,7 +7,9 @@ import { buildReceiptPdf } from '../../lib/receiptPdf'
 import { recognizeReceiptFields, type ReceiptScanBand, type RecognizedReceiptFields } from '../../lib/receiptFieldExtract'
 import { logModule } from '../../lib/appLog'
 import { recognizeReceiptAi, receiptAiErrorKey, mergeReceiptFields } from '../../lib/receiptAi'
-import type { ReceiptAiResult } from '../../../shared/receiptAi'
+import { matchReceiptCategory, type ReceiptAiResult, type ReceiptCategorySelection } from '../../../shared/receiptAi'
+import type { Category } from '../../types'
+import { catLabel, subLabel } from '../../lib/catalogLabel'
 import { waitForReceiptFields } from '../../lib/receiptOcrWait'
 import { applyReceiptReviewEdits, receiptReviewError, receiptReviewValues, withReceiptPointsNote, type ReceiptReviewEdits } from '../../lib/receiptReview'
 
@@ -24,6 +26,8 @@ interface ReceiptScanSheetProps {
   onConfirm: (pdf: Blob, fields: RecognizedReceiptFields) => Promise<boolean>
   pointsNote?: (fields: RecognizedReceiptFields) => string | null
   paymentPreview?: (fields: RecognizedReceiptFields) => { recognized: string | null; matchedLabel: string | null; currentLabel: string | null }
+  categories?: Category[]
+  categorySelection?: { categoryCode: string | null; subCode: string | null }
 }
 
 function emptyFields(receiptId: string): RecognizedReceiptFields {
@@ -58,8 +62,8 @@ function createReceiptId(): string {
  * 原图兜底"这种中间状态了。
  *
  * 跟CategoryDetailSheet.tsx同一套底部弹层视觉规范(遮罩+从底部滑入的rounded-t卡片) */
-export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNote, paymentPreview }: ReceiptScanSheetProps) {
-  const { t } = useI18n()
+export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNote, paymentPreview, categories = [], categorySelection }: ReceiptScanSheetProps) {
+  const { t, lang } = useI18n()
   const [stage, setStage] = useState<Stage>('scanning')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -87,6 +91,13 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   const [resolvedFields, setResolvedFields] = useState<RecognizedReceiptFields | null>(null)
   const reviewEditsRef = useRef<ReceiptReviewEdits>({})
   const [reviewEdits, setReviewEdits] = useState<ReceiptReviewEdits>({})
+  // undefined follows AI, null explicitly keeps the existing form selection.
+  const categoryOverrideRef = useRef<ReceiptCategorySelection | null | undefined>(undefined)
+  const [categoryOverride, setCategoryOverride] = useState<ReceiptCategorySelection | null | undefined>(undefined)
+  function editCategory(value: ReceiptCategorySelection | null) {
+    categoryOverrideRef.current = value
+    setCategoryOverride(value)
+  }
 
   function publishFields(fields: RecognizedReceiptFields) {
     partialFieldsRef.current = fields
@@ -114,6 +125,8 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
     setResolvedFields(null)
     reviewEditsRef.current = {}
     setReviewEdits({})
+    categoryOverrideRef.current = undefined
+    setCategoryOverride(undefined)
     setAiError(null)
     ocrControllerRef.current?.abort()
     ocrControllerRef.current = null
@@ -232,6 +245,13 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   const previewNote = resolvedFields && !reviewError
     ? withReceiptPointsNote(applyReceiptReviewEdits(resolvedFields, reviewEdits), pointsNote).noteText : review?.note
   const payment = resolvedFields ? paymentPreview?.(resolvedFields) : null
+  const suggestedCategory = resolvedFields ? matchReceiptCategory(resolvedFields, categories) : null
+  const chosenCategory = categoryOverride === undefined ? suggestedCategory : categoryOverride
+  const chosenParent = categories.find(category => category.code === chosenCategory?.categoryCode)
+  const selectionLabel = (selection: { categoryCode: string | null; subCode: string | null } | null | undefined) => {
+    const category = categories.find(category => category.code === selection?.categoryCode)
+    return [catLabel(category, lang), subLabel(category?.subs.find(sub => sub.code === selection?.subCode), lang)].filter(Boolean).join(' · ')
+  }
 
   async function handleAiRecognize() {
     const canvas = resultCanvasRef.current
@@ -249,7 +269,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
     const timer = window.setTimeout(() => controller.abort(), 45_000)
     const task = (async (): Promise<RecognizedReceiptFields> => {
       try {
-        const { result, fields } = await recognizeReceiptAi(canvas, receiptId, controller.signal)
+        const { result, fields } = await recognizeReceiptAi(canvas, receiptId, controller.signal, categories)
         if (controller.signal.aborted || scanGenerationRef.current !== generation) return emptyFields(receiptId)
         // A confirmed printed total with unresolved point redemption is already useful
         // to review. Do not hide it while waiting for the native OCR fallback.
@@ -318,7 +338,9 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
       if (scanGenerationRef.current !== generation || receiptIdRef.current !== receiptId) return
       if (fields.receiptId !== receiptId) return
       const reviewed = withReceiptPointsNote(applyReceiptReviewEdits(fields, reviewEditsRef.current), pointsNote)
-      const ok = await onConfirm(pdf, reviewed)
+      const selection = categoryOverrideRef.current === undefined ? matchReceiptCategory(reviewed, categories)
+        : categoryOverrideRef.current && matchReceiptCategory(categoryOverrideRef.current, categories)
+      const ok = await onConfirm(pdf, { ...reviewed, categoryCode: selection?.categoryCode ?? null, subCode: selection?.subCode ?? null })
       if (!ok) setSaveFailed(true)
     } finally {
       savingRef.current = false
@@ -428,6 +450,30 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                       aria-invalid={reviewError === 'date'}
                       className="w-full min-w-0 max-w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface" />
                   </label>
+                  {categories.length > 0 && <section aria-label={t('receiptCategoryRegion')} data-receipt-category-preview className="min-w-0 space-y-2">
+                    <label className="block min-w-0">
+                      <span className="block font-medium mb-1">{t('receiptCategoryLabel')}</span>
+                      <select value={chosenCategory?.categoryCode ?? ''} disabled={saving}
+                        onChange={event => editCategory(event.target.value ? { categoryCode: event.target.value, subCode: null } : null)}
+                        className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface">
+                        <option value="">{t('receiptCategoryKeepCurrent')}{selectionLabel(categorySelection) ? `: ${selectionLabel(categorySelection)}` : ''}</option>
+                        {categories.map(category => <option key={category.code} value={category.code}>{catLabel(category, lang)}</option>)}
+                      </select>
+                    </label>
+                    {!!chosenParent?.subs.length && <label className="block min-w-0">
+                      <span className="block font-medium mb-1">{t('receiptSubcategoryLabel')}</span>
+                      <select value={chosenCategory?.subCode ?? ''} disabled={saving}
+                        onChange={event => editCategory({ categoryCode: chosenParent.code, subCode: event.target.value || null })}
+                        className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface">
+                        <option value="">{t('receiptSubcategoryNone')}</option>
+                        {chosenParent.subs.map(sub => <option key={sub.code} value={sub.code}>{subLabel(sub, lang)}</option>)}
+                      </select>
+                    </label>}
+                    <p role="status" className="text-sm text-action-ink break-words">
+                      {chosenCategory ? `${t(categoryOverride === undefined ? 'receiptCategoryAutoSelect' : 'receiptCategoryManualSelect')}: ${selectionLabel(chosenCategory)}`
+                        : `${t('receiptCategoryKeepCurrent')}${selectionLabel(categorySelection) ? `: ${selectionLabel(categorySelection)}` : ''}`}
+                    </p>
+                  </section>}
                   {payment && <section aria-label={t('receiptAiPayment')} data-receipt-payment-preview className="min-w-0 space-y-1">
                     <p className="font-medium">{t('receiptAiPayment')}</p>
                     <p className="break-words">{payment.recognized || t('receiptPaymentUnrecognized')}</p>

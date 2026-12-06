@@ -1,0 +1,42 @@
+{
+  "scope": "Actual React rate page with isolated FX and API replies. Six themes, periods, currency, no interest request, invalid/empty/error/flat data and response ordering.",
+  "results": [
+    {
+      "name": "three aligned metrics default",
+      "result": "passed"
+    },
+    {
+      "name": "three aligned metrics nostalgia",
+      "result": "passed"
+    },
+    {
+      "name": "three aligned metrics summer",
+      "result": "passed"
+    },
+    {
+      "name": "three aligned metrics autumn",
+      "result": "passed"
+    },
+    {
+      "name": "three aligned metrics winter",
+      "result": "passed"
+    },
+    {
+      "name": "three aligned metrics winter-silver",
+      "result": "passed"
+    },
+    {
+      "name": "periods, currency and missing data",
+      "result": "passed"
+    },
+    {
+      "name": "latest selected period wins delayed replies",
+      "result": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'10.00%' !== '33.33%'\n\n    at C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:237\n    at async scenario (C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:80:85)\n    at async C:\\Users\\Zero1\\Claude_-Account_book\\washi-ledger\\tests\\winterRuntime.browser.cjs:89:2"
+    },
+    {
+      "name": "Chinese narrow layout",
+      "result": "passed"
+    }
+  ]
+}

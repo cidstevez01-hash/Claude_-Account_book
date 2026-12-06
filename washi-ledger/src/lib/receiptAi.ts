@@ -1,6 +1,6 @@
 import { tSync } from './i18nSync'
 import { apiClient } from './apiClient'
-import { MAX_AI_IMAGE_BYTES, parseReceiptAiResult, type ReceiptAiResult } from '../../shared/receiptAi'
+import { MAX_AI_IMAGE_BYTES, parseReceiptAiResult, matchReceiptCategory, type ReceiptAiResult, type ReceiptCategoryOption } from '../../shared/receiptAi'
 import type { RecognizedReceiptFields } from './receiptFieldExtract'
 import { receiptBookAmount, receiptPointLines } from './receiptPoints'
 
@@ -20,14 +20,16 @@ export function receiptAiImage(source: HTMLCanvasElement): string {
   throw new Error('RECEIPT_AI_IMAGE_TOO_LARGE')
 }
 
-export async function recognizeReceiptAi(canvas: HTMLCanvasElement, receiptId: string, signal: AbortSignal): Promise<{
+export async function recognizeReceiptAi(canvas: HTMLCanvasElement, receiptId: string, signal: AbortSignal, categories: ReceiptCategoryOption[] = []): Promise<{
   fields: RecognizedReceiptFields; result: ReceiptAiResult
 }> {
+  const options = categories.map(({ code, zh, ja, subs }) => ({ code, zh, ja, subs: subs.map(({ code, zh, ja }) => ({ code, zh, ja })) }))
   const response = await apiClient.post<{ receiptId: string; fields: unknown }>('/receipts/recognize', {
-    receiptId, image: receiptAiImage(canvas),
+    receiptId, image: receiptAiImage(canvas), categories: options,
   }, { signal })
   if (signal.aborted || response.receiptId !== receiptId) throw new Error('RECEIPT_AI_INVALID_RESULT')
   const result = parseReceiptAiResult(response.fields)
+  const category = matchReceiptCategory(result, categories)
   const amount = receiptBookAmount(result.amount, result.amountBasis, result.pointsUsedAmount, result.pointsUsed)
   return { result, fields: {
     receiptId, amount, printedAmount: result.amount, amountBasis: result.amountBasis,
@@ -35,6 +37,7 @@ export async function recognizeReceiptAi(canvas: HTMLCanvasElement, receiptId: s
     pointsEarnedContext: result.pointsEarnedContext, pointsUsedContext: result.pointsUsedContext,
     amountNeedsReview: result.amount != null && amount == null,
     date: result.date, storeName: result.storeName, paymentMethod: result.paymentMethod,
+    categoryCode: category?.categoryCode ?? null, subCode: category?.subCode ?? null,
     items: receiptAiNoteLines(result, false), ocrRows: [result.totalEvidence, result.paymentEvidence].filter((x): x is string => !!x),
   } }
 }
@@ -72,6 +75,8 @@ export function mergeReceiptFields(previous: RecognizedReceiptFields | null, inc
     date: incoming.date ?? previous.date,
     storeName: incoming.storeName?.trim() ? incoming.storeName : previous.storeName,
     paymentMethod: incoming.paymentMethod?.trim() ? incoming.paymentMethod : previous.paymentMethod,
+    categoryCode: incoming.categoryCode === undefined ? previous.categoryCode : incoming.categoryCode,
+    subCode: incoming.categoryCode === undefined ? previous.subCode : incoming.subCode ?? null,
     items: incoming.items.length ? incoming.items : previous.items,
     ocrRows: incoming.ocrRows.length ? incoming.ocrRows : previous.ocrRows,
   }

@@ -80,6 +80,13 @@ export const dict = {
     receiptAiTax: '税额',
     receiptAiPoints: '积分抵扣',
     receiptAiPayment: '支付方式',
+    receiptCategoryRegion: '小票分类确认',
+    receiptCategoryLabel: '分类',
+    receiptSubcategoryLabel: '子分类',
+    receiptSubcategoryNone: '不指定子分类',
+    receiptCategoryKeepCurrent: '保留当前分类',
+    receiptCategoryAutoSelect: '将自动选中',
+    receiptCategoryManualSelect: '将使用修改后的分类',
     receiptPaymentUnrecognized: '未识别到支付方式',
     receiptPaymentAutoSelect: '将自动选中',
     receiptPaymentKeepCurrent: '未匹配现有支付方式，保留当前选择',
@@ -148,17 +155,14 @@ export const dict = {
     rateStatsPrefix1Y: '年内',
     rateStatHighSuffix: '最高',
     rateStatLowSuffix: '最低',
-    // R-XX：底部第三项统计从"波动区间"(区间最高最低的差值百分比，跟顶部涨跌幅
-    // 徽标意思重复，用户反馈没意义)换成两国央行法定利率(base+target各一行)，
-    // 名称就叫"利率"，不重新造一个更长的词
-    rateStatRateLabel: '利率',
-    rateStatNoRateTarget: '无利率目标',
+    rateStatAmplitudeLabel: '期间振幅',
+    rateStatAmplitudeCaption: '高低差比例',
+    rateStatAmplitudeExplanation: '（期间最高值－期间最低值）÷期间最低值×100%',
     // R-XH：补全方案A设计稿里被漏掉的两处细节——数字下方的小字说明("本周峰值/谷值"，
-    // 用统一的时间范围前缀拼，不是写死"本周"，1月/1年档也要跟着变)，以及利率区块
-    // 标题旁的"政策利率"小标签
+    // 用统一的时间范围前缀拼，1月/1年档也跟着变。振幅用区间高低差口径，
+    // 与期初至期末涨跌幅区分。
     rateStatHighCaptionSuffix: '峰值',
     rateStatLowCaptionSuffix: '谷值',
-    rateStatRateTag: '政策利率',
     // B-10：仪表盘/统计页环状图中间的小字之前写死英文"Total Expenses"/"Total Income"，
     // 不跟着语言切换。旧App对应的是typeExpense/typeIncome("支出构成"/"收入构成")这两个
     // 词条——但新App自己的typeExpense/typeIncome已经被"记一笔"页面的收支切换按钮占用了
@@ -406,6 +410,13 @@ export const dict = {
     receiptAiTax: '税額',
     receiptAiPoints: '利用ポイント相当額',
     receiptAiPayment: '支払方法',
+    receiptCategoryRegion: 'レシートのカテゴリ確認',
+    receiptCategoryLabel: 'カテゴリ',
+    receiptSubcategoryLabel: '中項目',
+    receiptSubcategoryNone: '中項目を指定しない',
+    receiptCategoryKeepCurrent: '現在のカテゴリを保持',
+    receiptCategoryAutoSelect: '自動で選択',
+    receiptCategoryManualSelect: '変更したカテゴリを使用',
     receiptPaymentUnrecognized: '支払方法を読み取れませんでした',
     receiptPaymentAutoSelect: '自動で選択',
     receiptPaymentKeepCurrent: '登録済みの支払方法に一致しないため、現在の選択を維持',
@@ -469,11 +480,11 @@ export const dict = {
     rateStatsPrefix1Y: '年間',
     rateStatHighSuffix: '最高値',
     rateStatLowSuffix: '最安値',
-    rateStatRateLabel: '金利',
-    rateStatNoRateTarget: '金利目標なし',
+    rateStatAmplitudeLabel: '期間変動幅',
+    rateStatAmplitudeCaption: '高低差の比率',
+    rateStatAmplitudeExplanation: '（期間最高値－期間最安値）÷期間最安値×100%',
     rateStatHighCaptionSuffix: 'ピーク値',
     rateStatLowCaptionSuffix: '底値',
-    rateStatRateTag: '政策金利',
     donutExpenseTitle: LEGACY_JA.typeExpense,
     donutIncomeTitle: LEGACY_JA.typeIncome,
 

@@ -1,5 +1,47 @@
 /** Shared wire contract. No credentials, browser APIs or provider SDK in this module. */
 export const MAX_AI_IMAGE_BYTES = 3_000_000
+export interface ReceiptCategorySelection { categoryCode: string; subCode: string | null }
+export interface ReceiptCategoryOption {
+  code: string; zh: string; ja: string
+  subs: { code: string; zh: string; ja: string }[]
+}
+
+/** Only the active form's catalog is sent; never account IDs or unrelated catalog metadata. */
+export function parseReceiptCategoryOptions(value: unknown): ReceiptCategoryOption[] {
+  if (value === undefined) return [] // Older clients do not send a catalog.
+  const invalid = () => { throw new Error('RECEIPT_AI_INVALID_REQUEST') }
+  if (!Array.isArray(value) || value.length > 100) return invalid()
+  let count = 0
+  const codes = new Set<string>()
+  const label = (item: Record<string, unknown>) => {
+    if (typeof item.code !== 'string' || !item.code.trim() || item.code.length > 128
+      || typeof item.zh !== 'string' || item.zh.length > 150 || typeof item.ja !== 'string' || item.ja.length > 150) return invalid()
+    return { code: item.code, zh: item.zh, ja: item.ja }
+  }
+  return value.map(item => {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || codes.has(item.code)
+      || !Array.isArray(item.subs) || item.subs.length > 100 || (count += item.subs.length) > 1000) return invalid()
+    const option = label(item)
+    codes.add(option.code)
+    const subs = new Set<string>()
+    return { ...option, subs: item.subs.map((sub: unknown) => {
+      if (!sub || typeof sub !== 'object' || Array.isArray(sub)) return invalid()
+      const option = label(sub as Record<string, unknown>)
+      if (subs.has(option.code)) return invalid()
+      subs.add(option.code)
+      return option
+    }) }
+  })
+}
+
+/** Exact catalog codes only. An unknown subcategory never becomes another category's child. */
+export function matchReceiptCategory(value: { categoryCode?: string | null; subCode?: string | null }, categories: ReceiptCategoryOption[]): ReceiptCategorySelection | null {
+  const found = categories.filter(category => category.code === value.categoryCode)
+  if (found.length !== 1) return null
+  const subs = found[0].subs.filter(sub => sub.code === value.subCode)
+  return { categoryCode: found[0].code, subCode: subs.length === 1 ? subs[0].code : null }
+}
+
 export interface ReceiptAiItem {
   name: string
   unitPrice: number | null
@@ -20,6 +62,8 @@ export interface ReceiptAiResult {
   paymentEvidence: string | null
   uncertain: boolean
   paymentMethod?: string | null
+  categoryCode?: string | null
+  subCode?: string | null
   subtotalAmount?: number | null
   cashTenderedAmount?: number | null
   changeAmount?: number | null
@@ -62,6 +106,8 @@ export const RECEIPT_AI_SCHEMA = {
     paymentAmount: nullableNumber, taxAmount: nullableNumber,
     totalEvidence: nullableText, paymentEvidence: nullableText,
     paymentMethod: nullableText,
+    categoryCode: { ...nullableText, description: 'One supplied category code for the main purchased goods; null when unclear. Never invent a category or classify advertising.' },
+    subCode: { ...nullableText, description: 'A supplied subcategory code belonging to categoryCode, only when purchased items support it; otherwise null.' },
     subtotalAmount: nullableNumber,
     cashTenderedAmount: { ...nullableNumber, description: 'Cash handed to cashier, labelled お預り/預り. Never put this in paymentAmount.' },
     changeAmount: { ...nullableNumber, description: 'Cash change returned, labelled お釣り/釣銭.' },
@@ -78,7 +124,7 @@ export const RECEIPT_AI_SCHEMA = {
   required: ['amount', 'currency', 'date', 'storeName', 'items', 'itemDetails', 'paymentAmount', 'taxAmount',
     'totalEvidence', 'paymentEvidence', 'uncertain', 'subtotalAmount', 'cashTenderedAmount',
     'changeAmount', 'pointsUsedAmount', 'discountAmount', 'paymentMethod', 'amountBasis',
-    'pointsEarned', 'pointsUsed', 'pointsEarnedEvidence', 'pointsUsedEvidence', 'pointsEarnedContext', 'pointsUsedContext'],
+    'pointsEarned', 'pointsUsed', 'pointsEarnedEvidence', 'pointsUsedEvidence', 'pointsEarnedContext', 'pointsUsedContext', 'categoryCode', 'subCode'],
 }
 
 export function parseReceiptAiResult(value: unknown): ReceiptAiResult {
@@ -165,6 +211,9 @@ export function parseReceiptAiResult(value: unknown): ReceiptAiResult {
     ...settlement, ...pointCounts, ...pointEvidence, ...contexts,
     amountBasis: amountBasis as 'before_points' | 'after_points' | 'unknown',
     paymentMethod: paymentMethod as string | null, rawAmount: rawAmount as number | null,
+    // Optional advice must not discard otherwise valid amounts from an older/newer Worker.
+    categoryCode: typeof v.categoryCode === 'string' && v.categoryCode.length <= 128 ? v.categoryCode : null,
+    subCode: typeof v.categoryCode === 'string' && typeof v.subCode === 'string' && v.subCode.length <= 128 ? v.subCode : null,
     validationReasons: Array.isArray(v.validationReasons) && v.validationReasons.every(x => typeof x === 'string')
       ? v.validationReasons as string[] : reasons,
     settlementChecks: checks,

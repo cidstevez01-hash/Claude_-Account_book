@@ -76,6 +76,47 @@ const payload = overrides => ({ receiptId: 'receipt-id', image: 'data:image/jpeg
 const req = (app, environment, data = payload(), token = 'valid') => app.request('/receipts/recognize', {
   method: 'POST', headers: { Authorization: 'Bearer '+token, 'Content-Type': 'application/json' }, body: JSON.stringify(data),
 }, environment)
+
+const categoryCatalog = [
+  { code: 'food', zh: '食费', ja: '食費', subs: [{ code: 'grocery', zh: '食料品', ja: '食料品' }] },
+  { code: 'daily', zh: '日用品', ja: '日用品', subs: [{ code: 'cleaning', zh: '清洁用品', ja: '掃除用品' }] },
+]
+test('category catalog accepts active custom names but strips unrelated account metadata', () => {
+  const result=contract.parseReceiptCategoryOptions(categoryCatalog.map(c=>({...c,id:'private-id',type:'expense'})))
+  assert.equal(JSON.stringify(result),JSON.stringify(categoryCatalog))
+  assert.equal(contract.parseReceiptCategoryOptions(undefined).length,0)
+})
+test('invalid oversized or duplicate catalogs reject before any paid call', async () => {
+  let calls=0; const app=appFor(async()=>{calls++;return fields()})
+  for(const categories of [null,'bad',Array(101).fill(categoryCatalog[0]),[categoryCatalog[0],categoryCatalog[0]],
+    [{...categoryCatalog[0],subs:[{code:'x',zh:4,ja:'name'}]}]]) {
+    assert.equal((await req(app,env(),payload({categories}))).status,400)
+  }
+  assert.equal(calls,0)
+})
+test('route passes the bounded catalog to the same single recognition call',async()=>{
+  let sent,calls=0;const app=appFor(async(image,key,model,categories)=>{calls++;sent=categories;return fields()})
+  assert.equal((await req(app,env(),payload({categories:categoryCatalog}))).status,200)
+  assert.equal(calls,1);assert.equal(JSON.stringify(sent),JSON.stringify(categoryCatalog))
+})
+test('category codes must exist and child codes must belong to that parent',()=>{
+  const match=(categoryCode,subCode)=>contract.matchReceiptCategory({categoryCode,subCode},categoryCatalog)
+  assert.equal(JSON.stringify(match('daily','cleaning')),JSON.stringify({categoryCode:'daily',subCode:'cleaning'}))
+  assert.equal(match('invented','cleaning'),null)
+  assert.equal(match(null,'cleaning'),null)
+  assert.equal(match('food','cleaning').subCode,null)
+  assert.equal(match('food',null).subCode,null)
+})
+test('provider constrains codes and purchase-only classification, unknown advice never breaks amount',async()=>{
+  let body;const recognize=provider(async(url,init)=>{body=JSON.parse(init.body);return json(envelope(fields({categoryCode:'daily',subCode:'grocery'})))})
+  const result=await recognize('image','key','model',categoryCatalog)
+  assert.equal(result.amount,258);assert.equal(result.categoryCode,'daily');assert.equal(result.subCode,null)
+  assert.deepEqual(body.text.format.schema.properties.categoryCode.enum,[null,'food','daily'])
+  assert(body.instructions.includes('advertisements/campaigns'));assert(body.instructions.includes('no clear main category'))
+  assert(body.input[0].content[0].text.includes('掃除用品'))
+  const invalid=contract.parseReceiptAiResult(fields({categoryCode:{bad:true},subCode:42}))
+  assert.equal(invalid.categoryCode,null);assert.equal(invalid.amount,258)
+})
 test('authentication and allowlist prevent unauthorized paid calls', async () => {
   let calls = 0
   const app = appFor(async () => { calls++; return fields() })
@@ -105,6 +146,14 @@ const clientFor = (post, document) => load('src/lib/receiptAi.ts', {
   './apiClient': { apiClient: { post } }, '../../shared/receiptAi': contract, './i18nSync': { tSync: key => key },
   './receiptPoints': pointUtils,
 }, { document })
+
+test('retry can withdraw automatic category advice without erasing valid receipt fields',()=>{
+  const client=clientFor(()=>{},{}),before={receiptId:'same',amount:258,date:'2026-11-26',storeName:'store',items:['goods'],ocrRows:[],categoryCode:'daily',subCode:'cleaning'}
+  const local=client.mergeReceiptFields(before,{receiptId:'same',amount:null,date:null,storeName:null,items:[],ocrRows:[]})
+  assert.equal(local.categoryCode,'daily') // Late local OCR carries no category advice.
+  const retry=client.mergeReceiptFields(before,{...before,amount:null,categoryCode:null,subCode:null})
+  assert.equal(retry.categoryCode,null);assert.equal(retry.subCode,null);assert.equal(retry.amount,258)
+})
 test('AI image uses a separate resized canvas and never changes PDF source dimensions', () => {
   const source = { width: 4000, height: 8000 }, draws = [], qualities = []
   const copy = { width: 0, height: 0, getContext: () => ({ drawImage(...args) { draws.push(args) } }),

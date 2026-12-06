@@ -1,0 +1,115 @@
+{
+  "scope": "Actual React chart detail, mutable isolated API, no live account writes. Edit/copy/save/cancel/deletion and source-month restoration.",
+  "results": [
+    {
+      "name": "dashboard close",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "dashboard cancel",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "dashboard save",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "dashboard copy",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "dashboard delete",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "dashboard cancel-delete",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "dashboard move-out",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats close",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "stats cancel",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "stats save",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats copy",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats delete",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats cancel-delete",
+      "result": "passed",
+      "isolatedWrites": 0
+    },
+    {
+      "name": "stats move-out",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats previous month day",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "stats previous month month",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge dashboard last deletion",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge dashboard only deletion",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge dashboard moved category",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge stats last deletion",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge stats only deletion",
+      "result": "passed",
+      "isolatedWrites": 1
+    },
+    {
+      "name": "edge stats moved category",
+      "result": "passed",
+      "isolatedWrites": 1
+    }
+  ]
+}
