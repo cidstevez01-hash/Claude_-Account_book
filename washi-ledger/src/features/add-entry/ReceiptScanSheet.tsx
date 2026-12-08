@@ -17,7 +17,7 @@ import { applyReceiptReviewEdits, receiptReviewError, receiptReviewValues, withR
 // 自建webcam取景界面+OpenCV.js边缘检测那整套——原生扫描器自己就是一个完整的
 // 系统级全屏界面(相机权限/实时检测框/透视校正都是系统原生处理)，这个组件只管
 // "发起扫描→拿结果→预览确认"，不再需要camera-starting/camera-live这类中间状态
-type Stage = 'scanning' | 'error' | 'review'
+type Stage = 'scanning' | 'scan-error' | 'gallery-error' | 'review'
 
 interface ReceiptScanSheetProps {
   open: boolean
@@ -66,7 +66,6 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   const { t, lang } = useI18n()
   const [stage, setStage] = useState<Stage>('scanning')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
-  const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const resultCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const receiptIdRef = useRef<string | null>(null)
   // R-XO：进入review态就在后台起一次OCR识别(不挡用户看预览图/点确认)，用户点
@@ -87,10 +86,11 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   const aiResultRef = useRef<ReceiptAiResult | null>(null)
   const [aiBusy, setAiBusy] = useState(false)
   const [aiResult, setAiResult] = useState<ReceiptAiResult | null>(null)
-  const [aiError, setAiError] = useState<string | null>(null)
+  const [aiError, setAiError] = useState<ReturnType<typeof receiptAiErrorKey> | null>(null)
   const [resolvedFields, setResolvedFields] = useState<RecognizedReceiptFields | null>(null)
   const reviewEditsRef = useRef<ReceiptReviewEdits>({})
   const [reviewEdits, setReviewEdits] = useState<ReceiptReviewEdits>({})
+  const [pointDeductionExpanded, setPointDeductionExpanded] = useState(false)
   // undefined follows AI, null explicitly keeps the existing form selection.
   const categoryOverrideRef = useRef<ReceiptCategorySelection | null | undefined>(undefined)
   const [categoryOverride, setCategoryOverride] = useState<ReceiptCategorySelection | null | undefined>(undefined)
@@ -125,6 +125,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
     setResolvedFields(null)
     reviewEditsRef.current = {}
     setReviewEdits({})
+    setPointDeductionExpanded(false)
     categoryOverrideRef.current = undefined
     setCategoryOverride(undefined)
     setAiError(null)
@@ -180,7 +181,6 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
     if (savingRef.current) return
     const generation = invalidateScan()
     setStage('scanning')
-    setErrorMsg(null)
     logModule('receipt', '=== ReceiptScanSheet.startScan 开始(原生扫描) ===')
     try {
       const blob = await scanDocumentNative()
@@ -199,8 +199,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
       // 兜底改用相册选图；真机上权限被拒绝/用户手动取消系统弹窗也会走到这里
       console.error('原生文档扫描失败', e)
       logModule('receipt', `scanDocumentNative()抛错: ${errText(e)}`, 'error')
-      setErrorMsg(errText(e))
-      setStage('error')
+      setStage('scan-error')
     }
   }
 
@@ -221,8 +220,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
       if (scanGenerationRef.current !== generation) return
       console.error('相册选图失败', e)
       logModule('receipt', `pickFromGallery()抛错: ${errText(e)}`, 'error')
-      setErrorMsg(errText(e))
-      setStage('error')
+      setStage('gallery-error')
     }
   }
 
@@ -242,16 +240,21 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
 
   const review = resolvedFields ? receiptReviewValues(resolvedFields, reviewEdits) : null
   const reviewError = receiptReviewError(reviewEdits)
+  const pointsDeductionMatchesCount = review?.pointValues.pointsUsed != null
+    && review.pointValues.pointsUsed === review.pointValues.pointsUsedAmount
+  const showPointDeduction = !pointsDeductionMatchesCount || pointDeductionExpanded || reviewEdits.pointsUsedAmount !== undefined
   const previewNote = resolvedFields && !reviewError
     ? withReceiptPointsNote(applyReceiptReviewEdits(resolvedFields, reviewEdits), pointsNote).noteText : review?.note
   const payment = resolvedFields ? paymentPreview?.(resolvedFields) : null
   const suggestedCategory = resolvedFields ? matchReceiptCategory(resolvedFields, categories) : null
   const chosenCategory = categoryOverride === undefined ? suggestedCategory : categoryOverride
   const chosenParent = categories.find(category => category.code === chosenCategory?.categoryCode)
+  const labelSeparator = lang === 'ja' ? '：' : ': '
   const selectionLabel = (selection: { categoryCode: string | null; subCode: string | null } | null | undefined) => {
     const category = categories.find(category => category.code === selection?.categoryCode)
-    return [catLabel(category, lang), subLabel(category?.subs.find(sub => sub.code === selection?.subCode), lang)].filter(Boolean).join(' · ')
+    return [catLabel(category, lang), subLabel(category?.subs.find(sub => sub.code === selection?.subCode), lang)].filter(Boolean).join(lang === 'ja' ? '・' : ' · ')
   }
+  const currentCategoryLabel = selectionLabel(categorySelection)
 
   async function handleAiRecognize() {
     const canvas = resultCanvasRef.current
@@ -288,7 +291,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
         return merged
       } catch (error) {
         if (scanGenerationRef.current !== generation) return emptyFields(receiptId)
-        setAiError(t(controller.signal.aborted ? 'receiptAiTimeout' : receiptAiErrorKey(error)))
+        setAiError(controller.signal.aborted ? 'receiptAiTimeout' : receiptAiErrorKey(error))
         // AI is finished even if the native fallback is still reading. Allow editing,
         // retry and PDF waiting; this older fallback must not clear a newer AI task.
         if (aiControllerRef.current === controller) {
@@ -350,7 +353,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center">
+    <div lang={lang === 'ja' ? 'ja' : 'zh-CN'} className="fixed inset-0 z-[100] flex items-end justify-center">
       <div className="absolute inset-0 bg-inverse-surface/40 backdrop-blur-[2px]" onClick={close} />
       <div className="relative z-10 w-full max-w-[480px] max-h-[90vh] bg-surface rounded-t-[24px] shadow-xl flex flex-col overflow-hidden">
         <header className="flex items-center justify-between px-md h-16 border-b-[1.5px] border-dashed border-outline-variant shrink-0">
@@ -371,11 +374,10 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
             </div>
           )}
 
-          {stage === 'error' && (
+          {(stage === 'scan-error' || stage === 'gallery-error') && (
             <div className="flex flex-col items-center gap-md py-12 px-md text-center">
               <ThemeIcon className="material-symbols-outlined text-4xl text-primary" icon="error" />
-              <p className="text-body-md text-on-surface">{t('receiptFailedError')}</p>
-              {errorMsg && <p className="text-xs text-action-ink break-all">⚠ {errorMsg}</p>}
+              <p role="alert" className="text-body-md text-on-surface">{t(stage === 'gallery-error' ? 'receiptGalleryFailed' : 'receiptFailedError')}</p>
               <div className="flex items-center gap-2 mt-sm">
                 <button
                   type="button"
@@ -420,11 +422,11 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                   className="w-full px-4 py-3 rounded-xl border-[1.5px] border-outline-variant text-action-ink text-body-md active:scale-95 transition-transform disabled:opacity-60">
                   {t(aiBusy ? 'receiptAiRecognizing' : 'receiptAiRetry')}
                 </button>
-                {aiError && <p role="alert" className="text-xs text-action-ink">{aiError}</p>}
+                {aiError && <p role="alert" className="text-xs text-action-ink">{t(aiError)}</p>}
                 {review && <section aria-label={t('receiptReviewRegion')} className="rounded-xl border border-outline-variant p-3 text-body-md text-on-surface space-y-3 min-w-0">
                   <p role="status" className="font-medium">{t(aiResult ? 'receiptAiResult' : 'receiptLocalResult')}</p>
                   {resolvedFields?.printedAmount != null && <p className="text-xs text-on-surface-variant">
-                    {t(resolvedFields.amountBasis === 'after_points' ? 'receiptPrintedNet' : 'receiptPrintedTotal')}: ¥{resolvedFields.printedAmount.toLocaleString()}
+                    {t(resolvedFields.amountBasis === 'after_points' ? 'receiptPrintedNet' : 'receiptPrintedTotal')}{labelSeparator}¥{resolvedFields.printedAmount.toLocaleString()}
                   </p>}
                   <label className="block min-w-0">
                     <span className="block font-medium mb-1">{t('receiptReviewAmount')}</span>
@@ -434,15 +436,21 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                       className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface" />
                   </label>
                   <div className="grid grid-cols-2 gap-3 min-w-0">
-                    {([['pointsEarned', 'receiptPointsEarned'], ['pointsUsed', 'receiptPointsUsed'], ['pointsUsedAmount', 'receiptPointsDeduction']] as const).map(([field, label]) => (
+                    {([['pointsEarned', 'receiptPointsEarned'], ['pointsUsed', 'receiptPointsUsed'], ['pointsUsedAmount', 'receiptPointsDeductionField']] as const)
+                      .filter(([field]) => field !== 'pointsUsedAmount' || showPointDeduction).map(([field, label]) => (
                       <label key={field} className={`block min-w-0 ${field === 'pointsUsedAmount' ? 'col-span-2' : ''}`}>
                         <span className="block font-medium mb-1">{t(label)}</span>
                         <input type="text" inputMode={field === 'pointsUsedAmount' ? 'decimal' : 'numeric'} value={review[field]} disabled={saving}
+                          autoFocus={field === 'pointsUsedAmount' && pointDeductionExpanded}
                           onChange={e => editReview(field, e.target.value)} placeholder={t('receiptAiUnconfirmed')} aria-invalid={reviewError === field}
                           className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface" />
                       </label>
                     ))}
                   </div>
+                  {!showPointDeduction && <button type="button" disabled={saving} onClick={() => setPointDeductionExpanded(true)}
+                    className="ml-auto block text-xs text-action-ink underline underline-offset-2">
+                    {t('receiptEditPointsDeduction')}
+                  </button>}
                   {review.amountNeedsReview && <p className="text-xs text-error">{t('receiptPointsNeedReview')}</p>}
                   <label className="block min-w-0">
                     <span className="block font-medium mb-1">{t('receiptReviewDate')}</span>
@@ -456,7 +464,7 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                       <select value={chosenCategory?.categoryCode ?? ''} disabled={saving}
                         onChange={event => editCategory(event.target.value ? { categoryCode: event.target.value, subCode: null } : null)}
                         className="w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-on-surface">
-                        <option value="">{t('receiptCategoryKeepCurrent')}{selectionLabel(categorySelection) ? `: ${selectionLabel(categorySelection)}` : ''}</option>
+                        <option value="">{t('receiptCategoryKeepCurrent')}{currentCategoryLabel ? `${labelSeparator}${currentCategoryLabel}` : ''}</option>
                         {categories.map(category => <option key={category.code} value={category.code}>{catLabel(category, lang)}</option>)}
                       </select>
                     </label>
@@ -469,18 +477,19 @@ export function ReceiptScanSheet({ open, entryDate, onClose, onConfirm, pointsNo
                         {chosenParent.subs.map(sub => <option key={sub.code} value={sub.code}>{subLabel(sub, lang)}</option>)}
                       </select>
                     </label>}
-                    <p role="status" className="text-sm text-action-ink break-words">
-                      {chosenCategory ? `${t(categoryOverride === undefined ? 'receiptCategoryAutoSelect' : 'receiptCategoryManualSelect')}: ${selectionLabel(chosenCategory)}`
-                        : `${t('receiptCategoryKeepCurrent')}${selectionLabel(categorySelection) ? `: ${selectionLabel(categorySelection)}` : ''}`}
-                    </p>
+                    {chosenCategory && <p role="status" className="text-sm text-action-ink break-words">
+                      {t(categoryOverride === undefined ? 'receiptCategoryAutoSelect' : 'receiptCategoryManualSelect')}{labelSeparator}{selectionLabel(chosenCategory)}
+                    </p>}
                   </section>}
                   {payment && <section aria-label={t('receiptAiPayment')} data-receipt-payment-preview className="min-w-0 space-y-1">
                     <p className="font-medium">{t('receiptAiPayment')}</p>
-                    <p className="break-words">{payment.recognized || t('receiptPaymentUnrecognized')}</p>
-                    <p className="text-sm text-action-ink break-words" role="status">
-                      {payment.matchedLabel ? `${t('receiptPaymentAutoSelect')}: ${payment.matchedLabel}`
-                        : `${t('receiptPaymentKeepCurrent')}${payment.currentLabel ? `: ${payment.currentLabel}` : ''}`}
-                    </p>
+                    {payment.recognized && payment.recognized !== payment.matchedLabel && <p className="break-words">{payment.recognized}</p>}
+                    <div role="status" className="text-sm text-action-ink break-words">
+                      {payment.matchedLabel ? <p>{t('receiptPaymentAutoSelect')}{labelSeparator}{payment.matchedLabel}</p> : <>
+                        <p>{t(payment.recognized ? 'receiptPaymentNoMatch' : 'receiptPaymentUnrecognized')}</p>
+                        {payment.currentLabel && <p>{t('receiptPaymentKeepCurrent')}{labelSeparator}{payment.currentLabel}</p>}
+                      </>}
+                    </div>
                   </section>}
                   <label className="block min-w-0">
                     <span className="block font-medium mb-1">{t('receiptNotePreview')}</span>

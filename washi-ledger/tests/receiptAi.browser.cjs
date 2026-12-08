@@ -68,9 +68,9 @@ async function start(test,route='/add',ja=false){await instrument(test);await vi
    const {page,state}=test;await mockAi(test);
    await test.ctx.addInitScript(()=>{window.__pdfDimensions=[];const draw=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(...args){if(args[0]instanceof HTMLCanvasElement)window.__pdfDimensions.push([args[0].width,args[0].height]);return draw.apply(this,args)}});
    await start(test,'/add',true);
-   await page.getByRole('status').filter({hasText:'AI読み取り結果'}).waitFor();
+   await page.getByRole('status').filter({hasText:'AIでの読み取り結果'}).waitFor();
    await page.setViewportSize({width:320,height:700});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await page.getByRole('status').filter({hasText:'AI読み取り結果'}).scrollIntoViewIfNeeded();
+   await page.getByRole('status').filter({hasText:'AIでの読み取り結果'}).scrollIntoViewIfNeeded();
    await page.screenshot({path:path.join(out,'ai-review-ja.png')});
    const dims=await page.evaluate(()=>window.__pdfDimensions);assert.deepEqual(dims,[[301,600]]);
    await confirm(page,state,1,true);assert.equal(await page.locator('input[inputmode="decimal"]').inputValue(),'258');

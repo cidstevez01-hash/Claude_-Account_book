@@ -20,7 +20,7 @@ async function instrument({ctx,state}) {
 }
 async function begin(page,more=false,ja=false) {
  await page.getByRole('button',{name:ja?(more?'追加でスキャン':'レシートをスキャン'):(more?'继续扫描':'扫描小票'),exact:true}).click();
- await page.getByRole('heading',{name:ja?'スキャン結果を確認':'确认扫描结果',exact:true}).waitFor();
+ await page.getByRole('heading',{name:ja?'レシートの確認':'确认扫描结果',exact:true}).waitFor();
  await page.locator('button[aria-label="'+(ja?'撮り直す':'重新拍摄')+'"]').waitFor();
 }
 async function complete(page,index,lines) {
@@ -34,7 +34,7 @@ async function complete(page,index,lines) {
 const lines=amount=>['店舗','2026年11月17日(火)19:51','合計 ¥'+amount];
 async function confirm(page,state,count,ja=false) {
  await page.getByRole('button',{name:ja?'PDFとして保存':'存为PDF',exact:true}).click();
- await page.getByRole('heading',{name:ja?'スキャン結果を確認':'确认扫描结果',exact:true}).waitFor({state:'hidden'});
+ await page.getByRole('heading',{name:ja?'レシートの確認':'确认扫描结果',exact:true}).waitFor({state:'hidden'});
  assert.equal(state.uploads.length,count);assert(state.uploads.every(x=>x.pdf));
 }
 async function visit(page,route) {await page.goto(origin+route,{waitUntil:'networkidle'});await page.locator('input[inputmode="decimal"]').waitFor();}
