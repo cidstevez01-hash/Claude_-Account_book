@@ -2,7 +2,7 @@ import { AppLayout } from '../../design-system/components/AppLayout'
 import { useAppNavigate } from '../../hooks/useAppNavigate'
 import { useSettings } from '../../hooks/useSettings'
 import { useI18n } from '../../lib/i18n'
-import { CURRENCIES } from '../../data/rate'
+import { CURRENCIES, currencyLabel } from '../../data/rate'
 import { ThemeIcon } from '../../design-system/components/ThemeIcon'
 import { THEME_NAME_KEYS } from '../../lib/themeSkin'
 import type { Lang } from '../../types'
@@ -48,7 +48,7 @@ function SettingsRow({ icon, fwIcon, effect, fireflies, label, children, onClick
 }
 
 /** 设置项右侧的下拉选择——照design-assets-v2/_18的真实结构用原生<select>(不是自己拼
- * 按钮组)，因为货币这类选项不止两个(CURRENCIES有11种)，按钮组这种"每个选项一个按钮"
+ * 按钮组)，因为货币这类选项较多，按钮组这种"每个选项一个按钮"
  * 的样式选项一多就会挤成一团；<select>本身就是给"任意数量选项"设计的控件，iOS上点开
  * 是系统原生的滚轮选择器，样式上只去掉默认的箭头图案换成Material Symbols的箭头图标，
  * 跟这一排其他行的图标风格统一
@@ -142,7 +142,7 @@ export function SettingsPage() {
           label={t('currencyRowLabel')}
           value={settings.currency}
           onChange={(v) => update({ currency: v })}
-          options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.zh} (${c.code})` }))}
+          options={CURRENCIES.map((c) => ({ value: c.code, label: `${currencyLabel(c.code, lang)} (${c.code})` }))}
         />
 
         <SettingsRow icon="palette" effect="ring" fireflies label={t('themeLabel')} onClick={() => navigate('/theme')}>

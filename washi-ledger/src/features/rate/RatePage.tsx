@@ -5,6 +5,7 @@ import {
   fetchRates,
   fetchRateHistoryStats,
   CURRENCIES,
+  currencyLabel,
   type RateSnapshot,
   type RateHistoryStats,
 } from '../../data/rate'
@@ -100,7 +101,7 @@ function smoothLinePath(points: { x: number; y: number }[]): string {
  * 英文缩写；纵坐标/更密的横坐标日期标签/点击折线查看选中点数值，参照旧App
  * renderRateTrendChart()同一套逻辑搬过来。 */
 export function RatePage() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [fromCode, setFromCode] = useState('JPY')
   const [toCode, setToCode] = useState('CNY')
   const [amount, setAmount] = useState('100')
@@ -389,7 +390,7 @@ export function RatePage() {
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code}>
-                        {c.code} · {c.zh}
+                        {c.code} · {currencyLabel(c.code, lang)}
                       </option>
                     ))}
                   </select>
@@ -434,7 +435,7 @@ export function RatePage() {
                 >
                   {CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
-                      {c.code} · {c.zh}
+                      {c.code} · {currencyLabel(c.code, lang)}
                     </option>
                   ))}
                 </select>

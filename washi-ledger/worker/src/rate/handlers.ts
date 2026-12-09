@@ -3,8 +3,32 @@ import type { Bindings } from '../_shared/supabaseClient'
 import { HttpError } from '../_shared/errors'
 import type { RateHistoryPoint, RateHistoryStatsResponse, CentralBankRatesResponse } from './types'
 import { CENTRAL_BANK_RATES_SEED, parseCentralBankRatesHtml, mergeCentralBankRates, fetchBojCallRate } from './centralBankRates'
+import { fetchFrankfurterRates } from '../../../shared/frankfurterRates'
 
 const CURRENCY_CODE_RE = /^[A-Z]{3}$/
+
+async function fetchHistoryPoints(base: string, target: string, from: string, to: string): Promise<RateHistoryPoint[]> {
+  // TWD is available in Frankfurter v2. Keep the existing v1 history for other pairs.
+  if (base === 'TWD' || target === 'TWD') {
+    try {
+      const rates = await fetchFrankfurterRates(base, [target], { range: { from, to } })
+      return rates.map(({ date, rate }) => ({ date, rate }))
+    } catch (error) {
+      throw new HttpError(502, error instanceof Error ? error.message : '汇率数据源请求失败')
+    }
+  }
+
+  const upstreamRes = await fetch(`https://api.frankfurter.dev/v1/${from}..${to}?base=${base}&symbols=${target}`)
+  if (!upstreamRes.ok) throw new HttpError(502, `汇率数据源返回${upstreamRes.status}`)
+  const upstreamData = await upstreamRes.json<{ rates?: Record<string, Record<string, number>> }>()
+  if (!upstreamData?.rates || typeof upstreamData.rates !== 'object') {
+    throw new HttpError(502, '汇率数据源返回格式不符')
+  }
+
+  return Object.entries(upstreamData.rates)
+    .map(([date, rates]) => ({ date, rate: rates[target] }))
+    .filter((p): p is RateHistoryPoint => typeof p.rate === 'number')
+}
 
 /** GET /rate/history-stats?base=JPY&target=CNY&days=9——R-XX汇率走势图重设计的
  * 一部分：涨跌幅/区间最高/区间最低/波动区间这几项衍生数据改成后端算好一起吐给
@@ -36,19 +60,8 @@ export async function getHistoryStats(c: Context<{ Bindings: Bindings }>) {
   const start = new Date(end.getTime() - days * 24 * 60 * 60 * 1000)
   const fmt = (d: Date) => d.toISOString().slice(0, 10)
 
-  const upstreamRes = await fetch(
-    `https://api.frankfurter.dev/v1/${fmt(start)}..${fmt(end)}?base=${base}&symbols=${target}`
-  )
-  if (!upstreamRes.ok) throw new HttpError(502, `汇率数据源返回${upstreamRes.status}`)
-  const upstreamData = await upstreamRes.json<{ rates?: Record<string, Record<string, number>> }>()
-  if (!upstreamData?.rates || typeof upstreamData.rates !== 'object') {
-    throw new HttpError(502, '汇率数据源返回格式不符')
-  }
-
-  const points: RateHistoryPoint[] = Object.entries(upstreamData.rates)
-    .map(([date, rates]) => ({ date, rate: rates[target] }))
-    .filter((p): p is RateHistoryPoint => typeof p.rate === 'number')
-    .sort((a, b) => a.date.localeCompare(b.date))
+  const points = await fetchHistoryPoints(base, target, fmt(start), fmt(end))
+  points.sort((a, b) => a.date.localeCompare(b.date))
 
   let pctChange: number | null = null
   let high: number | null = null

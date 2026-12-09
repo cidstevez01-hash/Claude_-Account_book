@@ -3,7 +3,7 @@ import type { Entry } from '../types'
 
 /** 记账金额按settings.currency换算显示——照旧仓库index.html的toBase()/convForDisplay()/
  * fmtCur()真实逻辑搬，但简化了一处：旧App只支持CNY↔JPY两个方向、靠dateRateCache按
- * 记账当天的历史汇率换算；这个新App的汇率换算已经升级成11种货币(见RatePage.tsx)，
+ * 记账当天的历史汇率换算；这个新App的汇率换算支持多种货币(见RatePage.tsx)，
  * 历史每日汇率这套(旧App4源兜底+30天/12个月/8年走势图)RatePage.tsx那次就没做——这里
  * 保持同一个已知简化，改用"取一次settings.currency为base的最新汇率快照，统一用来换算
  * 全部条目"，不区分记账当天汇率，跟RatePage.tsx当前的简化程度对齐。
@@ -18,6 +18,7 @@ const SYMBOLS: Record<string, string> = {
   EUR: '€',
   GBP: '£',
   HKD: 'HK$',
+  TWD: 'NT$',
   KRW: '₩',
   AUD: 'A$',
   CAD: 'C$',
